@@ -54,7 +54,7 @@ https://github.com/user-attachments/assets/b6ec8847-592a-4c7a-98cf-200cf36b627e
 
 </details>
 
-[All tutorial downloads](https://github.com/HowardLiYH/learning-allocation/releases/tag/full-tutorial-2026-12-05) include individual chapters, captions, transcripts and production source. Captions are visible directly in the video; native chapter metadata and an optional English subtitle track are included in the MP4.
+[All tutorial downloads](https://github.com/HowardLiYH/learning-allocation/releases/tag/full-tutorial-2026-12-05) include individual chapters, captions and illustrated transcript. Captions are visible directly in the video; native chapter metadata and an optional English subtitle track are included in the MP4.
 
 ## Watch the idea unfold
 
