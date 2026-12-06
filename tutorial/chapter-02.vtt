@@ -1,0 +1,136 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.900
+A vector is an ordered list of numbers.
+
+00:00:04.100 --> 00:00:09.975
+Here one observation contains seven numbers, called z one through z seven.
+
+00:00:10.175 --> 00:00:14.650
+The superscript T means we display this list as a column.
+
+00:00:14.850 --> 00:00:18.250
+These coordinates are observable features.
+
+00:00:18.450 --> 00:00:22.800
+They are not seven tasks, and they are not seven experts.
+
+00:00:23.600 --> 00:00:28.275
+We sample the vector from a standard multivariate Gaussian.
+
+00:00:28.475 --> 00:00:34.775
+Each coordinate has mean zero and variance one, and the coordinates are independent.
+
+00:00:34.975 --> 00:00:40.100
+I seven is the seven by seven identity covariance matrix.
+
+00:00:40.300 --> 00:00:43.425
+Seven is a benchmark design choice.
+
+00:00:43.625 --> 00:00:50.260
+Five orthonormal directions require at least five dimensions; seven leaves an additional
+
+00:00:50.260 --> 00:00:53.200
+two-dimensional perpendicular subspace.
+
+00:00:55.533 --> 00:00:59.933
+A direction q j is another seven-number vector.
+
+00:01:00.133 --> 00:01:06.183
+Its dot product with z multiplies corresponding entries and adds the products.
+
+00:01:06.383 --> 00:01:09.258
+This creates one scalar projection.
+
+00:01:09.458 --> 00:01:13.383
+We are not selecting five of the original coordinates.
+
+00:01:13.583 --> 00:01:18.108
+Each new projection may combine all seven observed features.
+
+00:01:18.308 --> 00:01:23.958
+The geometric picture is a two-dimensional illustration of this operation.
+
+00:01:24.758 --> 00:01:28.858
+Place five directions side by side in a matrix Q.
+
+00:01:29.058 --> 00:01:36.984
+Transposing Q gives five rows and seven columns, so multiplying it by a seven-entry input produces
+
+00:01:36.984 --> 00:01:38.358
+five projections.
+
+00:01:38.558 --> 00:01:46.458
+Matrix dimensions are a useful error check: five by seven, times seven by one, gives five by one.
+
+00:01:46.658 --> 00:01:52.108
+The learner never receives Q or these projections as privileged inputs.
+
+00:01:54.433 --> 00:02:01.918
+The implementation draws a seven by five Gaussian matrix and applies a reduced QR decomposition to
+
+00:02:01.918 --> 00:02:06.958
+produce orthonormal columns, with a deterministic sign convention.
+
+00:02:07.158 --> 00:02:10.258
+This happens once per environment seed.
+
+00:02:10.458 --> 00:02:13.408
+It does not happen for every sample.
+
+00:02:13.608 --> 00:02:20.705
+New observations and observation noise are drawn repeatedly while the hidden directions remain
+
+00:02:20.705 --> 00:02:21.158
+fixed.
+
+00:02:21.958 --> 00:02:28.858
+Randomly choosing a function once still leaves a stable input-output relationship to learn.
+
+00:02:29.058 --> 00:02:32.983
+Random observations explore that relationship.
+
+00:02:33.183 --> 00:02:37.758
+Noise makes individual targets imperfectly predictable.
+
+00:02:37.958 --> 00:02:44.133
+Different environment seeds create different hidden functions and separately trained learners.
+
+00:02:44.333 --> 00:02:51.203
+A fixed relationship makes statistical learning meaningful; it does not guarantee our finite network
+
+00:02:51.203 --> 00:02:53.058
+will learn it successfully.
+
+00:02:55.367 --> 00:02:58.417
+Orthonormal combines two conditions.
+
+00:02:58.617 --> 00:03:01.292
+Each direction has length one.
+
+00:03:01.492 --> 00:03:06.692
+Different directions have zero dot product, so they are perpendicular.
+
+00:03:06.892 --> 00:03:12.717
+For unit vectors in a plane, the dot product equals the cosine of their angle.
+
+00:03:12.917 --> 00:03:18.092
+The animation turns one direction from overlap toward a right angle.
+
+00:03:18.292 --> 00:03:23.142
+This controls correlations in our particular Gaussian construction.
+
+00:03:23.942 --> 00:03:27.042
+The two matrix products are different.
+
+00:03:27.242 --> 00:03:32.292
+Q transpose Q is five by five and equals the identity.
+
+00:03:32.492 --> 00:03:38.867
+Q Q transpose is seven by seven and projects onto the five-dimensional span.
+
+00:03:39.067 --> 00:03:44.367
+The two remaining perpendicular directions are irrelevant to the target.
+
+00:03:44.567 --> 00:03:49.217
+They are generally not two specific original feature coordinates.

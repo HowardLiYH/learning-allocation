@@ -1,0 +1,167 @@
+1
+00:00:00,500 --> 00:00:07,914
+The architecture study crosses six configurations, two update rules, twelve environments and two
+
+2
+00:00:07,914 --> 00:00:09,150
+initializations.
+
+3
+00:00:09,350 --> 00:00:13,975
+The learned-router study uses eight configurations instead.
+
+4
+00:00:14,175 --> 00:00:19,325
+That gives two hundred eighty-eight and three hundred eighty-four trajectories.
+
+5
+00:00:19,525 --> 00:00:26,572
+Initializations are paired across comparisons, and environment-level results remain the basis of
+
+6
+00:00:26,572 --> 00:00:33,325
+uncertainty; hundreds of correlated checkpoints are not hundreds of independent experiments.
+
+7
+00:00:34,125 --> 00:00:39,325
+A paired comparison subtracts two outcomes under the same environment.
+
+8
+00:00:39,525 --> 00:00:44,850
+Negative differences favor the candidate when lower loss is better.
+
+9
+00:00:45,050 --> 00:00:51,375
+An uncertainty interval summarizes variation under the stated sampling design.
+
+10
+00:00:51,575 --> 00:00:58,922
+It is not a ninety-five percent probability that this particular fixed parameter lies inside the
+
+11
+00:00:58,922 --> 00:01:00,300
+observed interval.
+
+12
+00:01:00,500 --> 00:01:06,000
+Multiple tested contrasts also require the prespecified correction.
+
+13
+00:01:08,300 --> 00:01:14,969
+Holm sorts the p values and compares them sequentially with increasingly permissive thresholds,
+
+14
+00:01:14,969 --> 00:01:17,075
+stopping at the first failure.
+
+15
+00:01:17,275 --> 00:01:21,350
+It controls familywise error under its assumptions.
+
+16
+00:01:21,550 --> 00:01:27,050
+The architecture family has eighteen tests and the learned-router family eight.
+
+17
+00:01:27,250 --> 00:01:33,400
+Passing a significance threshold was only one part of the prospective decision.
+
+18
+00:01:34,200 --> 00:01:41,069
+Prediction-led success also required at least ten percent mean relative improvement, favorable
+
+19
+00:01:41,069 --> 00:01:47,500
+uncertainty, at least eight improving environments, and every retained-capability guard.
+
+20
+00:01:47,700 --> 00:01:53,675
+This guard permits bounded harm relative to the reference at each specified endpoint.
+
+21
+00:01:53,875 --> 00:01:59,200
+A favorable average cannot erase one failed protected condition.
+
+22
+00:01:59,400 --> 00:02:05,400
+The architecture protocol also included a stated retention-led alternative.
+
+23
+00:02:07,733 --> 00:02:14,628
+Fine-grained composition improved synthetic prediction over the selector-matched whole-expert
+
+24
+00:02:14,628 --> 00:02:18,483
+control by three point four nine percent with A-GEM.
+
+25
+00:02:18,683 --> 00:02:25,019
+That contrast survived Holm correction, but the improvement was smaller than the ten percent
+
+26
+00:02:25,019 --> 00:02:30,183
+practical target and retention guards failed in ten of twelve environments.
+
+27
+00:02:30,383 --> 00:02:36,458
+Statistical evidence for an effect did not establish the complete intended benefit.
+
+28
+00:02:37,258 --> 00:02:44,855
+The shared block in D met the predefined multi-parent removal criterion in all twenty-four A-GEM
+
+29
+00:02:44,855 --> 00:02:45,883
+trajectories.
+
+30
+00:02:46,083 --> 00:02:53,376
+Yet D did not beat C on prediction, and the D versus C comparison changes route count as well as
+
+31
+00:02:53,376 --> 00:02:53,983
+sharing.
+
+32
+00:02:54,183 --> 00:03:01,158
+Useful within-model contribution is different from superiority of the complete architecture.
+
+33
+00:03:03,467 --> 00:03:11,481
+G used two of four experts per input, while mean expert eligibility per batch was ninety-six point
+
+34
+00:03:11,481 --> 00:03:14,017
+zero seven percent under A-GEM.
+
+35
+00:03:14,217 --> 00:03:21,154
+Its dynamic function beat its own best weighted fixed pair in one hundred three of one hundred
+
+36
+00:03:21,154 --> 00:03:23,442
+twenty final capability states.
+
+37
+00:03:23,642 --> 00:03:28,967
+These are correlated states, not one hundred twenty independent trials.
+
+38
+00:03:29,767 --> 00:03:36,978
+All eight mean prediction comparisons against the chosen controls favored those references, although
+
+39
+00:03:36,978 --> 00:03:39,142
+none survived Holm correction.
+
+40
+00:03:39,342 --> 00:03:44,417
+Every comparison failed retention guards in all twelve environments.
+
+41
+00:03:44,617 --> 00:03:50,592
+These results do not establish an overall advantage for the learned routing package.
+
+42
+00:03:50,792 --> 00:03:57,242
+Broad eligibility measures learning opportunity, not a causal explanation of forgetting.

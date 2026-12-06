@@ -1,0 +1,187 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.925
+A zero uses the first component alone.
+
+00:00:04.125 --> 00:00:08.725
+B combines that familiar component with half of a new one.
+
+00:00:08.925 --> 00:00:14.000
+C combines the same familiar component with a different new one.
+
+00:00:14.200 --> 00:00:18.200
+These relationships create opportunities for reuse.
+
+00:00:18.400 --> 00:00:21.525
+The colors denote ground-truth functions.
+
+00:00:21.725 --> 00:00:27.175
+They do not assert that a neural expert learns one particular component.
+
+00:00:27.975 --> 00:00:31.550
+D uses distinct components three and four.
+
+00:00:31.750 --> 00:00:38.550
+A one is a changed version of the A parent, combining component zero with component four.
+
+00:00:38.750 --> 00:00:42.525
+It connects structures encountered in different tasks.
+
+00:00:42.725 --> 00:00:47.950
+Returning to A zero asks whether its older version remains available.
+
+00:00:48.150 --> 00:00:52.875
+A zero and A one are distinct evaluation capabilities.
+
+00:00:55.200 --> 00:00:59.700
+The variance of a weighted sum is not the sum of its weights.
+
+00:00:59.900 --> 00:01:02.275
+Start from this identity.
+
+00:01:02.475 --> 00:01:08.575
+Our components have unit variance and are independent, so their covariance is zero.
+
+00:01:08.775 --> 00:01:15.951
+With weights one and one half, the variance becomes one plus one quarter, equal to one point two
+
+00:01:15.951 --> 00:01:16.325
+five.
+
+00:01:17.125 --> 00:01:21.575
+Variance scales with the square of a multiplicative constant.
+
+00:01:21.775 --> 00:01:28.100
+Dividing by the square root of one point two five therefore restores unit variance.
+
+00:01:28.300 --> 00:01:35.425
+Two equally weighted independent components similarly require division by square root of two.
+
+00:01:35.625 --> 00:01:41.850
+This keeps signal scales comparable; it does not make the tasks equally easy to learn.
+
+00:01:44.167 --> 00:01:51.933
+For arithmetic we choose a simple valid orthonormal example, not a recorded random experimental
+
+00:01:51.933 --> 00:01:52.342
+draw.
+
+00:01:52.542 --> 00:01:56.392
+These two directions mix the first two coordinates.
+
+00:01:56.592 --> 00:02:02.317
+Complete the five directions with the third, fourth and fifth coordinate axes.
+
+00:02:02.517 --> 00:02:07.517
+Their norms are one and every distinct dot product is zero.
+
+00:02:08.317 --> 00:02:11.217
+Take this seven-entry observation.
+
+00:02:11.417 --> 00:02:18.067
+The first projection is zero point six plus zero point two, divided by square root of two.
+
+00:02:18.267 --> 00:02:21.517
+The second uses their difference instead.
+
+00:02:21.717 --> 00:02:27.942
+In this deliberately simple example the last two coordinates do not affect the targets.
+
+00:02:28.142 --> 00:02:35.846
+In the actual random rotated environments, that irrelevant subspace is generally not aligned with
+
+00:02:35.846 --> 00:02:37.117
+coordinate axes.
+
+00:02:37.917 --> 00:02:44.867
+We have computed the hidden projections from the observable input rather than assuming their values.
+
+00:02:45.067 --> 00:02:50.917
+Next apply the same nonlinear transformation used by the real generator.
+
+00:02:51.117 --> 00:02:58.342
+Keep the normalization constant identical, so the whole worked example is internally consistent.
+
+00:03:00.667 --> 00:03:06.892
+The common denominator is approximately zero point seven zero three one six eight.
+
+00:03:07.092 --> 00:03:15.079
+Compute h zero as sine of one point five times zero point five six five six eight five, divided by
+
+00:03:15.079 --> 00:03:15.242
+d.
+
+00:03:15.442 --> 00:03:20.467
+Compute h one the same way from zero point two eight two eight four three.
+
+00:03:20.667 --> 00:03:25.617
+The resulting values will be displayed with calculator precision.
+
+00:03:26.417 --> 00:03:34.082
+These rounded values produce the noiseless task B target by adding h zero and half of h one, then
+
+00:03:34.082 --> 00:03:37.717
+dividing by square root of one point two five.
+
+00:03:37.917 --> 00:03:44.592
+Values above one are allowed because normalization controlled variance, not amplitude.
+
+00:03:44.792 --> 00:03:51.941
+Add an illustrative noise realization of zero point zero three, giving approximately one point two
+
+00:03:51.941 --> 00:03:53.692
+four six one nine eight.
+
+00:03:53.892 --> 00:03:58.942
+The numerical verification supplies the unrounded calculation.
+
+00:03:59.742 --> 00:04:07.233
+The learner input contains the seven observed coordinates, four parent indicators, and one version
+
+00:04:07.233 --> 00:04:07.692
+token.
+
+00:04:07.892 --> 00:04:12.892
+B has indicator zero, one, zero, zero and version zero.
+
+00:04:13.092 --> 00:04:18.667
+A zero and A one instead use version negative one and positive one.
+
+00:04:18.867 --> 00:04:21.217
+The target is a scalar.
+
+00:04:21.417 --> 00:04:26.492
+Hidden directions and components stay behind the generator boundary.
+
+00:04:28.800 --> 00:04:32.025
+The network receives x and predicts y.
+
+00:04:32.225 --> 00:04:38.675
+It is not trained to reconstruct z, which is already observed, or explicitly recover Q.
+
+00:04:38.875 --> 00:04:43.925
+Squared error penalizes the difference between prediction and target.
+
+00:04:44.125 --> 00:04:51.673
+Observation noise has standard deviation zero point one and variance zero point zero one; even the
+
+00:04:51.673 --> 00:04:56.525
+correct conditional mean cannot predict each noise realization.
+
+00:04:57.325 --> 00:05:04.141
+The actual schedule contains these twelve visits, with one hundred updates per visit and sixteen
+
+00:05:04.141 --> 00:05:06.200
+training examples per update.
+
+00:05:06.400 --> 00:05:10.475
+The synthetic benchmark is deliberately tractable.
+
+00:05:10.675 --> 00:05:17.794
+Its purpose is to examine sequential learning under resource limits, not to demonstrate a uniquely
+
+00:05:17.794 --> 00:05:19.900
+difficult regression problem.
+
+00:05:20.100 --> 00:05:27.025
+Independent evaluation later asks whether the observations transfer beyond this construction.

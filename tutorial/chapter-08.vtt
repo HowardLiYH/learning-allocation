@@ -1,0 +1,163 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:04.400
+CLEAR provides naturally time-varying real images.
+
+00:00:04.600 --> 00:00:10.875
+This study uses frozen pretrained features rather than learning the image encoder.
+
+00:00:11.075 --> 00:00:18.225
+Two thousand forty-eight feature coordinates plus ten public context coordinates enter the heads.
+
+00:00:18.425 --> 00:00:26.100
+The released CLEAR-ten data retain eleven classes including background, and bucket zero is excluded.
+
+00:00:26.300 --> 00:00:31.575
+Our recurrence adaptation is not the official leaderboard protocol.
+
+00:00:32.375 --> 00:00:40.883
+Seventeen configurations include replay baselines: experience replay, DER plus plus, ER-ACE, a
+
+00:00:40.883 --> 00:00:44.775
+specified PVBF ablation, and linear replay.
+
+00:00:44.975 --> 00:00:52.025
+Twelve fixed-data order randomizations and two initializations give four hundred eight runs.
+
+00:00:52.225 --> 00:00:59.381
+Test features were generated locally with the released frozen encoder after development-image parity
+
+00:00:59.381 --> 00:01:04.175
+checks; that data-availability remedy is not a learner improvement.
+
+00:01:06.500 --> 00:01:10.250
+Classification produces one logit per class.
+
+00:01:10.450 --> 00:01:18.059
+Softmax turns them into probabilities, and cross entropy is negative log probability assigned to the
+
+00:01:18.059 --> 00:01:19.200
+observed class.
+
+00:01:19.400 --> 00:01:26.977
+A correct class with probability one half has loss about zero point six nine three; probability one
+
+00:01:26.977 --> 00:01:30.650
+tenth has loss about two point three zero three.
+
+00:01:30.850 --> 00:01:36.250
+Error rate instead records whether the highest-probability class is wrong.
+
+00:01:37.050 --> 00:01:43.454
+The success criterion required at least a two-percentage-point prediction reduction and all
+
+00:01:43.454 --> 00:01:44.650
+retention checks.
+
+00:01:44.850 --> 00:01:51.724
+Sixteen contrasts, twenty endpoints and twelve orders produce three thousand eight hundred forty
+
+00:01:51.724 --> 00:01:52.225
+guards.
+
+00:01:52.425 --> 00:01:56.950
+Initialization averages are taken within each order.
+
+00:01:57.150 --> 00:02:04.886
+Uncertainty is conditional on this dataset and these two initialization draws, not a claim about
+
+00:02:04.886 --> 00:02:06.900
+arbitrary image datasets.
+
+00:02:09.233 --> 00:02:16.755
+With A-GEM, C has error twelve point four nine four percent versus twelve point five five zero for
+
+00:02:16.755 --> 00:02:16.908
+F.
+
+00:02:17.108 --> 00:02:23.809
+Their difference is zero point zero five six percentage points, far smaller than the two-point
+
+00:02:23.809 --> 00:02:24.308
+target.
+
+00:02:24.508 --> 00:02:30.408
+This is a percentage-point difference, not a five point six percent relative gain.
+
+00:02:31.208 --> 00:02:38.993
+The monolith and all five external baselines predicted better than C in every reporting order under
+
+00:02:38.993 --> 00:02:40.408
+both update rules.
+
+00:02:40.608 --> 00:02:47.058
+The selected chart shows descriptive error levels, not new pairwise significance claims.
+
+00:02:47.258 --> 00:02:50.658
+No complete CLEAR success criterion passed.
+
+00:02:50.858 --> 00:02:57.590
+The earlier synthetic benefits remain evidence in their own setting; they do not override this
+
+00:02:57.590 --> 00:02:59.308
+independent-data result.
+
+00:03:01.633 --> 00:03:09.133
+All forty-eight C trajectories trained modules zero and one exclusively; modules two and three never
+
+00:03:09.133 --> 00:03:09.733
+changed.
+
+00:03:09.933 --> 00:03:14.758
+The selector-matched F control trained its first whole expert only.
+
+00:03:14.958 --> 00:03:22.008
+This is actual parameter-change evidence, different from the synthetic G eligibility measurement.
+
+00:03:22.208 --> 00:03:28.908
+Having six possible pairs did not demonstrate adaptively trained multi-path reuse.
+
+00:03:29.708 --> 00:03:37.286
+Cold start, the moving average, switching costs and absent exploration are possible explanations,
+
+00:03:37.286 --> 00:03:39.708
+not causally isolated findings.
+
+00:03:39.908 --> 00:03:44.808
+The same diagram can conceal very different learning behavior.
+
+00:03:45.008 --> 00:03:51.877
+Measure stored resources, selected computation, permitted updates, actual changes, useful
+
+00:03:51.877 --> 00:03:55.658
+contribution and retained performance separately.
+
+00:03:57.967 --> 00:04:04.343
+You can now explain why random fixed directions produce a learnable relationship, how task
+
+00:04:04.343 --> 00:04:11.358
+components are normalized, how predictions and gradients move through modules, and why sparse input
+
+00:04:11.358 --> 00:04:14.617
+routing can expose many parameters to a batch.
+
+00:04:14.817 --> 00:04:21.967
+You can also explain why compatible sampled gradients do not certify long-run retention.
+
+00:04:22.767 --> 00:04:30.379
+The historical GAUSE investigation found null-model and memory-matching explanations for earlier
+
+00:04:30.379 --> 00:04:35.692
+headlines; not every proposed mechanism was comprehensively tested.
+
+00:04:35.892 --> 00:04:41.467
+The later architectural studies preserved positive and negative outcomes.
+
+00:04:41.667 --> 00:04:48.417
+Their supported contribution is an empirical account of learning allocation, not validated
+
+00:04:48.417 --> 00:04:54.642
+algorithmic superiority, recovered semantic components, or a new retention theorem.
+
+00:04:54.842 --> 00:05:00.467
+The transcript links the complete papers, sources and reproduction instructions.

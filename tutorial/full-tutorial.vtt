@@ -1,0 +1,1228 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:07.250
+Welcome to Learning Allocation, a ground-up tutorial of the completed study by Yuhao Li.
+
+00:00:07.450 --> 00:00:11.275
+Start with a neural network that stores four experts.
+
+00:00:11.475 --> 00:00:15.600
+An expert is a trainable function, not a person.
+
+00:00:15.800 --> 00:00:20.200
+A router chooses which functions participate in a prediction.
+
+00:00:20.400 --> 00:00:27.450
+Our question is what these architectural choices actually cause the system to learn and retain.
+
+00:00:28.250 --> 00:00:34.479
+We will construct the data, build the predictors, follow their gradients, and interpret the
+
+00:00:34.479 --> 00:00:35.300
+experiments.
+
+00:00:35.500 --> 00:00:40.800
+You need ordinary arithmetic and a willingness to pause at equations.
+
+00:00:41.000 --> 00:00:46.625
+We introduce vectors, probability and derivatives when they become useful.
+
+00:00:46.825 --> 00:00:54.346
+The results include useful contributions and negative findings; this is not a demonstration of a
+
+00:00:54.346 --> 00:00:56.775
+universally superior algorithm.
+
+00:00:59.100 --> 00:01:04.750
+In ordinary supervised learning, we train and test on one relationship.
+
+00:01:04.950 --> 00:01:11.250
+In continual learning, the relationship changes over time and earlier tasks return.
+
+00:01:11.450 --> 00:01:16.125
+Learning B can change parameters that were useful for A zero.
+
+00:01:16.325 --> 00:01:23.500
+A low error on the current task therefore does not tell us whether the earlier capability survives.
+
+00:01:24.300 --> 00:01:30.550
+This shortened timeline illustrates the question, not the complete experimental schedule.
+
+00:01:30.750 --> 00:01:36.942
+We want a setting with known opportunities for reuse, a fixed resource budget, and separate
+
+00:01:36.942 --> 00:01:39.800
+measurements of acquisition and retention.
+
+00:01:40.000 --> 00:01:47.300
+That is why we construct a small artificial world before moving to independent real-image data.
+
+00:01:49.633 --> 00:01:55.283
+Sparsely-Gated Mixture of Experts motivates conditional computation.
+
+00:01:55.483 --> 00:01:58.658
+Mixtral combines selected experts.
+
+00:01:58.858 --> 00:02:05.833
+DeepSeekMoE motivates finer expert segmentation and a dedicated shared contribution.
+
+00:02:06.033 --> 00:02:10.558
+Switch Transformer emphasizes routing and utilization.
+
+00:02:10.758 --> 00:02:17.893
+We adapt these principles to small supervised continual learners; we do not reproduce their language
+
+00:02:17.893 --> 00:02:20.533
+models or their large-scale training.
+
+00:02:21.333 --> 00:02:27.733
+Selective learning also has prior art, including SEED and Local Module Composition.
+
+00:02:27.933 --> 00:02:32.483
+GEM and A-GEM contribute replay-gradient protection.
+
+00:02:32.683 --> 00:02:39.783
+These references explain the ingredients, not a claim that our combination is new or must work.
+
+00:02:39.983 --> 00:02:47.220
+The companion transcript links the literature and distinguishes implemented controls from related
+
+00:02:47.220 --> 00:02:49.383
+methods we did not reproduce.
+
+00:02:51.700 --> 00:02:55.100
+A vector is an ordered list of numbers.
+
+00:02:55.300 --> 00:03:01.175
+Here one observation contains seven numbers, called z one through z seven.
+
+00:03:01.375 --> 00:03:05.850
+The superscript T means we display this list as a column.
+
+00:03:06.050 --> 00:03:09.450
+These coordinates are observable features.
+
+00:03:09.650 --> 00:03:14.000
+They are not seven tasks, and they are not seven experts.
+
+00:03:14.800 --> 00:03:19.475
+We sample the vector from a standard multivariate Gaussian.
+
+00:03:19.675 --> 00:03:25.975
+Each coordinate has mean zero and variance one, and the coordinates are independent.
+
+00:03:26.175 --> 00:03:31.300
+I seven is the seven by seven identity covariance matrix.
+
+00:03:31.500 --> 00:03:34.625
+Seven is a benchmark design choice.
+
+00:03:34.825 --> 00:03:41.460
+Five orthonormal directions require at least five dimensions; seven leaves an additional
+
+00:03:41.460 --> 00:03:44.400
+two-dimensional perpendicular subspace.
+
+00:03:46.733 --> 00:03:51.133
+A direction q j is another seven-number vector.
+
+00:03:51.333 --> 00:03:57.383
+Its dot product with z multiplies corresponding entries and adds the products.
+
+00:03:57.583 --> 00:04:00.458
+This creates one scalar projection.
+
+00:04:00.658 --> 00:04:04.583
+We are not selecting five of the original coordinates.
+
+00:04:04.783 --> 00:04:09.308
+Each new projection may combine all seven observed features.
+
+00:04:09.508 --> 00:04:15.158
+The geometric picture is a two-dimensional illustration of this operation.
+
+00:04:15.958 --> 00:04:20.058
+Place five directions side by side in a matrix Q.
+
+00:04:20.258 --> 00:04:28.184
+Transposing Q gives five rows and seven columns, so multiplying it by a seven-entry input produces
+
+00:04:28.184 --> 00:04:29.558
+five projections.
+
+00:04:29.758 --> 00:04:37.658
+Matrix dimensions are a useful error check: five by seven, times seven by one, gives five by one.
+
+00:04:37.858 --> 00:04:43.308
+The learner never receives Q or these projections as privileged inputs.
+
+00:04:45.633 --> 00:04:53.118
+The implementation draws a seven by five Gaussian matrix and applies a reduced QR decomposition to
+
+00:04:53.118 --> 00:04:58.158
+produce orthonormal columns, with a deterministic sign convention.
+
+00:04:58.358 --> 00:05:01.458
+This happens once per environment seed.
+
+00:05:01.658 --> 00:05:04.608
+It does not happen for every sample.
+
+00:05:04.808 --> 00:05:11.905
+New observations and observation noise are drawn repeatedly while the hidden directions remain
+
+00:05:11.905 --> 00:05:12.358
+fixed.
+
+00:05:13.158 --> 00:05:20.058
+Randomly choosing a function once still leaves a stable input-output relationship to learn.
+
+00:05:20.258 --> 00:05:24.183
+Random observations explore that relationship.
+
+00:05:24.383 --> 00:05:28.958
+Noise makes individual targets imperfectly predictable.
+
+00:05:29.158 --> 00:05:35.333
+Different environment seeds create different hidden functions and separately trained learners.
+
+00:05:35.533 --> 00:05:42.403
+A fixed relationship makes statistical learning meaningful; it does not guarantee our finite network
+
+00:05:42.403 --> 00:05:44.258
+will learn it successfully.
+
+00:05:46.567 --> 00:05:49.617
+Orthonormal combines two conditions.
+
+00:05:49.817 --> 00:05:52.492
+Each direction has length one.
+
+00:05:52.692 --> 00:05:57.892
+Different directions have zero dot product, so they are perpendicular.
+
+00:05:58.092 --> 00:06:03.917
+For unit vectors in a plane, the dot product equals the cosine of their angle.
+
+00:06:04.117 --> 00:06:09.292
+The animation turns one direction from overlap toward a right angle.
+
+00:06:09.492 --> 00:06:14.342
+This controls correlations in our particular Gaussian construction.
+
+00:06:15.142 --> 00:06:18.242
+The two matrix products are different.
+
+00:06:18.442 --> 00:06:23.492
+Q transpose Q is five by five and equals the identity.
+
+00:06:23.692 --> 00:06:30.067
+Q Q transpose is seven by seven and projects onto the five-dimensional span.
+
+00:06:30.267 --> 00:06:35.567
+The two remaining perpendicular directions are irrelevant to the target.
+
+00:06:35.767 --> 00:06:40.417
+They are generally not two specific original feature coordinates.
+
+00:06:42.733 --> 00:06:45.933
+Hold the generated matrix Q fixed.
+
+00:06:46.133 --> 00:06:49.708
+The projection a i is q i transpose z.
+
+00:06:49.908 --> 00:06:55.058
+Its expectation is zero because z has zero mean and q i is fixed.
+
+00:06:55.258 --> 00:07:01.383
+We can therefore calculate covariance as the expected product of the two projections.
+
+00:07:01.583 --> 00:07:07.433
+This conditioning matters: we are explaining sampling inside one environment.
+
+00:07:08.233 --> 00:07:14.683
+Expectation is linear, so fixed vectors move outside without changing their order.
+
+00:07:14.883 --> 00:07:18.633
+The matrix inside is the second moment of z.
+
+00:07:18.833 --> 00:07:25.058
+In general the covariance is this second moment minus the outer product of the mean.
+
+00:07:25.258 --> 00:07:30.358
+Since the mean is zero here, the second moment equals the covariance.
+
+00:07:31.158 --> 00:07:34.283
+Substitute the identity covariance.
+
+00:07:34.483 --> 00:07:41.408
+Distinct orthonormal directions give zero, and each individual projection has variance one.
+
+00:07:41.608 --> 00:07:46.558
+Linear transformations of a Gaussian vector are jointly Gaussian.
+
+00:07:46.758 --> 00:07:52.133
+For jointly Gaussian variables, zero covariance gives independence.
+
+00:07:52.333 --> 00:07:58.408
+Without that Gaussian assumption, uncorrelated projections need not be independent.
+
+00:08:00.733 --> 00:08:07.208
+A linear combination of linear projections would still be a linear function of the input.
+
+00:08:07.408 --> 00:08:11.508
+We apply sine to create a controlled nonlinear target.
+
+00:08:11.708 --> 00:08:18.008
+Sine turns an input coordinate along a direction into an oscillating output.
+
+00:08:18.208 --> 00:08:22.108
+The factor one point five controls its frequency.
+
+00:08:22.308 --> 00:08:27.608
+Neither sine nor that frequency is a universal requirement.
+
+00:08:28.408 --> 00:08:32.808
+Here is a numerical projection value, zero point eight.
+
+00:08:33.008 --> 00:08:37.858
+Multiplying by one point five gives one point two radians.
+
+00:08:38.058 --> 00:08:42.058
+Its sine is approximately zero point nine three two.
+
+00:08:42.258 --> 00:08:49.683
+The plot uses the projection as its horizontal coordinate, not one of the seven original features.
+
+00:08:49.883 --> 00:08:53.683
+We still need to scale the output to unit variance.
+
+00:08:56.000 --> 00:09:00.175
+Let capital Z be one standard Gaussian projection.
+
+00:09:00.375 --> 00:09:07.875
+Sine is odd and the Gaussian density is symmetric, so positive and negative contributions cancel.
+
+00:09:08.075 --> 00:09:10.875
+The sine output has mean zero.
+
+00:09:11.075 --> 00:09:14.900
+Its variance is therefore its expected square.
+
+00:09:15.100 --> 00:09:22.917
+We use the trigonometric identity that sine squared of u equals one minus cosine of two u, divided
+
+00:09:22.917 --> 00:09:23.475
+by two.
+
+00:09:24.275 --> 00:09:28.000
+Taking expectations preserves that identity.
+
+00:09:28.200 --> 00:09:32.925
+The only missing piece is the Gaussian cosine expectation.
+
+00:09:33.125 --> 00:09:38.300
+We will derive it instead of inserting an unexplained exponential.
+
+00:09:38.500 --> 00:09:45.100
+This small detour explains exactly where the normalizing constant in the code comes from.
+
+00:09:47.400 --> 00:09:52.175
+Define C of t as the expected cosine of t times Z.
+
+00:09:52.375 --> 00:09:59.865
+Differentiating inside the integral is valid here because the Gaussian has a finite first absolute
+
+00:09:59.865 --> 00:10:00.400
+moment.
+
+00:10:00.600 --> 00:10:07.250
+The derivative of cosine is negative sine, with an additional factor Z from the chain rule.
+
+00:10:08.050 --> 00:10:15.482
+For the standard Gaussian density, differentiating its exponential gives phi prime equals negative z
+
+00:10:15.482 --> 00:10:16.225
+times phi.
+
+00:10:16.425 --> 00:10:22.200
+Substitute this into the integral for Z times sine and integrate by parts.
+
+00:10:22.400 --> 00:10:27.925
+The boundary term vanishes because the Gaussian density decays to zero.
+
+00:10:28.125 --> 00:10:33.375
+Differentiating sine with respect to z leaves t times cosine.
+
+00:10:34.175 --> 00:10:41.725
+We obtain the differential equation C prime equals negative t C, with C of zero equal to one.
+
+00:10:41.925 --> 00:10:49.650
+Multiplying by the integrating factor exponential of t squared over two makes the derivative zero.
+
+00:10:49.850 --> 00:10:56.225
+The initial condition fixes the constant at one, giving the Gaussian cosine identity.
+
+00:10:58.533 --> 00:11:02.783
+In the variance expression, set c to one point five.
+
+00:11:02.983 --> 00:11:06.908
+The cosine argument uses two c, which is three.
+
+00:11:07.108 --> 00:11:14.133
+The identity gives exponential of negative three squared over two, or negative four point five.
+
+00:11:14.333 --> 00:11:17.683
+This produces the variance shown on screen.
+
+00:11:18.483 --> 00:11:25.183
+Dividing by the square root of that variance gives a zero-mean, unit-variance component.
+
+00:11:25.383 --> 00:11:31.433
+Unit variance does not mean every output lies between negative one and one.
+
+00:11:31.633 --> 00:11:38.590
+Independent projections remain independent after separate deterministic sine transformations,
+
+00:11:38.590 --> 00:11:41.358
+conditional on the fixed environment.
+
+00:11:41.558 --> 00:11:47.433
+This controls the generating components, not the gradients of a learned network.
+
+00:11:49.733 --> 00:11:53.158
+A zero uses the first component alone.
+
+00:11:53.358 --> 00:11:57.958
+B combines that familiar component with half of a new one.
+
+00:11:58.158 --> 00:12:03.233
+C combines the same familiar component with a different new one.
+
+00:12:03.433 --> 00:12:07.433
+These relationships create opportunities for reuse.
+
+00:12:07.633 --> 00:12:10.758
+The colors denote ground-truth functions.
+
+00:12:10.958 --> 00:12:16.408
+They do not assert that a neural expert learns one particular component.
+
+00:12:17.208 --> 00:12:20.783
+D uses distinct components three and four.
+
+00:12:20.983 --> 00:12:27.783
+A one is a changed version of the A parent, combining component zero with component four.
+
+00:12:27.983 --> 00:12:31.758
+It connects structures encountered in different tasks.
+
+00:12:31.958 --> 00:12:37.183
+Returning to A zero asks whether its older version remains available.
+
+00:12:37.383 --> 00:12:42.108
+A zero and A one are distinct evaluation capabilities.
+
+00:12:44.433 --> 00:12:48.933
+The variance of a weighted sum is not the sum of its weights.
+
+00:12:49.133 --> 00:12:51.508
+Start from this identity.
+
+00:12:51.708 --> 00:12:57.808
+Our components have unit variance and are independent, so their covariance is zero.
+
+00:12:58.008 --> 00:13:05.185
+With weights one and one half, the variance becomes one plus one quarter, equal to one point two
+
+00:13:05.185 --> 00:13:05.558
+five.
+
+00:13:06.358 --> 00:13:10.808
+Variance scales with the square of a multiplicative constant.
+
+00:13:11.008 --> 00:13:17.333
+Dividing by the square root of one point two five therefore restores unit variance.
+
+00:13:17.533 --> 00:13:24.658
+Two equally weighted independent components similarly require division by square root of two.
+
+00:13:24.858 --> 00:13:31.083
+This keeps signal scales comparable; it does not make the tasks equally easy to learn.
+
+00:13:33.400 --> 00:13:41.166
+For arithmetic we choose a simple valid orthonormal example, not a recorded random experimental
+
+00:13:41.166 --> 00:13:41.575
+draw.
+
+00:13:41.775 --> 00:13:45.625
+These two directions mix the first two coordinates.
+
+00:13:45.825 --> 00:13:51.550
+Complete the five directions with the third, fourth and fifth coordinate axes.
+
+00:13:51.750 --> 00:13:56.750
+Their norms are one and every distinct dot product is zero.
+
+00:13:57.550 --> 00:14:00.450
+Take this seven-entry observation.
+
+00:14:00.650 --> 00:14:07.300
+The first projection is zero point six plus zero point two, divided by square root of two.
+
+00:14:07.500 --> 00:14:10.750
+The second uses their difference instead.
+
+00:14:10.950 --> 00:14:17.175
+In this deliberately simple example the last two coordinates do not affect the targets.
+
+00:14:17.375 --> 00:14:25.079
+In the actual random rotated environments, that irrelevant subspace is generally not aligned with
+
+00:14:25.079 --> 00:14:26.350
+coordinate axes.
+
+00:14:27.150 --> 00:14:34.100
+We have computed the hidden projections from the observable input rather than assuming their values.
+
+00:14:34.300 --> 00:14:40.150
+Next apply the same nonlinear transformation used by the real generator.
+
+00:14:40.350 --> 00:14:47.575
+Keep the normalization constant identical, so the whole worked example is internally consistent.
+
+00:14:49.900 --> 00:14:56.125
+The common denominator is approximately zero point seven zero three one six eight.
+
+00:14:56.325 --> 00:15:04.312
+Compute h zero as sine of one point five times zero point five six five six eight five, divided by
+
+00:15:04.312 --> 00:15:04.475
+d.
+
+00:15:04.675 --> 00:15:09.700
+Compute h one the same way from zero point two eight two eight four three.
+
+00:15:09.900 --> 00:15:14.850
+The resulting values will be displayed with calculator precision.
+
+00:15:15.650 --> 00:15:23.315
+These rounded values produce the noiseless task B target by adding h zero and half of h one, then
+
+00:15:23.315 --> 00:15:26.950
+dividing by square root of one point two five.
+
+00:15:27.150 --> 00:15:33.825
+Values above one are allowed because normalization controlled variance, not amplitude.
+
+00:15:34.025 --> 00:15:41.174
+Add an illustrative noise realization of zero point zero three, giving approximately one point two
+
+00:15:41.174 --> 00:15:42.925
+four six one nine eight.
+
+00:15:43.125 --> 00:15:48.175
+The numerical verification supplies the unrounded calculation.
+
+00:15:48.975 --> 00:15:56.466
+The learner input contains the seven observed coordinates, four parent indicators, and one version
+
+00:15:56.466 --> 00:15:56.925
+token.
+
+00:15:57.125 --> 00:16:02.125
+B has indicator zero, one, zero, zero and version zero.
+
+00:16:02.325 --> 00:16:07.900
+A zero and A one instead use version negative one and positive one.
+
+00:16:08.100 --> 00:16:10.450
+The target is a scalar.
+
+00:16:10.650 --> 00:16:15.725
+Hidden directions and components stay behind the generator boundary.
+
+00:16:18.033 --> 00:16:21.258
+The network receives x and predicts y.
+
+00:16:21.458 --> 00:16:27.908
+It is not trained to reconstruct z, which is already observed, or explicitly recover Q.
+
+00:16:28.108 --> 00:16:33.158
+Squared error penalizes the difference between prediction and target.
+
+00:16:33.358 --> 00:16:40.906
+Observation noise has standard deviation zero point one and variance zero point zero one; even the
+
+00:16:40.906 --> 00:16:45.758
+correct conditional mean cannot predict each noise realization.
+
+00:16:46.558 --> 00:16:53.374
+The actual schedule contains these twelve visits, with one hundred updates per visit and sixteen
+
+00:16:53.374 --> 00:16:55.433
+training examples per update.
+
+00:16:55.633 --> 00:16:59.708
+The synthetic benchmark is deliberately tractable.
+
+00:16:59.908 --> 00:17:07.027
+Its purpose is to examine sequential learning under resource limits, not to demonstrate a uniquely
+
+00:17:07.027 --> 00:17:09.133
+difficult regression problem.
+
+00:17:09.333 --> 00:17:16.258
+Independent evaluation later asks whether the observations transfer beyond this construction.
+
+00:17:18.567 --> 00:17:27.117
+A width w expert first multiplies the twelve-entry input by a matrix W, then adds a bias vector b.
+
+00:17:27.317 --> 00:17:30.867
+Each hidden unit forms a different weighted sum.
+
+00:17:31.067 --> 00:17:38.860
+Tanh bends that sum into a nonlinear response, and the vector v combines the hidden responses into
+
+00:17:38.860 --> 00:17:40.292
+one scalar output.
+
+00:17:41.092 --> 00:17:45.342
+There is no output bias in this synthetic architecture.
+
+00:17:45.542 --> 00:17:51.717
+Count twelve input weights, one hidden bias and one output weight per hidden unit.
+
+00:17:51.917 --> 00:17:54.992
+That is fourteen parameters per unit.
+
+00:17:55.192 --> 00:18:00.842
+Width thirty-two therefore stores four hundred forty-eight expert parameters.
+
+00:18:01.042 --> 00:18:07.117
+Counting parameters is one control, not a claim of identical computation.
+
+00:18:09.433 --> 00:18:14.883
+A uses one width-thirty-two monolith with the prescribed output scaling.
+
+00:18:15.083 --> 00:18:18.708
+F selects one of two width-sixteen experts.
+
+00:18:18.908 --> 00:18:24.158
+C selects a pair from four width-eight experts and adds their outputs.
+
+00:18:24.358 --> 00:18:28.433
+All store four hundred forty-eight expert parameters.
+
+00:18:28.633 --> 00:18:33.183
+C has six possible pairs because four choose two equals six.
+
+00:18:33.983 --> 00:18:39.533
+D makes module zero mandatory and selects one of three routed modules.
+
+00:18:39.733 --> 00:18:45.458
+It also stores four width-eight modules, but has only three possible routes.
+
+00:18:45.658 --> 00:18:51.008
+Comparing D with C changes both mandatory sharing and route count.
+
+00:18:51.208 --> 00:18:55.108
+It cannot isolate the causal effect of sharing alone.
+
+00:18:55.308 --> 00:19:00.208
+Possible compositions are not automatically acquired skills.
+
+00:19:02.533 --> 00:19:09.033
+C, D and F use an exponential moving average of permitted quality evidence.
+
+00:19:09.233 --> 00:19:15.533
+This update retains eighty percent of the old score and adds twenty percent of the new loss.
+
+00:19:15.733 --> 00:19:17.658
+Lower is better.
+
+00:19:17.858 --> 00:19:23.358
+A switching cost of zero point one discourages changing learning paths.
+
+00:19:23.558 --> 00:19:27.633
+The first one hundred updates use a prescribed path.
+
+00:19:28.433 --> 00:19:32.058
+The current prediction is fixed before its feedback.
+
+00:19:32.258 --> 00:19:37.008
+A later learning allocation need not equal the serving route.
+
+00:19:37.208 --> 00:19:43.411
+The synthetic study provides a separate quality packet, with eight examples scored by the
+
+00:19:43.411 --> 00:19:45.083
+architectural selectors.
+
+00:19:45.283 --> 00:19:50.933
+B uses balanced global matching; E relaxes that ownership constraint.
+
+00:19:51.133 --> 00:19:59.386
+F is the local-selector whole-expert control, so C versus F is more informative about segmentation
+
+00:19:59.386 --> 00:20:00.733
+than C versus B.
+
+00:20:03.033 --> 00:20:08.608
+G replaces the local quality selector with a trainable linear router.
+
+00:20:08.808 --> 00:20:12.233
+Four logits score the modules for each input.
+
+00:20:12.433 --> 00:20:15.183
+Top two chooses their membership.
+
+00:20:15.383 --> 00:20:22.476
+Within that chosen pair, softmax exponentiates and normalizes the logits into positive weights
+
+00:20:22.476 --> 00:20:23.608
+summing to one.
+
+00:20:23.808 --> 00:20:28.283
+Membership selection and weighting are different operations.
+
+00:20:29.083 --> 00:20:36.765
+G has four width-seven experts and fifty-two router parameters: four times twelve weights plus four
+
+00:20:36.765 --> 00:20:37.308
+biases.
+
+00:20:37.508 --> 00:20:44.733
+Its output has the protocol factor two, so equal selected weights recover a simple pair sum.
+
+00:20:44.933 --> 00:20:52.633
+H has the same expert widths and an EMA selector, storing three hundred ninety-two parameters.
+
+00:20:52.833 --> 00:21:00.191
+G versus H compares the complete packages, not an isolated change after identical training
+
+00:21:00.191 --> 00:21:01.008
+histories.
+
+00:21:03.333 --> 00:21:08.608
+A derivative measures how a small change in one quantity changes another.
+
+00:21:08.808 --> 00:21:16.197
+If prediction is one point two and the target is one, squared error is zero point zero four, and its
+
+00:21:16.197 --> 00:21:20.408
+derivative with respect to prediction is zero point four.
+
+00:21:20.608 --> 00:21:25.583
+To reduce loss locally, move prediction in the opposite direction.
+
+00:21:26.383 --> 00:21:31.683
+The chain rule translates that output error into parameter derivatives.
+
+00:21:31.883 --> 00:21:35.808
+The gradient collects those derivatives into a vector.
+
+00:21:36.008 --> 00:21:40.233
+Gradient descent subtracts a small learning-rate multiple.
+
+00:21:40.433 --> 00:21:46.933
+This is a local direction, not a promise that any large step will improve every task.
+
+00:21:47.133 --> 00:21:54.308
+The geometric arrows are a two-dimensional illustration of a much larger parameter space.
+
+00:21:56.633 --> 00:21:59.908
+Keep the intermediate quantities visible.
+
+00:22:00.108 --> 00:22:03.833
+The derivative with respect to output weights is h.
+
+00:22:04.033 --> 00:22:11.719
+The derivative with respect to a hidden preactivation multiplies its output weight by one minus tanh
+
+00:22:11.719 --> 00:22:12.333
+squared.
+
+00:22:12.533 --> 00:22:15.708
+This follows from the derivative of tanh.
+
+00:22:15.908 --> 00:22:21.083
+The input then enters the matrix gradient through an outer product.
+
+00:22:21.883 --> 00:22:29.533
+For a composed output f i plus f j, both selected functions contribute to the prediction error.
+
+00:22:29.733 --> 00:22:34.183
+Each receives the derivative of the same complete-path loss.
+
+00:22:34.383 --> 00:22:38.108
+Inactive expert blocks receive zero update.
+
+00:22:38.308 --> 00:22:45.613
+The implementation also clips the joint gradient norm at ten and uses one joint parameter commit; a
+
+00:22:45.613 --> 00:22:50.408
+diagram showing activation alone would miss those learning rules.
+
+00:22:52.733 --> 00:22:55.283
+Hold the selected set fixed.
+
+00:22:55.483 --> 00:23:01.808
+Differentiating exponential divided by its selected sum uses the quotient rule.
+
+00:23:02.008 --> 00:23:10.133
+When i equals j, the numerator and denominator both change; otherwise only the denominator changes.
+
+00:23:10.333 --> 00:23:14.583
+Combining the cases yields this softmax derivative.
+
+00:23:14.783 --> 00:23:19.858
+The indicator is one if the indices match and zero otherwise.
+
+00:23:20.658 --> 00:23:28.108
+Substitute the softmax derivative into the weighted prediction and collect the common pi j factor.
+
+00:23:28.308 --> 00:23:33.233
+A selected expert is compared with the selected weighted average.
+
+00:23:33.433 --> 00:23:38.183
+Multiply again by the loss derivative to train the router.
+
+00:23:38.383 --> 00:23:44.283
+Hard top-two membership itself is discontinuous and is not differentiated.
+
+00:23:44.483 --> 00:23:51.208
+Branch gradients are checked away from ties; route changes require separate interpretation.
+
+00:23:53.533 --> 00:23:56.033
+Return to the four experts.
+
+00:23:56.233 --> 00:23:59.108
+Input A selects zero and one.
+
+00:23:59.308 --> 00:24:02.158
+Input B selects two and three.
+
+00:24:02.358 --> 00:24:08.658
+Each prediction uses two experts, but the union across the batch contains all four.
+
+00:24:08.858 --> 00:24:13.658
+In G, that union determines expert update eligibility.
+
+00:24:13.858 --> 00:24:19.683
+This is a possible illustration, not an observed trace and not the learning rule of C.
+
+00:24:20.483 --> 00:24:23.908
+Condition on the current model and context.
+
+00:24:24.108 --> 00:24:31.985
+If the n inputs are conditionally independent and identically distributed, each misses expert m with
+
+00:24:31.985 --> 00:24:34.033
+probability one minus p m.
+
+00:24:34.233 --> 00:24:37.633
+All miss it with that probability raised to n.
+
+00:24:37.833 --> 00:24:40.958
+Taking the complement gives the formula.
+
+00:24:41.158 --> 00:24:47.533
+Independence between different experts is not required for this single-expert statement.
+
+00:24:48.333 --> 00:24:55.087
+With balanced selection probability one half, four independent inputs already give ninety-three
+
+00:24:55.087 --> 00:24:58.783
+point seven five percent eligibility for one expert.
+
+00:24:58.983 --> 00:25:06.558
+This is an idealized calculation, not a fit to the measured ninety-six point zero seven percent.
+
+00:25:06.758 --> 00:25:13.358
+Correlated inputs and unequal or changing route probabilities can change the result.
+
+00:25:13.558 --> 00:25:18.583
+Eligibility does not establish a nonzero update or damage.
+
+00:25:20.900 --> 00:25:25.450
+Replay stores a small permitted sample of past experience.
+
+00:25:25.650 --> 00:25:31.150
+Let r be the gradient of its loss, and g the proposed current gradient.
+
+00:25:31.350 --> 00:25:38.855
+A first-order Taylor expansion says the old loss changes approximately by negative learning rate
+
+00:25:38.855 --> 00:25:39.950
+times r dot g.
+
+00:25:40.150 --> 00:25:47.025
+If that dot product is negative, descending along g may increase the sampled old loss.
+
+00:25:47.825 --> 00:25:54.683
+A-GEM projects a conflicting current gradient onto the boundary perpendicular to the aggregate
+
+00:25:54.683 --> 00:25:55.850
+replay gradient.
+
+00:25:56.050 --> 00:26:01.400
+Subtracting the component along r makes the new dot product zero.
+
+00:26:01.600 --> 00:26:05.175
+When the dot product is nonnegative, keep g.
+
+00:26:05.375 --> 00:26:10.000
+A zero replay gradient has no direction to constrain.
+
+00:26:10.200 --> 00:26:14.775
+The method comes from A-GEM, not a new theorem of this study.
+
+00:26:17.100 --> 00:26:19.775
+Take a two-parameter example.
+
+00:26:19.975 --> 00:26:25.800
+The current gradient is negative one, two, and the replay gradient is one, zero.
+
+00:26:26.000 --> 00:26:29.025
+Their dot product is negative one.
+
+00:26:29.225 --> 00:26:36.100
+Substituting into the projection adds one, zero to the current gradient, leaving zero, two.
+
+00:26:36.900 --> 00:26:41.550
+The projected vector lies on the compatibility boundary.
+
+00:26:41.750 --> 00:26:48.050
+Remember that the actual parameter motion is negative eta times this vector.
+
+00:26:48.250 --> 00:26:52.275
+This protects one sampled aggregate to first order.
+
+00:26:52.475 --> 00:27:00.104
+Individual capabilities can cancel inside that aggregate, replay can differ from the population, and
+
+00:27:00.104 --> 00:27:02.850
+finite steps have curvature effects.
+
+00:27:03.050 --> 00:27:09.300
+GEM uses multiple sampled constraints, but it does not remove those distinctions.
+
+00:27:11.633 --> 00:27:18.545
+If a historical capability used two modules together, its current replay prediction needs both
+
+00:27:18.545 --> 00:27:24.133
+partner functions, even when only one parameter block is eligible to change.
+
+00:27:24.333 --> 00:27:28.408
+C, D and F preserve historical complete routes.
+
+00:27:28.608 --> 00:27:35.391
+G re-evaluates the current dynamic function, including router gradients, and records past
+
+00:27:35.391 --> 00:27:38.058
+per-example routes for diagnostics.
+
+00:27:38.858 --> 00:27:45.358
+With a smooth fixed branch, the neglected Taylor term grows quadratically with step size.
+
+00:27:45.558 --> 00:27:51.758
+Hard route membership changes add another effect outside that branch calculation.
+
+00:27:51.958 --> 00:27:58.258
+Equal replay row limits also need not mean equal realized replay exposure.
+
+00:27:58.458 --> 00:28:05.543
+These are reasons to measure retention directly rather than treating a compatible gradient as a
+
+00:28:05.543 --> 00:28:07.183
+retention certificate.
+
+00:28:09.500 --> 00:28:16.914
+The architecture study crosses six configurations, two update rules, twelve environments and two
+
+00:28:16.914 --> 00:28:18.150
+initializations.
+
+00:28:18.350 --> 00:28:22.975
+The learned-router study uses eight configurations instead.
+
+00:28:23.175 --> 00:28:28.325
+That gives two hundred eighty-eight and three hundred eighty-four trajectories.
+
+00:28:28.525 --> 00:28:35.572
+Initializations are paired across comparisons, and environment-level results remain the basis of
+
+00:28:35.572 --> 00:28:42.325
+uncertainty; hundreds of correlated checkpoints are not hundreds of independent experiments.
+
+00:28:43.125 --> 00:28:48.325
+A paired comparison subtracts two outcomes under the same environment.
+
+00:28:48.525 --> 00:28:53.850
+Negative differences favor the candidate when lower loss is better.
+
+00:28:54.050 --> 00:29:00.375
+An uncertainty interval summarizes variation under the stated sampling design.
+
+00:29:00.575 --> 00:29:07.922
+It is not a ninety-five percent probability that this particular fixed parameter lies inside the
+
+00:29:07.922 --> 00:29:09.300
+observed interval.
+
+00:29:09.500 --> 00:29:15.000
+Multiple tested contrasts also require the prespecified correction.
+
+00:29:17.300 --> 00:29:23.969
+Holm sorts the p values and compares them sequentially with increasingly permissive thresholds,
+
+00:29:23.969 --> 00:29:26.075
+stopping at the first failure.
+
+00:29:26.275 --> 00:29:30.350
+It controls familywise error under its assumptions.
+
+00:29:30.550 --> 00:29:36.050
+The architecture family has eighteen tests and the learned-router family eight.
+
+00:29:36.250 --> 00:29:42.400
+Passing a significance threshold was only one part of the prospective decision.
+
+00:29:43.200 --> 00:29:50.069
+Prediction-led success also required at least ten percent mean relative improvement, favorable
+
+00:29:50.069 --> 00:29:56.500
+uncertainty, at least eight improving environments, and every retained-capability guard.
+
+00:29:56.700 --> 00:30:02.675
+This guard permits bounded harm relative to the reference at each specified endpoint.
+
+00:30:02.875 --> 00:30:08.200
+A favorable average cannot erase one failed protected condition.
+
+00:30:08.400 --> 00:30:14.400
+The architecture protocol also included a stated retention-led alternative.
+
+00:30:16.733 --> 00:30:23.628
+Fine-grained composition improved synthetic prediction over the selector-matched whole-expert
+
+00:30:23.628 --> 00:30:27.483
+control by three point four nine percent with A-GEM.
+
+00:30:27.683 --> 00:30:34.019
+That contrast survived Holm correction, but the improvement was smaller than the ten percent
+
+00:30:34.019 --> 00:30:39.183
+practical target and retention guards failed in ten of twelve environments.
+
+00:30:39.383 --> 00:30:45.458
+Statistical evidence for an effect did not establish the complete intended benefit.
+
+00:30:46.258 --> 00:30:53.855
+The shared block in D met the predefined multi-parent removal criterion in all twenty-four A-GEM
+
+00:30:53.855 --> 00:30:54.883
+trajectories.
+
+00:30:55.083 --> 00:31:02.376
+Yet D did not beat C on prediction, and the D versus C comparison changes route count as well as
+
+00:31:02.376 --> 00:31:02.983
+sharing.
+
+00:31:03.183 --> 00:31:10.158
+Useful within-model contribution is different from superiority of the complete architecture.
+
+00:31:12.467 --> 00:31:20.481
+G used two of four experts per input, while mean expert eligibility per batch was ninety-six point
+
+00:31:20.481 --> 00:31:23.017
+zero seven percent under A-GEM.
+
+00:31:23.217 --> 00:31:30.154
+Its dynamic function beat its own best weighted fixed pair in one hundred three of one hundred
+
+00:31:30.154 --> 00:31:32.442
+twenty final capability states.
+
+00:31:32.642 --> 00:31:37.967
+These are correlated states, not one hundred twenty independent trials.
+
+00:31:38.767 --> 00:31:45.978
+All eight mean prediction comparisons against the chosen controls favored those references, although
+
+00:31:45.978 --> 00:31:48.142
+none survived Holm correction.
+
+00:31:48.342 --> 00:31:53.417
+Every comparison failed retention guards in all twelve environments.
+
+00:31:53.617 --> 00:31:59.592
+These results do not establish an overall advantage for the learned routing package.
+
+00:31:59.792 --> 00:32:06.242
+Broad eligibility measures learning opportunity, not a causal explanation of forgetting.
+
+00:32:08.567 --> 00:32:12.467
+CLEAR provides naturally time-varying real images.
+
+00:32:12.667 --> 00:32:18.942
+This study uses frozen pretrained features rather than learning the image encoder.
+
+00:32:19.142 --> 00:32:26.292
+Two thousand forty-eight feature coordinates plus ten public context coordinates enter the heads.
+
+00:32:26.492 --> 00:32:34.167
+The released CLEAR-ten data retain eleven classes including background, and bucket zero is excluded.
+
+00:32:34.367 --> 00:32:39.642
+Our recurrence adaptation is not the official leaderboard protocol.
+
+00:32:40.442 --> 00:32:48.950
+Seventeen configurations include replay baselines: experience replay, DER plus plus, ER-ACE, a
+
+00:32:48.950 --> 00:32:52.842
+specified PVBF ablation, and linear replay.
+
+00:32:53.042 --> 00:33:00.092
+Twelve fixed-data order randomizations and two initializations give four hundred eight runs.
+
+00:33:00.292 --> 00:33:07.447
+Test features were generated locally with the released frozen encoder after development-image parity
+
+00:33:07.447 --> 00:33:12.242
+checks; that data-availability remedy is not a learner improvement.
+
+00:33:14.567 --> 00:33:18.317
+Classification produces one logit per class.
+
+00:33:18.517 --> 00:33:26.125
+Softmax turns them into probabilities, and cross entropy is negative log probability assigned to the
+
+00:33:26.125 --> 00:33:27.267
+observed class.
+
+00:33:27.467 --> 00:33:35.043
+A correct class with probability one half has loss about zero point six nine three; probability one
+
+00:33:35.043 --> 00:33:38.717
+tenth has loss about two point three zero three.
+
+00:33:38.917 --> 00:33:44.317
+Error rate instead records whether the highest-probability class is wrong.
+
+00:33:45.117 --> 00:33:51.520
+The success criterion required at least a two-percentage-point prediction reduction and all
+
+00:33:51.520 --> 00:33:52.717
+retention checks.
+
+00:33:52.917 --> 00:33:59.790
+Sixteen contrasts, twenty endpoints and twelve orders produce three thousand eight hundred forty
+
+00:33:59.790 --> 00:34:00.292
+guards.
+
+00:34:00.492 --> 00:34:05.017
+Initialization averages are taken within each order.
+
+00:34:05.217 --> 00:34:12.952
+Uncertainty is conditional on this dataset and these two initialization draws, not a claim about
+
+00:34:12.952 --> 00:34:14.967
+arbitrary image datasets.
+
+00:34:17.300 --> 00:34:24.821
+With A-GEM, C has error twelve point four nine four percent versus twelve point five five zero for
+
+00:34:24.821 --> 00:34:24.975
+F.
+
+00:34:25.175 --> 00:34:31.876
+Their difference is zero point zero five six percentage points, far smaller than the two-point
+
+00:34:31.876 --> 00:34:32.375
+target.
+
+00:34:32.575 --> 00:34:38.475
+This is a percentage-point difference, not a five point six percent relative gain.
+
+00:34:39.275 --> 00:34:47.060
+The monolith and all five external baselines predicted better than C in every reporting order under
+
+00:34:47.060 --> 00:34:48.475
+both update rules.
+
+00:34:48.675 --> 00:34:55.125
+The selected chart shows descriptive error levels, not new pairwise significance claims.
+
+00:34:55.325 --> 00:34:58.725
+No complete CLEAR success criterion passed.
+
+00:34:58.925 --> 00:35:05.656
+The earlier synthetic benefits remain evidence in their own setting; they do not override this
+
+00:35:05.656 --> 00:35:07.375
+independent-data result.
+
+00:35:09.700 --> 00:35:17.200
+All forty-eight C trajectories trained modules zero and one exclusively; modules two and three never
+
+00:35:17.200 --> 00:35:17.800
+changed.
+
+00:35:18.000 --> 00:35:22.825
+The selector-matched F control trained its first whole expert only.
+
+00:35:23.025 --> 00:35:30.075
+This is actual parameter-change evidence, different from the synthetic G eligibility measurement.
+
+00:35:30.275 --> 00:35:36.975
+Having six possible pairs did not demonstrate adaptively trained multi-path reuse.
+
+00:35:37.775 --> 00:35:45.353
+Cold start, the moving average, switching costs and absent exploration are possible explanations,
+
+00:35:45.353 --> 00:35:47.775
+not causally isolated findings.
+
+00:35:47.975 --> 00:35:52.875
+The same diagram can conceal very different learning behavior.
+
+00:35:53.075 --> 00:35:59.943
+Measure stored resources, selected computation, permitted updates, actual changes, useful
+
+00:35:59.943 --> 00:36:03.725
+contribution and retained performance separately.
+
+00:36:06.033 --> 00:36:12.410
+You can now explain why random fixed directions produce a learnable relationship, how task
+
+00:36:12.410 --> 00:36:19.424
+components are normalized, how predictions and gradients move through modules, and why sparse input
+
+00:36:19.424 --> 00:36:22.683
+routing can expose many parameters to a batch.
+
+00:36:22.883 --> 00:36:30.033
+You can also explain why compatible sampled gradients do not certify long-run retention.
+
+00:36:30.833 --> 00:36:38.446
+The historical GAUSE investigation found null-model and memory-matching explanations for earlier
+
+00:36:38.446 --> 00:36:43.758
+headlines; not every proposed mechanism was comprehensively tested.
+
+00:36:43.958 --> 00:36:49.533
+The later architectural studies preserved positive and negative outcomes.
+
+00:36:49.733 --> 00:36:56.483
+Their supported contribution is an empirical account of learning allocation, not validated
+
+00:36:56.483 --> 00:37:02.708
+algorithmic superiority, recovered semantic components, or a new retention theorem.
+
+00:37:02.908 --> 00:37:08.533
+The transcript links the complete papers, sources and reproduction instructions.
