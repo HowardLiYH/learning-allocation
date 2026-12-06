@@ -32,7 +32,7 @@ A network can contain many experts and activate only a few for a prediction. We 
 
 ## Watch the full ground-up tutorial
 
-https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-05/full-tutorial.mp4
+https://github.com/user-attachments/assets/b6ec8847-592a-4c7a-98cf-200cf36b627e
 
 **37:10 · 8 chapters · Michael narration · Manim animation · English captions.** Follow the synthetic data construction, model architecture, mathematical derivations and completed results step by step. Worked examples and measured findings are labeled separately.
 
