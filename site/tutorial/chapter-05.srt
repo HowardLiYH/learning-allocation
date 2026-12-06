@@ -1,0 +1,171 @@
+1
+00:00:00,500 --> 00:00:09,050
+A width w expert first multiplies the twelve-entry input by a matrix W, then adds a bias vector b.
+
+2
+00:00:09,250 --> 00:00:12,800
+Each hidden unit forms a different weighted sum.
+
+3
+00:00:13,000 --> 00:00:20,794
+Tanh bends that sum into a nonlinear response, and the vector v combines the hidden responses into
+
+4
+00:00:20,794 --> 00:00:22,225
+one scalar output.
+
+5
+00:00:23,025 --> 00:00:27,275
+There is no output bias in this synthetic architecture.
+
+6
+00:00:27,475 --> 00:00:33,650
+Count twelve input weights, one hidden bias and one output weight per hidden unit.
+
+7
+00:00:33,850 --> 00:00:36,925
+That is fourteen parameters per unit.
+
+8
+00:00:37,125 --> 00:00:42,775
+Width thirty-two therefore stores four hundred forty-eight expert parameters.
+
+9
+00:00:42,975 --> 00:00:49,050
+Counting parameters is one control, not a claim of identical computation.
+
+10
+00:00:51,367 --> 00:00:56,817
+A uses one width-thirty-two monolith with the prescribed output scaling.
+
+11
+00:00:57,017 --> 00:01:00,642
+F selects one of two width-sixteen experts.
+
+12
+00:01:00,842 --> 00:01:06,092
+C selects a pair from four width-eight experts and adds their outputs.
+
+13
+00:01:06,292 --> 00:01:10,367
+All store four hundred forty-eight expert parameters.
+
+14
+00:01:10,567 --> 00:01:15,117
+C has six possible pairs because four choose two equals six.
+
+15
+00:01:15,917 --> 00:01:21,467
+D makes module zero mandatory and selects one of three routed modules.
+
+16
+00:01:21,667 --> 00:01:27,392
+It also stores four width-eight modules, but has only three possible routes.
+
+17
+00:01:27,592 --> 00:01:32,942
+Comparing D with C changes both mandatory sharing and route count.
+
+18
+00:01:33,142 --> 00:01:37,042
+It cannot isolate the causal effect of sharing alone.
+
+19
+00:01:37,242 --> 00:01:42,142
+Possible compositions are not automatically acquired skills.
+
+20
+00:01:44,467 --> 00:01:50,967
+C, D and F use an exponential moving average of permitted quality evidence.
+
+21
+00:01:51,167 --> 00:01:57,467
+This update retains eighty percent of the old score and adds twenty percent of the new loss.
+
+22
+00:01:57,667 --> 00:01:59,592
+Lower is better.
+
+23
+00:01:59,792 --> 00:02:05,292
+A switching cost of zero point one discourages changing learning paths.
+
+24
+00:02:05,492 --> 00:02:09,567
+The first one hundred updates use a prescribed path.
+
+25
+00:02:10,367 --> 00:02:13,992
+The current prediction is fixed before its feedback.
+
+26
+00:02:14,192 --> 00:02:18,942
+A later learning allocation need not equal the serving route.
+
+27
+00:02:19,142 --> 00:02:25,344
+The synthetic study provides a separate quality packet, with eight examples scored by the
+
+28
+00:02:25,344 --> 00:02:27,017
+architectural selectors.
+
+29
+00:02:27,217 --> 00:02:32,867
+B uses balanced global matching; E relaxes that ownership constraint.
+
+30
+00:02:33,067 --> 00:02:41,319
+F is the local-selector whole-expert control, so C versus F is more informative about segmentation
+
+31
+00:02:41,319 --> 00:02:42,667
+than C versus B.
+
+32
+00:02:44,967 --> 00:02:50,542
+G replaces the local quality selector with a trainable linear router.
+
+33
+00:02:50,742 --> 00:02:54,167
+Four logits score the modules for each input.
+
+34
+00:02:54,367 --> 00:02:57,117
+Top two chooses their membership.
+
+35
+00:02:57,317 --> 00:03:04,410
+Within that chosen pair, softmax exponentiates and normalizes the logits into positive weights
+
+36
+00:03:04,410 --> 00:03:05,542
+summing to one.
+
+37
+00:03:05,742 --> 00:03:10,217
+Membership selection and weighting are different operations.
+
+38
+00:03:11,017 --> 00:03:18,699
+G has four width-seven experts and fifty-two router parameters: four times twelve weights plus four
+
+39
+00:03:18,699 --> 00:03:19,242
+biases.
+
+40
+00:03:19,442 --> 00:03:26,667
+Its output has the protocol factor two, so equal selected weights recover a simple pair sum.
+
+41
+00:03:26,867 --> 00:03:34,567
+H has the same expert widths and an EMA selector, storing three hundred ninety-two parameters.
+
+42
+00:03:34,767 --> 00:03:42,124
+G versus H compares the complete packages, not an isolated change after identical training
+
+43
+00:03:42,124 --> 00:03:42,942
+histories.

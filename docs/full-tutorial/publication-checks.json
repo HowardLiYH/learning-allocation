@@ -1,0 +1,17 @@
+{
+  "repo": "learning-allocation",
+  "pages": {
+    "site/index.html": {
+      "links_checked": 101,
+      "unique_ids": 29
+    },
+    "site/tutorial/index.html": {
+      "links_checked": 142,
+      "unique_ids": 9
+    }
+  },
+  "chapters": 8,
+  "readme_links": true,
+  "video_hashes_match_verified_build": true,
+  "historical_science_unchanged": true
+}

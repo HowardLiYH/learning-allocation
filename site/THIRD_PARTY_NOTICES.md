@@ -9,6 +9,6 @@ This page adapts [Academic Project Page Template](https://github.com/eliahuhorwi
 - The adapted website HTML/CSS/JavaScript is distributed under CC BY-SA 4.0. Attribution does not imply endorsement by the template authors.
 - Vendored Bulma CSS retains the MIT license stated in its header (Jeremy Thomas). It is separately licensed; CC BY-SA does not replace that license.
 - The research paper, data summaries, original figures, presentation media and inspection code retain the repository's MIT license. The CLEAR dataset, source images and encoder weights are not redistributed here.
-- The video uses the installed macOS Samantha synthetic voice. It is not a recording or imitation of Yuhao Li. The script is based solely on the completed research record.
+- The original 2:42 presentation uses the installed macOS Samantha synthetic voice. The later short animation and full tutorial use Kokoro Michael (`am_michael`). It is not a recording or imitation of Yuhao Li. The script is based solely on the completed research record.
 
 The exact template source hashes and editorial provenance are recorded in [`docs/project-page/`](https://github.com/HowardLiYH/learning-allocation/tree/main/docs/project-page).

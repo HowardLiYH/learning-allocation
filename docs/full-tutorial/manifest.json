@@ -1,0 +1,47 @@
+{
+  "title": "Learning Allocation",
+  "published_package": "full-tutorial-2026-12-05",
+  "duration_seconds": 2230.333333333333,
+  "chapters": 8,
+  "voice": "am_michael",
+  "video_url": "https://github.com/user-attachments/assets/b6ec8847-592a-4c7a-98cf-200cf36b627e",
+  "release_url": "https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-05/",
+  "assets": {
+    "chapter-03.mp4": {
+      "bytes": 12639350,
+      "sha256": "86a73b1e637fe2078b2f895b83b706446712898f204d0aae2312df6f251afdf6"
+    },
+    "chapter-02.mp4": {
+      "bytes": 9688526,
+      "sha256": "f492c9c647f647eefcd8d6ad374d4a54f839cf3587d21bd9e0cbe4e3cf1f0ab9"
+    },
+    "chapter-01.mp4": {
+      "bytes": 7463919,
+      "sha256": "c2449338ade3694efb5b7976ba90f44bc87ebdc592f6396462ae59749fe342fe"
+    },
+    "chapter-05.mp4": {
+      "bytes": 10260814,
+      "sha256": "7cff54846bd19677d4e51ad0173952f71d9a9f6db3278332e8b80a88a52ca030"
+    },
+    "chapter-04.mp4": {
+      "bytes": 13768414,
+      "sha256": "00d5c18016a1f931f6b31fe59b37f746e41a48fbe084a55d56f2782d35aa69fd"
+    },
+    "chapter-06.mp4": {
+      "bytes": 17294378,
+      "sha256": "da97cd4908d339b3d374153baf019f6640d2161babff7f019b574ae15886b416"
+    },
+    "full-tutorial.mp4": {
+      "bytes": 93824135,
+      "sha256": "235e84a0632b8057679dbd1679581e38a938865d3beddb2d2048a531d81d4374"
+    },
+    "chapter-07.mp4": {
+      "bytes": 9785440,
+      "sha256": "776220226d48645957cc1ee6debf90cd0bf2efee757419f02d74d04c9f5de231"
+    },
+    "chapter-08.mp4": {
+      "bytes": 12965639,
+      "sha256": "273dfd33f3bd304049c9c54a4ab68432dba8ec4dbdaa814c2f4bf51df1512b01"
+    }
+  }
+}
