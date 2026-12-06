@@ -1,9 +1,9 @@
 {
   "project": "learning",
-  "scenes": 37,
-  "equations": 79,
-  "caption_cues": 409,
-  "duration_seconds": 2230.333333333333,
+  "scenes": 40,
+  "equations": 90,
+  "caption_cues": 507,
+  "duration_seconds": 2545.7666666666664,
   "chapters": 8,
   "video_dimensions": [
     1920,
@@ -13,6 +13,6 @@
   "source_consistency": true,
   "synchronized": true,
   "all_local_links_exist": true,
-  "decoded_frames": 66910,
+  "decoded_frames": 76373,
   "errors": 0
 }

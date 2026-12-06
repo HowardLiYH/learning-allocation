@@ -6,6 +6,7 @@ os.environ.update(HF_HOME=str(WORK/'voice-samples/kokoro/.cache/huggingface'),HF
 from kokoro_narration import synthesize,REVISION,VOICE
 import numpy as np
 import soundfile as sf
+from caption_segments import split_caption
 
 def build(name):
     spec=importlib.util.spec_from_file_location(name,ROOT/'source'/f'{name}.py')
@@ -25,17 +26,9 @@ def build(name):
                     if not path.exists(): synthesize(sentence,path,1.0)
                     a,sr=sf.read(path);assert sr==24000
                     dur=len(a)/sr
-                    # Sentence boundaries are measured; within-sentence caption splits are proportional.
-                    words=sentence.split(); parts=[]; current=[]
-                    for word in words:
-                        if len(' '.join(current+[word]))>100 and current:
-                            parts.append(' '.join(current));current=[]
-                        current.append(word)
-                    if current:parts.append(' '.join(current))
-                    total=sum(len(p) for p in parts);offset=pos
-                    for p in parts:
-                        length=dur*len(p)/total
-                        caps.append(dict(start=offset,end=offset+length,text=p));offset+=length
+                    # Keep phrase sizes balanced; no tiny terminal word fragments.
+                    for cap in split_caption(sentence,dur):
+                        caps.append(dict(start=pos+cap['start'],end=pos+cap['end'],text=cap['text']))
                     chunks.extend([a,np.zeros(4800)]);pos+=dur+.2
                 chunks.append(np.zeros(14400));pos+=.6
                 st['end']=pos

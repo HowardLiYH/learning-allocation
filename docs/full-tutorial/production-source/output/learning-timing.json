@@ -1,6 +1,7 @@
 {
   "title": "learning",
   "voice": "am_michael",
+  "model_revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
   "speed": 1.0,
   "chapters": [
     {
@@ -50,18 +51,23 @@
             },
             {
               "start": 20.400000000000002,
+              "end": 24.0,
+              "text": "Our question is what these architectural choices"
+            },
+            {
+              "start": 24.0,
               "end": 27.450000000000003,
-              "text": "Our question is what these architectural choices actually cause the system to learn and retain."
+              "text": "actually cause the system to learn and retain."
             },
             {
               "start": 28.250000000000004,
-              "end": 34.47864077669903,
-              "text": "We will construct the data, build the predictors, follow their gradients, and interpret the"
+              "end": 31.603883495145634,
+              "text": "We will construct the data, build the predictors,"
             },
             {
-              "start": 34.47864077669903,
+              "start": 31.603883495145634,
               "end": 35.300000000000004,
-              "text": "experiments."
+              "text": "follow their gradients, and interpret the experiments."
             },
             {
               "start": 35.5,
@@ -75,13 +81,13 @@
             },
             {
               "start": 46.825,
-              "end": 54.346259842519686,
-              "text": "The results include useful contributions and negative findings; this is not a demonstration of a"
+              "end": 51.76082677165355,
+              "text": "The results include useful contributions and negative findings;"
             },
             {
-              "start": 54.346259842519686,
-              "end": 56.775,
-              "text": "universally superior algorithm."
+              "start": 51.76082677165355,
+              "end": 56.775000000000006,
+              "text": "this is not a demonstration of a universally superior algorithm."
             }
           ]
         },
@@ -130,8 +136,13 @@
             },
             {
               "start": 17.725,
-              "end": 24.9,
-              "text": "A low error on the current task therefore does not tell us whether the earlier capability survives."
+              "end": 21.385714285714286,
+              "text": "A low error on the current task therefore does not"
+            },
+            {
+              "start": 21.385714285714286,
+              "end": 24.900000000000002,
+              "text": "tell us whether the earlier capability survives."
             },
             {
               "start": 25.700000000000003,
@@ -140,18 +151,23 @@
             },
             {
               "start": 32.150000000000006,
-              "end": 38.342105263157904,
-              "text": "We want a setting with known opportunities for reuse, a fixed resource budget, and separate"
+              "end": 36.91315789473685,
+              "text": "We want a setting with known opportunities for reuse, a fixed resource"
             },
             {
-              "start": 38.342105263157904,
-              "end": 41.20000000000001,
-              "text": "measurements of acquisition and retention."
+              "start": 36.91315789473685,
+              "end": 41.2,
+              "text": "budget, and separate measurements of acquisition and retention."
             },
             {
               "start": 41.400000000000006,
+              "end": 45.20531914893618,
+              "text": "That is why we construct a small artificial world"
+            },
+            {
+              "start": 45.20531914893618,
               "end": 48.7,
-              "text": "That is why we construct a small artificial world before moving to independent real-image data."
+              "text": "before moving to independent real-image data."
             }
           ]
         },
@@ -204,13 +220,13 @@
             },
             {
               "start": 21.625000000000004,
-              "end": 28.760036496350367,
-              "text": "We adapt these principles to small supervised continual learners; we do not reproduce their language"
+              "end": 26.262773722627742,
+              "text": "We adapt these principles to small supervised continual learners;"
             },
             {
-              "start": 28.760036496350367,
-              "end": 31.400000000000002,
-              "text": "models or their large-scale training."
+              "start": 26.262773722627742,
+              "end": 31.400000000000006,
+              "text": "we do not reproduce their language models or their large-scale training."
             },
             {
               "start": 32.2,
@@ -224,18 +240,23 @@
             },
             {
               "start": 43.550000000000004,
+              "end": 47.1,
+              "text": "These references explain the ingredients, not a"
+            },
+            {
+              "start": 47.1,
               "end": 50.650000000000006,
-              "text": "These references explain the ingredients, not a claim that our combination is new or must work."
+              "text": "claim that our combination is new or must work."
             },
             {
               "start": 50.85,
-              "end": 58.08650793650794,
-              "text": "The companion transcript links the literature and distinguishes implemented controls from related"
+              "end": 55.550000000000004,
+              "text": "The companion transcript links the literature and distinguishes"
             },
             {
-              "start": 58.08650793650794,
-              "end": 60.25000000000001,
-              "text": "methods we did not reproduce."
+              "start": 55.550000000000004,
+              "end": 60.25,
+              "text": "implemented controls from related methods we did not reproduce."
             }
           ]
         }
@@ -313,13 +334,13 @@
             },
             {
               "start": 43.625000000000014,
-              "end": 50.25964566929135,
-              "text": "Five orthonormal directions require at least five dimensions; seven leaves an additional"
+              "end": 48.22401574803151,
+              "text": "Five orthonormal directions require at least five dimensions;"
             },
             {
-              "start": 50.25964566929135,
-              "end": 53.20000000000001,
-              "text": "two-dimensional perpendicular subspace."
+              "start": 48.22401574803151,
+              "end": 53.20000000000002,
+              "text": "seven leaves an additional two-dimensional perpendicular subspace."
             }
           ]
         },
@@ -381,18 +402,23 @@
             },
             {
               "start": 34.025000000000006,
-              "end": 41.950217391304356,
-              "text": "Transposing Q gives five rows and seven columns, so multiplying it by a seven-entry input produces"
+              "end": 39.11978260869566,
+              "text": "Transposing Q gives five rows and seven columns, so multiplying"
             },
             {
-              "start": 41.950217391304356,
-              "end": 43.32500000000001,
-              "text": "five projections."
+              "start": 39.11978260869566,
+              "end": 43.325,
+              "text": "it by a seven-entry input produces five projections."
             },
             {
               "start": 43.525000000000006,
+              "end": 47.47500000000001,
+              "text": "Matrix dimensions are a useful error check: five"
+            },
+            {
+              "start": 47.47500000000001,
               "end": 51.425000000000004,
-              "text": "Matrix dimensions are a useful error check: five by seven, times seven by one, gives five by one."
+              "text": "by seven, times seven by one, gives five by one."
             },
             {
               "start": 51.62500000000001,
@@ -430,13 +456,13 @@
           "captions": [
             {
               "start": 0.5,
-              "end": 7.984451219512195,
-              "text": "The implementation draws a seven by five Gaussian matrix and applies a reduced QR decomposition to"
+              "end": 6.686128048780487,
+              "text": "The implementation draws a seven by five Gaussian matrix and applies a reduced QR"
             },
             {
-              "start": 7.984451219512195,
+              "start": 6.686128048780487,
               "end": 13.024999999999999,
-              "text": "produce orthonormal columns, with a deterministic sign convention."
+              "text": "decomposition to produce orthonormal columns, with a deterministic sign convention."
             },
             {
               "start": 13.225,
@@ -450,18 +476,23 @@
             },
             {
               "start": 19.674999999999997,
-              "end": 26.772,
-              "text": "New observations and observation noise are drawn repeatedly while the hidden directions remain"
+              "end": 23.298999999999996,
+              "text": "New observations and observation noise are drawn"
             },
             {
-              "start": 26.772,
-              "end": 27.224999999999998,
-              "text": "fixed."
+              "start": 23.298999999999996,
+              "end": 27.224999999999994,
+              "text": "repeatedly while the hidden directions remain fixed."
             },
             {
               "start": 28.025,
+              "end": 31.551666666666666,
+              "text": "Randomly choosing a function once still leaves"
+            },
+            {
+              "start": 31.551666666666666,
               "end": 34.925,
-              "text": "Randomly choosing a function once still leaves a stable input-output relationship to learn."
+              "text": "a stable input-output relationship to learn."
             },
             {
               "start": 35.125,
@@ -475,18 +506,23 @@
             },
             {
               "start": 44.025,
+              "end": 46.946505376344085,
+              "text": "Different environment seeds create different"
+            },
+            {
+              "start": 46.946505376344085,
               "end": 50.199999999999996,
-              "text": "Different environment seeds create different hidden functions and separately trained learners."
+              "text": "hidden functions and separately trained learners."
             },
             {
               "start": 50.4,
-              "end": 57.27007874015748,
-              "text": "A fixed relationship makes statistical learning meaningful; it does not guarantee our finite network"
+              "end": 54.65944881889764,
+              "text": "A fixed relationship makes statistical learning meaningful; it"
             },
             {
-              "start": 57.27007874015748,
+              "start": 54.65944881889764,
               "end": 59.125,
-              "text": "will learn it successfully."
+              "text": "does not guarantee our finite network will learn it successfully."
             }
           ]
         },
@@ -653,8 +689,13 @@
             },
             {
               "start": 52.25000000000001,
+              "end": 55.481666666666676,
+              "text": "Distinct orthonormal directions give zero,"
+            },
+            {
+              "start": 55.481666666666676,
               "end": 59.175000000000004,
-              "text": "Distinct orthonormal directions give zero, and each individual projection has variance one."
+              "text": "and each individual projection has variance one."
             },
             {
               "start": 59.37500000000001,
@@ -736,8 +777,13 @@
             },
             {
               "start": 42.025000000000006,
+              "end": 45.54613402061856,
+              "text": "The plot uses the projection as its horizontal"
+            },
+            {
+              "start": 45.54613402061856,
               "end": 49.45,
-              "text": "The plot uses the projection as its horizontal coordinate, not one of the seven original features."
+              "text": "coordinate, not one of the seven original features."
             },
             {
               "start": 49.650000000000006,
@@ -774,8 +820,13 @@
             },
             {
               "start": 4.875,
+              "end": 8.78125,
+              "text": "Sine is odd and the Gaussian density is symmetric,"
+            },
+            {
+              "start": 8.78125,
               "end": 12.375,
-              "text": "Sine is odd and the Gaussian density is symmetric, so positive and negative contributions cancel."
+              "text": "so positive and negative contributions cancel."
             },
             {
               "start": 12.575,
@@ -789,13 +840,13 @@
             },
             {
               "start": 19.6,
-              "end": 27.416666666666668,
-              "text": "We use the trigonometric identity that sine squared of u equals one minus cosine of two u, divided"
+              "end": 23.667857142857144,
+              "text": "We use the trigonometric identity that sine squared"
             },
             {
-              "start": 27.416666666666668,
+              "start": 23.667857142857144,
               "end": 27.975,
-              "text": "by two."
+              "text": "of u equals one minus cosine of two u, divided by two."
             },
             {
               "start": 28.775000000000002,
@@ -853,28 +904,33 @@
             },
             {
               "start": 5.4750000000000005,
-              "end": 12.965,
-              "text": "Differentiating inside the integral is valid here because the Gaussian has a finite first absolute"
+              "end": 9.22,
+              "text": "Differentiating inside the integral is valid here"
             },
             {
-              "start": 12.965,
+              "start": 9.22,
               "end": 13.5,
-              "text": "moment."
+              "text": "because the Gaussian has a finite first absolute moment."
             },
             {
               "start": 13.7,
-              "end": 20.349999999999998,
-              "text": "The derivative of cosine is negative sine, with an additional factor Z from the chain rule."
+              "end": 16.803333333333335,
+              "text": "The derivative of cosine is negative sine,"
+            },
+            {
+              "start": 16.803333333333335,
+              "end": 20.35,
+              "text": "with an additional factor Z from the chain rule."
             },
             {
               "start": 21.150000000000002,
-              "end": 28.581818181818186,
-              "text": "For the standard Gaussian density, differentiating its exponential gives phi prime equals negative z"
+              "end": 25.16318181818182,
+              "text": "For the standard Gaussian density, differentiating its"
             },
             {
-              "start": 28.581818181818186,
+              "start": 25.16318181818182,
               "end": 29.325000000000003,
-              "text": "times phi."
+              "text": "exponential gives phi prime equals negative z times phi."
             },
             {
               "start": 29.525000000000002,
@@ -893,13 +949,23 @@
             },
             {
               "start": 47.275000000000006,
+              "end": 50.803804347826095,
+              "text": "We obtain the differential equation C prime"
+            },
+            {
+              "start": 50.803804347826095,
               "end": 54.825,
-              "text": "We obtain the differential equation C prime equals negative t C, with C of zero equal to one."
+              "text": "equals negative t C, with C of zero equal to one."
             },
             {
               "start": 55.025000000000006,
+              "end": 58.92731958762887,
+              "text": "Multiplying by the integrating factor exponential"
+            },
+            {
+              "start": 58.92731958762887,
               "end": 62.75000000000001,
-              "text": "Multiplying by the integrating factor exponential of t squared over two makes the derivative zero."
+              "text": "of t squared over two makes the derivative zero."
             },
             {
               "start": 62.95,
@@ -941,8 +1007,13 @@
             },
             {
               "start": 9.075,
+              "end": 12.662234042553191,
+              "text": "The identity gives exponential of negative three"
+            },
+            {
+              "start": 12.662234042553191,
               "end": 16.1,
-              "text": "The identity gives exponential of negative three squared over two, or negative four point five."
+              "text": "squared over two, or negative four point five."
             },
             {
               "start": 16.3,
@@ -961,13 +1032,13 @@
             },
             {
               "start": 33.6,
-              "end": 40.557115384615386,
-              "text": "Independent projections remain independent after separate deterministic sine transformations,"
+              "end": 38.911346153846154,
+              "text": "Independent projections remain independent after separate deterministic"
             },
             {
-              "start": 40.557115384615386,
+              "start": 38.911346153846154,
               "end": 43.325,
-              "text": "conditional on the fixed environment."
+              "text": "sine transformations, conditional on the fixed environment."
             },
             {
               "start": 43.525,
@@ -1098,13 +1169,13 @@
             },
             {
               "start": 14.075,
-              "end": 21.251237623762375,
-              "text": "With weights one and one half, the variance becomes one plus one quarter, equal to one point two"
+              "end": 17.887376237623762,
+              "text": "With weights one and one half, the variance becomes"
             },
             {
-              "start": 21.251237623762375,
+              "start": 17.887376237623762,
               "end": 21.625,
-              "text": "five."
+              "text": "one plus one quarter, equal to one point two five."
             },
             {
               "start": 22.425,
@@ -1118,8 +1189,13 @@
             },
             {
               "start": 33.6,
+              "end": 36.93016304347826,
+              "text": "Two equally weighted independent components"
+            },
+            {
+              "start": 36.93016304347826,
               "end": 40.725,
-              "text": "Two equally weighted independent components similarly require division by square root of two."
+              "text": "similarly require division by square root of two."
             },
             {
               "start": 40.925000000000004,
@@ -1130,7 +1206,7 @@
         },
         {
           "title": "A transparent numerical example",
-          "visual": "projection",
+          "visual": "worked_projection",
           "steps": [
             {
               "eq": "q_0=\\frac{(1,1,0,0,0,0,0)^\\top}{\\sqrt2},\\quad q_1=\\frac{(1,-1,0,0,0,0,0)^\\top}{\\sqrt2}",
@@ -1146,24 +1222,24 @@
             },
             {
               "eq": "a_0\\approx0.565685,\\quad a_1\\approx0.282843",
-              "say": "We have computed the hidden projections from the observable input rather than assuming their values. Next apply the same nonlinear transformation used by the real generator. Keep the normalization constant identical, so the whole worked example is internally consistent.",
+              "say": "The yellow point is the first two observed coordinates. Its perpendicular projections land on the two directions shown. We have computed the hidden projections from the observable input rather than assuming their values. Next apply the same nonlinear transformation used by the real generator. Keep the normalization constant identical, so the whole worked example is internally consistent.",
               "start": 54.25,
-              "end": 75.475
+              "end": 84.85
             }
           ],
           "note": "Illustration \u2022 not a new experiment",
           "id": "04-03",
-          "duration": 76.5,
+          "duration": 85.86666666666666,
           "captions": [
             {
               "start": 0.5,
-              "end": 8.266250000000001,
-              "text": "For arithmetic we choose a simple valid orthonormal example, not a recorded random experimental"
+              "end": 4.66925,
+              "text": "For arithmetic we choose a simple valid orthonormal"
             },
             {
-              "start": 8.266250000000001,
+              "start": 4.66925,
               "end": 8.675,
-              "text": "draw."
+              "text": "example, not a recorded random experimental draw."
             },
             {
               "start": 8.875,
@@ -1202,28 +1278,48 @@
             },
             {
               "start": 44.475,
-              "end": 52.17920353982301,
-              "text": "In the actual random rotated environments, that irrelevant subspace is generally not aligned with"
+              "end": 49.0816371681416,
+              "text": "In the actual random rotated environments, that irrelevant"
             },
             {
-              "start": 52.17920353982301,
-              "end": 53.449999999999996,
-              "text": "coordinate axes."
+              "start": 49.0816371681416,
+              "end": 53.45,
+              "text": "subspace is generally not aligned with coordinate axes."
             },
             {
               "start": 54.25,
-              "end": 61.2,
-              "text": "We have computed the hidden projections from the observable input rather than assuming their values."
+              "end": 58.325,
+              "text": "The yellow point is the first two observed coordinates."
             },
             {
-              "start": 61.4,
-              "end": 67.25,
+              "start": 58.525,
+              "end": 63.425,
+              "text": "Its perpendicular projections land on the two directions shown."
+            },
+            {
+              "start": 63.625,
+              "end": 66.99469696969697,
+              "text": "We have computed the hidden projections from the"
+            },
+            {
+              "start": 66.99469696969697,
+              "end": 70.575,
+              "text": "observable input rather than assuming their values."
+            },
+            {
+              "start": 70.775,
+              "end": 76.625,
               "text": "Next apply the same nonlinear transformation used by the real generator."
             },
             {
-              "start": 67.45,
-              "end": 74.675,
-              "text": "Keep the normalization constant identical, so the whole worked example is internally consistent."
+              "start": 76.825,
+              "end": 80.55157894736843,
+              "text": "Keep the normalization constant identical, so the"
+            },
+            {
+              "start": 80.55157894736843,
+              "end": 84.05,
+              "text": "whole worked example is internally consistent."
             }
           ]
         },
@@ -1261,13 +1357,13 @@
             },
             {
               "start": 6.925,
-              "end": 14.911999999999999,
-              "text": "Compute h zero as sine of one point five times zero point five six five six eight five, divided by"
+              "end": 11.0815,
+              "text": "Compute h zero as sine of one point five times zero"
             },
             {
-              "start": 14.911999999999999,
+              "start": 11.0815,
               "end": 15.075,
-              "text": "d."
+              "text": "point five six five six eight five, divided by d."
             },
             {
               "start": 15.274999999999999,
@@ -1281,13 +1377,13 @@
             },
             {
               "start": 26.25,
-              "end": 33.91503496503496,
-              "text": "These rounded values produce the noiseless task B target by adding h zero and half of h one, then"
+              "end": 32.01853146853147,
+              "text": "These rounded values produce the noiseless task B target by adding h zero"
             },
             {
-              "start": 33.91503496503496,
+              "start": 32.01853146853147,
               "end": 37.55,
-              "text": "dividing by square root of one point two five."
+              "text": "and half of h one, then dividing by square root of one point two five."
             },
             {
               "start": 37.75,
@@ -1296,13 +1392,13 @@
             },
             {
               "start": 44.625,
-              "end": 51.774180327868855,
-              "text": "Add an illustrative noise realization of zero point zero three, giving approximately one point two"
+              "end": 49.22090163934426,
+              "text": "Add an illustrative noise realization of zero point zero three,"
             },
             {
-              "start": 51.774180327868855,
-              "end": 53.525000000000006,
-              "text": "four six one nine eight."
+              "start": 49.22090163934426,
+              "end": 53.525,
+              "text": "giving approximately one point two four six one nine eight."
             },
             {
               "start": 53.725,
@@ -1311,13 +1407,13 @@
             },
             {
               "start": 59.575,
-              "end": 67.06634615384615,
-              "text": "The learner input contains the seven observed coordinates, four parent indicators, and one version"
+              "end": 64.00865384615385,
+              "text": "The learner input contains the seven observed coordinates,"
             },
             {
-              "start": 67.06634615384615,
+              "start": 64.00865384615385,
               "end": 67.525,
-              "text": "token."
+              "text": "four parent indicators, and one version token."
             },
             {
               "start": 67.72500000000001,
@@ -1379,23 +1475,23 @@
             },
             {
               "start": 15.825000000000001,
-              "end": 23.372826086956522,
-              "text": "Observation noise has standard deviation zero point one and variance zero point zero one; even the"
+              "end": 21.90947204968944,
+              "text": "Observation noise has standard deviation zero point one and variance zero point"
             },
             {
-              "start": 23.372826086956522,
+              "start": 21.90947204968944,
               "end": 28.225,
-              "text": "correct conditional mean cannot predict each noise realization."
+              "text": "zero one; even the correct conditional mean cannot predict each noise realization."
             },
             {
               "start": 29.025000000000002,
-              "end": 35.841,
-              "text": "The actual schedule contains these twelve visits, with one hundred updates per visit and sixteen"
+              "end": 33.711,
+              "text": "The actual schedule contains these twelve visits, with one hundred"
             },
             {
-              "start": 35.841,
-              "end": 37.9,
-              "text": "training examples per update."
+              "start": 33.711,
+              "end": 37.900000000000006,
+              "text": "updates per visit and sixteen training examples per update."
             },
             {
               "start": 38.1,
@@ -1404,18 +1500,23 @@
             },
             {
               "start": 42.375,
-              "end": 49.49350393700787,
-              "text": "Its purpose is to examine sequential learning under resource limits, not to demonstrate a uniquely"
+              "end": 47.314370078740154,
+              "text": "Its purpose is to examine sequential learning under resource limits,"
             },
             {
-              "start": 49.49350393700787,
+              "start": 47.314370078740154,
               "end": 51.6,
-              "text": "difficult regression problem."
+              "text": "not to demonstrate a uniquely difficult regression problem."
             },
             {
               "start": 51.8,
+              "end": 55.18722826086956,
+              "text": "Independent evaluation later asks whether the"
+            },
+            {
+              "start": 55.18722826086956,
               "end": 58.724999999999994,
-              "text": "Independent evaluation later asks whether the observations transfer beyond this construction."
+              "text": "observations transfer beyond this construction."
             }
           ]
         }
@@ -1448,8 +1549,13 @@
           "captions": [
             {
               "start": 0.5,
+              "end": 4.907216494845361,
+              "text": "A width w expert first multiplies the twelve-entry"
+            },
+            {
+              "start": 4.907216494845361,
               "end": 9.05,
-              "text": "A width w expert first multiplies the twelve-entry input by a matrix W, then adds a bias vector b."
+              "text": "input by a matrix W, then adds a bias vector b."
             },
             {
               "start": 9.25,
@@ -1458,13 +1564,13 @@
             },
             {
               "start": 13.0,
-              "end": 20.79353448275862,
-              "text": "Tanh bends that sum into a nonlinear response, and the vector v combines the hidden responses into"
+              "end": 17.851077586206898,
+              "text": "Tanh bends that sum into a nonlinear response, and the vector"
             },
             {
-              "start": 20.79353448275862,
-              "end": 22.224999999999998,
-              "text": "one scalar output."
+              "start": 17.851077586206898,
+              "end": 22.225,
+              "text": "v combines the hidden responses into one scalar output."
             },
             {
               "start": 23.025,
@@ -1606,8 +1712,13 @@
             },
             {
               "start": 7.2,
+              "end": 10.315384615384616,
+              "text": "This update retains eighty percent of the old"
+            },
+            {
+              "start": 10.315384615384616,
               "end": 13.5,
-              "text": "This update retains eighty percent of the old score and adds twenty percent of the new loss."
+              "text": "score and adds twenty percent of the new loss."
             },
             {
               "start": 13.7,
@@ -1636,13 +1747,13 @@
             },
             {
               "start": 35.175,
-              "end": 41.377433628318585,
-              "text": "The synthetic study provides a separate quality packet, with eight examples scored by the"
+              "end": 39.007964601769906,
+              "text": "The synthetic study provides a separate quality packet,"
             },
             {
-              "start": 41.377433628318585,
+              "start": 39.007964601769906,
               "end": 43.05,
-              "text": "architectural selectors."
+              "text": "with eight examples scored by the architectural selectors."
             },
             {
               "start": 43.25,
@@ -1651,13 +1762,262 @@
             },
             {
               "start": 49.1,
-              "end": 57.35263157894737,
-              "text": "F is the local-selector whole-expert control, so C versus F is more informative about segmentation"
+              "end": 53.9,
+              "text": "F is the local-selector whole-expert control, so C versus"
             },
             {
-              "start": 57.35263157894737,
-              "end": 58.699999999999996,
-              "text": "than C versus B."
+              "start": 53.9,
+              "end": 58.7,
+              "text": "F is more informative about segmentation than C versus B."
+            }
+          ]
+        },
+        {
+          "title": "Work through global matching",
+          "visual": "matching",
+          "steps": [
+            {
+              "eq": "L=\\begin{pmatrix}0.1&0.2&0.3&0.9\\\\0.8&0.7&0.6&0.1\\end{pmatrix}",
+              "say": "Consider two experts and four parent contexts, A, B, C and D. Rows are experts zero and one; columns are parents. Each entry is an illustrative current quality-loss estimate. Lower is better. Expert zero is better for the first three parents; expert one is better for D. These numbers are a teaching fixture, not saved experimental scores.",
+              "start": 0.5,
+              "end": 30.250000000000004
+            },
+            {
+              "eq": "o=(0,0,1,1),\\quad \\overline L(o)=(0.1+0.2+0.6+0.1)/4=0.25",
+              "say": "Balanced matching requires two parents per expert. There are six feasible assignments. The best assigns A and B to expert zero, and C and D to expert one. Add the four selected entries and divide by four: the average is zero point two five. C goes to its weaker expert because the global balance constraint must be respected.",
+              "start": 30.250000000000004,
+              "end": 57.325
+            },
+            {
+              "eq": "o^\\prime=(0,0,0,1),\\quad \\overline L(o^\\prime)=(0.1+0.2+0.3+0.1)/4=0.175",
+              "say": "Nonempty matching allows a three-to-one split, as long as neither expert owns zero parents. It has fourteen feasible assignments. Now C can join A and B on expert zero. The mean loss falls to zero point one seven five before switching cost. This is an allocation decision; it does not yet update any network parameters.",
+              "start": 57.325,
+              "end": 84.1
+            }
+          ],
+          "note": "Illustration \u2022 not a new experiment",
+          "id": "05-04",
+          "duration": 85.1,
+          "captions": [
+            {
+              "start": 0.5,
+              "end": 6.125,
+              "text": "Consider two experts and four parent contexts, A, B, C and D."
+            },
+            {
+              "start": 6.325,
+              "end": 10.775,
+              "text": "Rows are experts zero and one; columns are parents."
+            },
+            {
+              "start": 10.975000000000001,
+              "end": 15.700000000000001,
+              "text": "Each entry is an illustrative current quality-loss estimate."
+            },
+            {
+              "start": 15.900000000000002,
+              "end": 17.825000000000003,
+              "text": "Lower is better."
+            },
+            {
+              "start": 18.025000000000002,
+              "end": 23.875,
+              "text": "Expert zero is better for the first three parents; expert one is better for D."
+            },
+            {
+              "start": 24.075000000000003,
+              "end": 29.450000000000003,
+              "text": "These numbers are a teaching fixture, not saved experimental scores."
+            },
+            {
+              "start": 30.250000000000004,
+              "end": 34.025000000000006,
+              "text": "Balanced matching requires two parents per expert."
+            },
+            {
+              "start": 34.225,
+              "end": 36.95,
+              "text": "There are six feasible assignments."
+            },
+            {
+              "start": 37.15,
+              "end": 42.949999999999996,
+              "text": "The best assigns A and B to expert zero, and C and D to expert one."
+            },
+            {
+              "start": 43.15,
+              "end": 49.8,
+              "text": "Add the four selected entries and divide by four: the average is zero point two five."
+            },
+            {
+              "start": 50.0,
+              "end": 56.525,
+              "text": "C goes to its weaker expert because the global balance constraint must be respected."
+            },
+            {
+              "start": 57.325,
+              "end": 60.89,
+              "text": "Nonempty matching allows a three-to-one split,"
+            },
+            {
+              "start": 60.89,
+              "end": 64.3,
+              "text": "as long as neither expert owns zero parents."
+            },
+            {
+              "start": 64.5,
+              "end": 67.525,
+              "text": "It has fourteen feasible assignments."
+            },
+            {
+              "start": 67.725,
+              "end": 71.44999999999999,
+              "text": "Now C can join A and B on expert zero."
+            },
+            {
+              "start": 71.64999999999999,
+              "end": 77.02499999999999,
+              "text": "The mean loss falls to zero point one seven five before switching cost."
+            },
+            {
+              "start": 77.225,
+              "end": 83.3,
+              "text": "This is an allocation decision; it does not yet update any network parameters."
+            }
+          ]
+        },
+        {
+          "title": "Switching costs and a local selector",
+          "visual": "math",
+          "steps": [
+            {
+              "eq": "J(o^\\prime)=\\tfrac14\\sum_{r=1}^{4}L_{o^\\prime_r,r}+0.1\\,\\tfrac14\\sum_{r=1}^{4}\\mathbf1[o^\\prime_r\\ne o_r]",
+              "say": "The implemented global objective adds a switching penalty to the mean loss. An indicator equals one when a parent changes owner and zero otherwise. The coefficient is zero point one, multiplied by the fraction of changed parents, not by an unnormalized count.",
+              "start": 0.5,
+              "end": 21.625
+            },
+            {
+              "eq": "J(0,0,0,1)=0.175+0.1(1/4)=0.200<0.250",
+              "say": "Relative to the old assignment zero, zero, one, one, only C changes owner. Its penalty is zero point zero two five. The total becomes zero point two, still below the old zero point two five. Thus the relaxed assignment wins this illustrative comparison even after paying for the switch.",
+              "start": 21.625,
+              "end": 45.325
+            },
+            {
+              "eq": "(0.50,0.35)\\xrightarrow{\\;0.8\\,\\mathrm{old}+0.2\\,\\mathrm{new}\\;}(0.44,0.30)",
+              "say": "F uses a local selector instead of global ownership. Suppose two route scores were zero point five and zero point three five, and the newly observed quality losses are zero point two and zero point one. The exponential moving average keeps eighty percent of each old score and twenty percent of the new loss, producing zero point four four and zero point three zero.",
+              "start": 45.325,
+              "end": 73.95
+            },
+            {
+              "eq": "\\text{incumbent route }0:\\quad(0.44,\\ 0.30+0.10)=(0.44,0.40)",
+              "say": "If route zero is the incumbent, route one pays the zero point one switching cost. Zero point four remains lower than zero point four four, so the next learning allocation chooses route one. Ties preserve the incumbent when applicable. The current prediction was already made before this feedback; a learning choice cannot retroactively change it.",
+              "start": 73.95,
+              "end": 100.15
+            }
+          ],
+          "note": "Illustration \u2022 not a new experiment",
+          "id": "05-05",
+          "duration": 101.16666666666667,
+          "captions": [
+            {
+              "start": 0.5,
+              "end": 6.1,
+              "text": "The implemented global objective adds a switching penalty to the mean loss."
+            },
+            {
+              "start": 6.3,
+              "end": 11.975,
+              "text": "An indicator equals one when a parent changes owner and zero otherwise."
+            },
+            {
+              "start": 12.175,
+              "end": 16.26409090909091,
+              "text": "The coefficient is zero point one, multiplied by the"
+            },
+            {
+              "start": 16.26409090909091,
+              "end": 20.825000000000003,
+              "text": "fraction of changed parents, not by an unnormalized count."
+            },
+            {
+              "start": 21.625,
+              "end": 27.55,
+              "text": "Relative to the old assignment zero, zero, one, one, only C changes owner."
+            },
+            {
+              "start": 27.75,
+              "end": 31.425,
+              "text": "Its penalty is zero point zero two five."
+            },
+            {
+              "start": 31.625,
+              "end": 37.4,
+              "text": "The total becomes zero point two, still below the old zero point two five."
+            },
+            {
+              "start": 37.6,
+              "end": 41.28351063829788,
+              "text": "Thus the relaxed assignment wins this illustrative"
+            },
+            {
+              "start": 41.28351063829788,
+              "end": 44.525,
+              "text": "comparison even after paying for the switch."
+            },
+            {
+              "start": 45.325,
+              "end": 50.075,
+              "text": "F uses a local selector instead of global ownership."
+            },
+            {
+              "start": 50.275000000000006,
+              "end": 55.65067567567568,
+              "text": "Suppose two route scores were zero point five and zero point three five,"
+            },
+            {
+              "start": 55.65067567567568,
+              "end": 61.325,
+              "text": "and the newly observed quality losses are zero point two and zero point one."
+            },
+            {
+              "start": 61.525000000000006,
+              "end": 67.26574074074074,
+              "text": "The exponential moving average keeps eighty percent of each old score and twenty"
+            },
+            {
+              "start": 67.26574074074074,
+              "end": 73.15,
+              "text": "percent of the new loss, producing zero point four four and zero point three zero."
+            },
+            {
+              "start": 73.95,
+              "end": 79.95,
+              "text": "If route zero is the incumbent, route one pays the zero point one switching cost."
+            },
+            {
+              "start": 80.15,
+              "end": 84.35000000000001,
+              "text": "Zero point four remains lower than zero point four four,"
+            },
+            {
+              "start": 84.35000000000001,
+              "end": 88.10000000000001,
+              "text": "so the next learning allocation chooses route one."
+            },
+            {
+              "start": 88.30000000000001,
+              "end": 91.67500000000001,
+              "text": "Ties preserve the incumbent when applicable."
+            },
+            {
+              "start": 91.87500000000001,
+              "end": 95.34068181818184,
+              "text": "The current prediction was already made before this"
+            },
+            {
+              "start": 95.34068181818184,
+              "end": 99.35000000000001,
+              "text": "feedback; a learning choice cannot retroactively change it."
             }
           ]
         },
@@ -1679,7 +2039,7 @@
             }
           ],
           "note": "Illustration \u2022 not a new experiment",
-          "id": "05-04",
+          "id": "05-06",
           "duration": 60.3,
           "captions": [
             {
@@ -1699,13 +2059,13 @@
             },
             {
               "start": 12.850000000000001,
-              "end": 19.943119266055046,
-              "text": "Within that chosen pair, softmax exponentiates and normalizes the logits into positive weights"
+              "end": 16.622935779816515,
+              "text": "Within that chosen pair, softmax exponentiates and"
             },
             {
-              "start": 19.943119266055046,
-              "end": 21.075,
-              "text": "summing to one."
+              "start": 16.622935779816515,
+              "end": 21.075000000000003,
+              "text": "normalizes the logits into positive weights summing to one."
             },
             {
               "start": 21.275,
@@ -1714,33 +2074,43 @@
             },
             {
               "start": 26.55,
-              "end": 34.23183962264151,
-              "text": "G has four width-seven experts and fifty-two router parameters: four times twelve weights plus four"
+              "end": 30.507311320754717,
+              "text": "G has four width-seven experts and fifty-two router"
             },
             {
-              "start": 34.23183962264151,
+              "start": 30.507311320754717,
               "end": 34.775,
-              "text": "biases."
+              "text": "parameters: four times twelve weights plus four biases."
             },
             {
               "start": 34.975,
+              "end": 38.78598901098901,
+              "text": "Its output has the protocol factor two, so equal"
+            },
+            {
+              "start": 38.78598901098901,
               "end": 42.2,
-              "text": "Its output has the protocol factor two, so equal selected weights recover a simple pair sum."
+              "text": "selected weights recover a simple pair sum."
             },
             {
               "start": 42.4,
-              "end": 50.1,
-              "text": "H has the same expert widths and an EMA selector, storing three hundred ninety-two parameters."
+              "end": 46.456989247311824,
+              "text": "H has the same expert widths and an EMA selector,"
+            },
+            {
+              "start": 46.456989247311824,
+              "end": 50.099999999999994,
+              "text": "storing three hundred ninety-two parameters."
             },
             {
               "start": 50.3,
-              "end": 57.6575,
-              "text": "G versus H compares the complete packages, not an isolated change after identical training"
+              "end": 54.305749999999996,
+              "text": "G versus H compares the complete packages, not an"
             },
             {
-              "start": 57.6575,
-              "end": 58.475,
-              "text": "histories."
+              "start": 54.305749999999996,
+              "end": 58.474999999999994,
+              "text": "isolated change after identical training histories."
             }
           ]
         }
@@ -1752,7 +2122,7 @@
       "scenes": [
         {
           "title": "What does a gradient tell us?",
-          "visual": "gradient",
+          "visual": "math",
           "steps": [
             {
               "eq": "\\ell=(\\hat y-y)^2,\\quad\\frac{\\partial\\ell}{\\partial\\hat y}=2(\\hat y-y)",
@@ -1778,13 +2148,13 @@
             },
             {
               "start": 5.9750000000000005,
-              "end": 13.363535031847135,
-              "text": "If prediction is one point two and the target is one, squared error is zero point zero four, and its"
+              "end": 11.959713375796179,
+              "text": "If prediction is one point two and the target is one, squared error is zero point"
             },
             {
-              "start": 13.363535031847135,
+              "start": 11.959713375796179,
               "end": 17.575000000000003,
-              "text": "derivative with respect to prediction is zero point four."
+              "text": "zero four, and its derivative with respect to prediction is zero point four."
             },
             {
               "start": 17.775,
@@ -1851,13 +2221,13 @@
             },
             {
               "start": 7.9,
-              "end": 15.585185185185185,
-              "text": "The derivative with respect to a hidden preactivation multiplies its output weight by one minus tanh"
+              "end": 11.973148148148148,
+              "text": "The derivative with respect to a hidden preactivation"
             },
             {
-              "start": 15.585185185185185,
-              "end": 16.2,
-              "text": "squared."
+              "start": 11.973148148148148,
+              "end": 16.200000000000003,
+              "text": "multiplies its output weight by one minus tanh squared."
             },
             {
               "start": 16.4,
@@ -1871,8 +2241,13 @@
             },
             {
               "start": 25.75,
+              "end": 29.737765957446808,
+              "text": "For a composed output f i plus f j, both selected"
+            },
+            {
+              "start": 29.737765957446808,
               "end": 33.4,
-              "text": "For a composed output f i plus f j, both selected functions contribute to the prediction error."
+              "text": "functions contribute to the prediction error."
             },
             {
               "start": 33.6,
@@ -1886,13 +2261,13 @@
             },
             {
               "start": 42.175,
-              "end": 49.479268292682924,
-              "text": "The implementation also clips the joint gradient norm at ten and uses one joint parameter commit; a"
+              "end": 48.00365853658536,
+              "text": "The implementation also clips the joint gradient norm at ten and uses one joint"
             },
             {
-              "start": 49.479268292682924,
+              "start": 48.00365853658536,
               "end": 54.275,
-              "text": "diagram showing activation alone would miss those learning rules."
+              "text": "parameter commit; a diagram showing activation alone would miss those learning rules."
             }
           ]
         },
@@ -1929,8 +2304,13 @@
             },
             {
               "start": 9.775,
+              "end": 14.003316326530612,
+              "text": "When i equals j, the numerator and denominator both"
+            },
+            {
+              "start": 14.003316326530612,
               "end": 17.9,
-              "text": "When i equals j, the numerator and denominator both change; otherwise only the denominator changes."
+              "text": "change; otherwise only the denominator changes."
             },
             {
               "start": 18.1,
@@ -1944,8 +2324,13 @@
             },
             {
               "start": 28.425000000000004,
-              "end": 35.87500000000001,
-              "text": "Substitute the softmax derivative into the weighted prediction and collect the common pi j factor."
+              "end": 32.34201030927836,
+              "text": "Substitute the softmax derivative into the weighted"
+            },
+            {
+              "start": 32.34201030927836,
+              "end": 35.875,
+              "text": "prediction and collect the common pi j factor."
             },
             {
               "start": 36.075,
@@ -1964,8 +2349,13 @@
             },
             {
               "start": 52.25000000000001,
+              "end": 55.537777777777784,
+              "text": "Branch gradients are checked away from ties;"
+            },
+            {
+              "start": 55.537777777777784,
               "end": 58.97500000000001,
-              "text": "Branch gradients are checked away from ties; route changes require separate interpretation."
+              "text": "route changes require separate interpretation."
             }
           ]
         },
@@ -2033,13 +2423,13 @@
             },
             {
               "start": 31.075000000000003,
-              "end": 38.95198412698413,
-              "text": "If the n inputs are conditionally independent and identically distributed, each misses expert m with"
+              "end": 35.87996031746032,
+              "text": "If the n inputs are conditionally independent and identically"
             },
             {
-              "start": 38.95198412698413,
+              "start": 35.87996031746032,
               "end": 41.0,
-              "text": "probability one minus p m."
+              "text": "distributed, each misses expert m with probability one minus p m."
             },
             {
               "start": 41.2,
@@ -2058,18 +2448,23 @@
             },
             {
               "start": 55.30000000000001,
-              "end": 62.05340136054423,
-              "text": "With balanced selection probability one half, four independent inputs already give ninety-three"
+              "end": 60.77380952380953,
+              "text": "With balanced selection probability one half, four independent inputs already"
             },
             {
-              "start": 62.05340136054423,
+              "start": 60.77380952380953,
               "end": 65.75000000000001,
-              "text": "point seven five percent eligibility for one expert."
+              "text": "give ninety-three point seven five percent eligibility for one expert."
             },
             {
               "start": 65.95000000000002,
+              "end": 69.61789473684212,
+              "text": "This is an idealized calculation, not a fit to"
+            },
+            {
+              "start": 69.61789473684212,
               "end": 73.52500000000002,
-              "text": "This is an idealized calculation, not a fit to the measured ninety-six point zero seven percent."
+              "text": "the measured ninety-six point zero seven percent."
             },
             {
               "start": 73.72500000000002,
@@ -2116,13 +2511,13 @@
             },
             {
               "start": 10.95,
-              "end": 18.455454545454543,
-              "text": "A first-order Taylor expansion says the old loss changes approximately by negative learning rate"
+              "end": 15.328181818181818,
+              "text": "A first-order Taylor expansion says the old loss changes"
             },
             {
-              "start": 18.455454545454543,
+              "start": 15.328181818181818,
               "end": 19.549999999999997,
-              "text": "times r dot g."
+              "text": "approximately by negative learning rate times r dot g."
             },
             {
               "start": 19.75,
@@ -2131,13 +2526,13 @@
             },
             {
               "start": 27.425,
-              "end": 34.28272727272727,
-              "text": "A-GEM projects a conflicting current gradient onto the boundary perpendicular to the aggregate"
+              "end": 31.364545454545457,
+              "text": "A-GEM projects a conflicting current gradient onto the"
             },
             {
-              "start": 34.28272727272727,
-              "end": 35.449999999999996,
-              "text": "replay gradient."
+              "start": 31.364545454545457,
+              "end": 35.45,
+              "text": "boundary perpendicular to the aggregate replay gradient."
             },
             {
               "start": 35.65,
@@ -2199,8 +2594,13 @@
             },
             {
               "start": 12.625,
+              "end": 15.833333333333334,
+              "text": "Substituting into the projection adds one,"
+            },
+            {
+              "start": 15.833333333333334,
               "end": 19.5,
-              "text": "Substituting into the projection adds one, zero to the current gradient, leaving zero, two."
+              "text": "zero to the current gradient, leaving zero, two."
             },
             {
               "start": 20.3,
@@ -2219,13 +2619,13 @@
             },
             {
               "start": 35.875,
-              "end": 43.50367647058823,
-              "text": "Individual capabilities can cancel inside that aggregate, replay can differ from the population, and"
+              "end": 41.0625,
+              "text": "Individual capabilities can cancel inside that aggregate, replay can"
             },
             {
-              "start": 43.50367647058823,
+              "start": 41.0625,
               "end": 46.25,
-              "text": "finite steps have curvature effects."
+              "text": "differ from the population, and finite steps have curvature effects."
             },
             {
               "start": 46.45,
@@ -2263,13 +2663,13 @@
           "captions": [
             {
               "start": 0.5,
-              "end": 7.411764705882353,
-              "text": "If a historical capability used two modules together, its current replay prediction needs both"
+              "end": 6.602941176470588,
+              "text": "If a historical capability used two modules together, its current replay prediction"
             },
             {
-              "start": 7.411764705882353,
+              "start": 6.602941176470588,
               "end": 13.0,
-              "text": "partner functions, even when only one parameter block is eligible to change."
+              "text": "needs both partner functions, even when only one parameter block is eligible to change."
             },
             {
               "start": 13.2,
@@ -2278,13 +2678,13 @@
             },
             {
               "start": 17.475,
-              "end": 24.25766129032258,
-              "text": "G re-evaluates the current dynamic function, including router gradients, and records past"
+              "end": 22.123790322580646,
+              "text": "G re-evaluates the current dynamic function, including router"
             },
             {
-              "start": 24.25766129032258,
+              "start": 22.123790322580646,
               "end": 26.925,
-              "text": "per-example routes for diagnostics."
+              "text": "gradients, and records past per-example routes for diagnostics."
             },
             {
               "start": 27.725,
@@ -2303,13 +2703,13 @@
             },
             {
               "start": 47.325,
-              "end": 54.40940170940171,
-              "text": "These are reasons to measure retention directly rather than treating a compatible gradient as a"
+              "end": 51.72478632478633,
+              "text": "These are reasons to measure retention directly rather than"
             },
             {
-              "start": 54.40940170940171,
+              "start": 51.72478632478633,
               "end": 56.050000000000004,
-              "text": "retention certificate."
+              "text": "treating a compatible gradient as a retention certificate."
             }
           ]
         }
@@ -2331,9 +2731,9 @@
             },
             {
               "eq": "d_e=\\text{candidate loss}_e-\\text{reference loss}_e",
-              "say": "A paired comparison subtracts two outcomes under the same environment. Negative differences favor the candidate when lower loss is better. An uncertainty interval summarizes variation under the stated sampling design. It is not a ninety-five percent probability that this particular fixed parameter lies inside the observed interval. Multiple tested contrasts also require the prespecified correction.",
+              "say": "A paired comparison subtracts two outcomes under the same environment. Negative differences favor the candidate when lower loss is better. An uncertainty interval summarizes variation under the stated sampling design. It is not a ninety-five percent probability that this particular fixed parameter lies inside the observed interval. Multiple tested contrasts also require the prespecified correction. The primary synthetic mean squared error excludes the first one hundred updates, which form the forced-path prefix.",
               "start": 34.12500000000001,
-              "end": 66.8
+              "end": 75.3
             }
           ],
           "note": "Illustration \u2022 not a new experiment",
@@ -2344,17 +2744,17 @@
             "Across worlds"
           ],
           "id": "07-01",
-          "duration": 67.8,
+          "duration": 76.3,
           "captions": [
             {
               "start": 0.5,
-              "end": 7.9142857142857155,
-              "text": "The architecture study crosses six configurations, two update rules, twelve environments and two"
+              "end": 4.670535714285714,
+              "text": "The architecture study crosses six configurations, two"
             },
             {
-              "start": 7.9142857142857155,
-              "end": 9.150000000000002,
-              "text": "initializations."
+              "start": 4.670535714285714,
+              "end": 9.15,
+              "text": "update rules, twelve environments and two initializations."
             },
             {
               "start": 9.35,
@@ -2368,13 +2768,18 @@
             },
             {
               "start": 19.525000000000002,
-              "end": 26.571808510638302,
-              "text": "Initializations are paired across comparisons, and environment-level results remain the basis of"
+              "end": 24.54318181818182,
+              "text": "Initializations are paired across comparisons, and environment-level"
             },
             {
-              "start": 26.571808510638302,
+              "start": 24.54318181818182,
+              "end": 29.192379679144388,
+              "text": "results remain the basis of uncertainty; hundreds of correlated"
+            },
+            {
+              "start": 29.192379679144388,
               "end": 33.325,
-              "text": "uncertainty; hundreds of correlated checkpoints are not hundreds of independent experiments."
+              "text": "checkpoints are not hundreds of independent experiments."
             },
             {
               "start": 34.12500000000001,
@@ -2393,18 +2798,168 @@
             },
             {
               "start": 51.575,
-              "end": 58.92236842105263,
-              "text": "It is not a ninety-five percent probability that this particular fixed parameter lies inside the"
+              "end": 55.63135964912281,
+              "text": "It is not a ninety-five percent probability that this"
             },
             {
-              "start": 58.92236842105263,
-              "end": 60.3,
-              "text": "observed interval."
+              "start": 55.63135964912281,
+              "end": 60.300000000000004,
+              "text": "particular fixed parameter lies inside the observed interval."
             },
             {
               "start": 60.5,
               "end": 66.0,
               "text": "Multiple tested contrasts also require the prespecified correction."
+            },
+            {
+              "start": 66.2,
+              "end": 70.49561403508773,
+              "text": "The primary synthetic mean squared error excludes the first"
+            },
+            {
+              "start": 70.49561403508773,
+              "end": 74.5,
+              "text": "one hundred updates, which form the forced-path prefix."
+            }
+          ]
+        },
+        {
+          "title": "A small Holm correction example",
+          "visual": "math",
+          "steps": [
+            {
+              "eq": "m=3,\\quad\\alpha=0.05,\\quad p_{(1)},p_{(2)},p_{(3)}=(0.01,0.03,0.04)",
+              "say": "A p value measures how extreme the observed test statistic is under a specified null model, in the direction or directions defined by the test. It is not the probability that the null is true. Imagine three valid p values: zero point zero one, zero point zero three, and zero point zero four. This is a teaching family, not the study results. We want the chance of any false rejection across the family controlled at five percent.",
+              "start": 0.5,
+              "end": 34.975
+            },
+            {
+              "eq": "\\frac{0.05}{3}=0.01667,\\qquad0.01<0.01667:\\ \\text{reject first}",
+              "say": "Sort the p values from smallest to largest. With three hypotheses remaining, divide alpha by three. The first value passes that threshold, so reject its null and continue. The subscript in parentheses denotes sorted position, not the original experiment number.",
+              "start": 34.975,
+              "end": 57.150000000000006
+            },
+            {
+              "eq": "\\frac{0.05}{2}=0.025,\\qquad0.03>0.025:\\ \\text{stop}",
+              "say": "The second threshold is alpha divided by two, or zero point zero two five. The second p value is larger. Stop here: the second and third hypotheses are not rejected. We cannot rescue the third by comparing its zero point zero four with the final zero point zero five threshold after the procedure has stopped.",
+              "start": 57.150000000000006,
+              "end": 82.725
+            },
+            {
+              "eq": "\\text{statistical rejection}\\ \\ne\\ \\text{large benefit}\\ \\ne\\ \\text{retention}",
+              "say": "Holm controls familywise error when its p values are valid, without requiring independence between the tests. It says nothing by itself about whether an effect is large enough or retained capabilities are protected. Those are separate requirements in the prospective study criteria.",
+              "start": 82.725,
+              "end": 104.725
+            }
+          ],
+          "note": "Illustration \u2022 not a new experiment",
+          "id": "07-02",
+          "duration": 105.73333333333333,
+          "captions": [
+            {
+              "start": 0.5,
+              "end": 5.808626760563381,
+              "text": "A p value measures how extreme the observed test statistic is under a"
+            },
+            {
+              "start": 5.808626760563381,
+              "end": 11.425,
+              "text": "specified null model, in the direction or directions defined by the test."
+            },
+            {
+              "start": 11.625,
+              "end": 15.1,
+              "text": "It is not the probability that the null is true."
+            },
+            {
+              "start": 15.3,
+              "end": 19.53469387755102,
+              "text": "Imagine three valid p values: zero point zero one,"
+            },
+            {
+              "start": 19.53469387755102,
+              "end": 23.6,
+              "text": "zero point zero three, and zero point zero four."
+            },
+            {
+              "start": 23.8,
+              "end": 27.675,
+              "text": "This is a teaching family, not the study results."
+            },
+            {
+              "start": 27.875,
+              "end": 34.175,
+              "text": "We want the chance of any false rejection across the family controlled at five percent."
+            },
+            {
+              "start": 34.975,
+              "end": 38.5,
+              "text": "Sort the p values from smallest to largest."
+            },
+            {
+              "start": 38.7,
+              "end": 43.225,
+              "text": "With three hypotheses remaining, divide alpha by three."
+            },
+            {
+              "start": 43.425000000000004,
+              "end": 49.2,
+              "text": "The first value passes that threshold, so reject its null and continue."
+            },
+            {
+              "start": 49.400000000000006,
+              "end": 56.35000000000001,
+              "text": "The subscript in parentheses denotes sorted position, not the original experiment number."
+            },
+            {
+              "start": 57.150000000000006,
+              "end": 63.175000000000004,
+              "text": "The second threshold is alpha divided by two, or zero point zero two five."
+            },
+            {
+              "start": 63.37500000000001,
+              "end": 66.075,
+              "text": "The second p value is larger."
+            },
+            {
+              "start": 66.275,
+              "end": 70.92500000000001,
+              "text": "Stop here: the second and third hypotheses are not rejected."
+            },
+            {
+              "start": 71.125,
+              "end": 76.37288732394366,
+              "text": "We cannot rescue the third by comparing its zero point zero four with"
+            },
+            {
+              "start": 76.37288732394366,
+              "end": 81.925,
+              "text": "the final zero point zero five threshold after the procedure has stopped."
+            },
+            {
+              "start": 82.725,
+              "end": 86.67314814814814,
+              "text": "Holm controls familywise error when its p values are"
+            },
+            {
+              "start": 86.67314814814814,
+              "end": 90.925,
+              "text": "valid, without requiring independence between the tests."
+            },
+            {
+              "start": 91.125,
+              "end": 94.95,
+              "text": "It says nothing by itself about whether an effect is"
+            },
+            {
+              "start": 94.95,
+              "end": 98.775,
+              "text": "large enough or retained capabilities are protected."
+            },
+            {
+              "start": 98.975,
+              "end": 103.925,
+              "text": "Those are separate requirements in the prospective study criteria."
             }
           ]
         },
@@ -2426,18 +2981,18 @@
             }
           ],
           "note": "Illustration \u2022 not a new experiment",
-          "id": "07-02",
+          "id": "07-03",
           "duration": 59.43333333333333,
           "captions": [
             {
               "start": 0.5,
-              "end": 7.169,
-              "text": "Holm sorts the p values and compares them sequentially with increasingly permissive thresholds,"
+              "end": 4.6418,
+              "text": "Holm sorts the p values and compares them sequentially with"
             },
             {
-              "start": 7.169,
+              "start": 4.6418,
               "end": 9.274999999999999,
-              "text": "stopping at the first failure."
+              "text": "increasingly permissive thresholds, stopping at the first failure."
             },
             {
               "start": 9.475,
@@ -2456,13 +3011,18 @@
             },
             {
               "start": 26.400000000000002,
-              "end": 33.269230769230774,
-              "text": "Prediction-led success also required at least ten percent mean relative improvement, favorable"
+              "end": 30.955801104972377,
+              "text": "Prediction-led success also required at least ten percent mean"
             },
             {
-              "start": 33.269230769230774,
+              "start": 30.955801104972377,
+              "end": 35.29116022099448,
+              "text": "relative improvement, favorable uncertainty, at least eight"
+            },
+            {
+              "start": 35.29116022099448,
               "end": 39.7,
-              "text": "uncertainty, at least eight improving environments, and every retained-capability guard."
+              "text": "improving environments, and every retained-capability guard."
             },
             {
               "start": 39.900000000000006,
@@ -2507,28 +3067,28 @@
             "C / F",
             "D / C"
           ],
-          "id": "07-03",
+          "id": "07-04",
           "duration": 55.733333333333334,
           "captions": [
             {
               "start": 0.5,
-              "end": 7.394827586206897,
-              "text": "Fine-grained composition improved synthetic prediction over the selector-matched whole-expert"
+              "end": 6.431034482758621,
+              "text": "Fine-grained composition improved synthetic prediction over the selector-matched"
             },
             {
-              "start": 7.394827586206897,
+              "start": 6.431034482758621,
               "end": 11.25,
-              "text": "control by three point four nine percent with A-GEM."
+              "text": "whole-expert control by three point four nine percent with A-GEM."
             },
             {
               "start": 11.45,
-              "end": 17.785329341317365,
-              "text": "That contrast survived Holm correction, but the improvement was smaller than the ten percent"
+              "end": 17.23443113772455,
+              "text": "That contrast survived Holm correction, but the improvement was smaller than the ten"
             },
             {
-              "start": 17.785329341317365,
+              "start": 17.23443113772455,
               "end": 22.95,
-              "text": "practical target and retention guards failed in ten of twelve environments."
+              "text": "percent practical target and retention guards failed in ten of twelve environments."
             },
             {
               "start": 23.15,
@@ -2537,28 +3097,33 @@
             },
             {
               "start": 30.025,
-              "end": 37.621330275229354,
-              "text": "The shared block in D met the predefined multi-parent removal criterion in all twenty-four A-GEM"
+              "end": 34.21880733944954,
+              "text": "The shared block in D met the predefined multi-parent"
             },
             {
-              "start": 37.621330275229354,
+              "start": 34.21880733944954,
               "end": 38.65,
-              "text": "trajectories."
+              "text": "removal criterion in all twenty-four A-GEM trajectories."
             },
             {
               "start": 38.849999999999994,
-              "end": 46.14230769230769,
-              "text": "Yet D did not beat C on prediction, and the D versus C comparison changes route count as well as"
+              "end": 42.8,
+              "text": "Yet D did not beat C on prediction, and the D versus"
             },
             {
-              "start": 46.14230769230769,
-              "end": 46.75,
-              "text": "sharing."
+              "start": 42.8,
+              "end": 46.74999999999999,
+              "text": "C comparison changes route count as well as sharing."
             },
             {
               "start": 46.949999999999996,
+              "end": 50.39917582417582,
+              "text": "Useful within-model contribution is different"
+            },
+            {
+              "start": 50.39917582417582,
               "end": 53.925,
-              "text": "Useful within-model contribution is different from superiority of the complete architecture."
+              "text": "from superiority of the complete architecture."
             }
           ]
         },
@@ -2588,28 +3153,28 @@
             "Input active",
             "Batch eligible"
           ],
-          "id": "07-04",
+          "id": "07-05",
           "duration": 56.1,
           "captions": [
             {
               "start": 0.5,
-              "end": 8.514728682170544,
-              "text": "G used two of four experts per input, while mean expert eligibility per batch was ninety-six point"
+              "end": 5.979457364341085,
+              "text": "G used two of four experts per input, while mean expert eligibility"
             },
             {
-              "start": 8.514728682170544,
+              "start": 5.979457364341085,
               "end": 11.05,
-              "text": "zero seven percent under A-GEM."
+              "text": "per batch was ninety-six point zero seven percent under A-GEM."
             },
             {
               "start": 11.25,
-              "end": 18.1872,
-              "text": "Its dynamic function beat its own best weighted fixed pair in one hundred three of one hundred"
+              "end": 15.7518,
+              "text": "Its dynamic function beat its own best weighted fixed pair in"
             },
             {
-              "start": 18.1872,
+              "start": 15.7518,
               "end": 20.475,
-              "text": "twenty final capability states."
+              "text": "one hundred three of one hundred twenty final capability states."
             },
             {
               "start": 20.674999999999997,
@@ -2618,13 +3183,13 @@
             },
             {
               "start": 26.799999999999997,
-              "end": 34.01153846153846,
-              "text": "All eight mean prediction comparisons against the chosen controls favored those references, although"
+              "end": 31.487499999999997,
+              "text": "All eight mean prediction comparisons against the chosen controls"
             },
             {
-              "start": 34.01153846153846,
+              "start": 31.487499999999997,
               "end": 36.175,
-              "text": "none survived Holm correction."
+              "text": "favored those references, although none survived Holm correction."
             },
             {
               "start": 36.375,
@@ -2688,13 +3253,23 @@
             },
             {
               "start": 11.075,
+              "end": 14.724479166666667,
+              "text": "Two thousand forty-eight feature coordinates plus"
+            },
+            {
+              "start": 14.724479166666667,
               "end": 18.225,
-              "text": "Two thousand forty-eight feature coordinates plus ten public context coordinates enter the heads."
+              "text": "ten public context coordinates enter the heads."
             },
             {
               "start": 18.425,
+              "end": 22.223737373737375,
+              "text": "The released CLEAR-ten data retain eleven classes"
+            },
+            {
+              "start": 22.223737373737375,
               "end": 26.1,
-              "text": "The released CLEAR-ten data retain eleven classes including background, and bucket zero is excluded."
+              "text": "including background, and bucket zero is excluded."
             },
             {
               "start": 26.3,
@@ -2703,28 +3278,33 @@
             },
             {
               "start": 32.375,
-              "end": 40.88302919708029,
-              "text": "Seventeen configurations include replay baselines: experience replay, DER plus plus, ER-ACE, a"
+              "end": 38.620255474452556,
+              "text": "Seventeen configurations include replay baselines: experience replay,"
             },
             {
-              "start": 40.88302919708029,
+              "start": 38.620255474452556,
               "end": 44.775,
-              "text": "specified PVBF ablation, and linear replay."
+              "text": "DER plus plus, ER-ACE, a specified PVBF ablation, and linear replay."
             },
             {
               "start": 44.975,
-              "end": 52.025,
-              "text": "Twelve fixed-data order randomizations and two initializations give four hundred eight runs."
+              "end": 48.53873626373627,
+              "text": "Twelve fixed-data order randomizations and two"
+            },
+            {
+              "start": 48.53873626373627,
+              "end": 52.025000000000006,
+              "text": "initializations give four hundred eight runs."
             },
             {
               "start": 52.225,
-              "end": 59.38068862275449,
-              "text": "Test features were generated locally with the released frozen encoder after development-image parity"
+              "end": 57.59176646706587,
+              "text": "Test features were generated locally with the released frozen encoder after"
             },
             {
-              "start": 59.38068862275449,
+              "start": 57.59176646706587,
               "end": 64.175,
-              "text": "checks; that data-availability remedy is not a learner improvement."
+              "text": "development-image parity checks; that data-availability remedy is not a learner improvement."
             }
           ]
         },
@@ -2740,14 +3320,14 @@
             },
             {
               "eq": "\\Delta\\text{error}\\le-2\\text{ percentage points};\\quad16\\times20\\times12=3840",
-              "say": "The success criterion required at least a two-percentage-point prediction reduction and all retention checks. Sixteen contrasts, twenty endpoints and twelve orders produce three thousand eight hundred forty guards. Initialization averages are taken within each order. Uncertainty is conditional on this dataset and these two initialization draws, not a claim about arbitrary image datasets.",
+              "say": "The success criterion required at least a two-percentage-point prediction reduction and all retention checks. Sixteen contrasts, twenty endpoints and twelve orders produce three thousand eight hundred forty guards. The primary CLEAR prediction metric excludes the first thirty-two packets. Initialization averages are taken within each order. Uncertainty is conditional on this dataset and these two initialization draws, not a claim about arbitrary image datasets.",
               "start": 31.05,
-              "end": 61.70000000000001
+              "end": 67.3
             }
           ],
           "note": "Illustration \u2022 not a new experiment",
           "id": "08-02",
-          "duration": 62.733333333333334,
+          "duration": 68.3,
           "captions": [
             {
               "start": 0.5,
@@ -2756,23 +3336,23 @@
             },
             {
               "start": 4.45,
-              "end": 12.058695652173913,
-              "text": "Softmax turns them into probabilities, and cross entropy is negative log probability assigned to the"
+              "end": 8.710869565217392,
+              "text": "Softmax turns them into probabilities, and cross entropy"
             },
             {
-              "start": 12.058695652173913,
+              "start": 8.710869565217392,
               "end": 13.2,
-              "text": "observed class."
+              "text": "is negative log probability assigned to the observed class."
             },
             {
               "start": 13.399999999999999,
-              "end": 20.976530612244897,
-              "text": "A correct class with probability one half has loss about zero point six nine three; probability one"
+              "end": 18.833673469387755,
+              "text": "A correct class with probability one half has loss about zero point six"
             },
             {
-              "start": 20.976530612244897,
+              "start": 18.833673469387755,
               "end": 24.65,
-              "text": "tenth has loss about two point three zero three."
+              "text": "nine three; probability one tenth has loss about two point three zero three."
             },
             {
               "start": 24.849999999999998,
@@ -2781,38 +3361,43 @@
             },
             {
               "start": 31.05,
-              "end": 37.4537037037037,
-              "text": "The success criterion required at least a two-percentage-point prediction reduction and all"
+              "end": 35.412962962962965,
+              "text": "The success criterion required at least a two-percentage-point"
             },
             {
-              "start": 37.4537037037037,
+              "start": 35.412962962962965,
               "end": 38.65,
-              "text": "retention checks."
+              "text": "prediction reduction and all retention checks."
             },
             {
               "start": 38.85,
-              "end": 45.723786407766994,
-              "text": "Sixteen contrasts, twenty endpoints and twelve orders produce three thousand eight hundred forty"
+              "end": 42.64490291262136,
+              "text": "Sixteen contrasts, twenty endpoints and twelve orders"
             },
             {
-              "start": 45.723786407766994,
+              "start": 42.64490291262136,
               "end": 46.225,
-              "text": "guards."
+              "text": "produce three thousand eight hundred forty guards."
             },
             {
               "start": 46.425000000000004,
-              "end": 50.95,
+              "end": 51.825,
+              "text": "The primary CLEAR prediction metric excludes the first thirty-two packets."
+            },
+            {
+              "start": 52.025000000000006,
+              "end": 56.550000000000004,
               "text": "Initialization averages are taken within each order."
             },
             {
-              "start": 51.150000000000006,
-              "end": 58.88553719008265,
-              "text": "Uncertainty is conditional on this dataset and these two initialization draws, not a claim about"
+              "start": 56.75000000000001,
+              "end": 61.262396694214885,
+              "text": "Uncertainty is conditional on this dataset and these two"
             },
             {
-              "start": 58.88553719008265,
-              "end": 60.900000000000006,
-              "text": "arbitrary image datasets."
+              "start": 61.262396694214885,
+              "end": 66.5,
+              "text": "initialization draws, not a claim about arbitrary image datasets."
             }
           ]
         },
@@ -2853,23 +3438,23 @@
           "captions": [
             {
               "start": 0.5,
-              "end": 8.0215,
-              "text": "With A-GEM, C has error twelve point four nine four percent versus twelve point five five zero for"
+              "end": 4.41425,
+              "text": "With A-GEM, C has error twelve point four nine four"
             },
             {
-              "start": 8.0215,
-              "end": 8.174999999999999,
-              "text": "F."
+              "start": 4.41425,
+              "end": 8.175,
+              "text": "percent versus twelve point five five zero for F."
             },
             {
               "start": 8.375,
-              "end": 15.075990099009902,
-              "text": "Their difference is zero point zero five six percentage points, far smaller than the two-point"
+              "end": 12.29579207920792,
+              "text": "Their difference is zero point zero five six percentage"
             },
             {
-              "start": 15.075990099009902,
-              "end": 15.575000000000001,
-              "text": "target."
+              "start": 12.29579207920792,
+              "end": 15.575,
+              "text": "points, far smaller than the two-point target."
             },
             {
               "start": 15.775,
@@ -2878,13 +3463,13 @@
             },
             {
               "start": 22.475,
-              "end": 30.259615384615387,
-              "text": "The monolith and all five external baselines predicted better than C in every reporting order under"
+              "end": 27.2715811965812,
+              "text": "The monolith and all five external baselines predicted better"
             },
             {
-              "start": 30.259615384615387,
+              "start": 27.2715811965812,
               "end": 31.675,
-              "text": "both update rules."
+              "text": "than C in every reporting order under both update rules."
             },
             {
               "start": 31.875,
@@ -2898,13 +3483,13 @@
             },
             {
               "start": 42.125,
-              "end": 48.85635593220339,
-              "text": "The earlier synthetic benefits remain evidence in their own setting; they do not override this"
+              "end": 46.35,
+              "text": "The earlier synthetic benefits remain evidence in their own"
             },
             {
-              "start": 48.85635593220339,
+              "start": 46.35,
               "end": 50.575,
-              "text": "independent-data result."
+              "text": "setting; they do not override this independent-data result."
             }
           ]
         },
@@ -2935,13 +3520,13 @@
           "captions": [
             {
               "start": 0.5,
-              "end": 8.0,
-              "text": "All forty-eight C trajectories trained modules zero and one exclusively; modules two and three never"
+              "end": 4.324999999999999,
+              "text": "All forty-eight C trajectories trained modules zero"
             },
             {
-              "start": 8.0,
+              "start": 4.324999999999999,
               "end": 8.6,
-              "text": "changed."
+              "text": "and one exclusively; modules two and three never changed."
             },
             {
               "start": 8.799999999999999,
@@ -2950,8 +3535,13 @@
             },
             {
               "start": 13.825,
+              "end": 17.5703125,
+              "text": "This is actual parameter-change evidence, different"
+            },
+            {
+              "start": 17.5703125,
               "end": 20.875,
-              "text": "This is actual parameter-change evidence, different from the synthetic G eligibility measurement."
+              "text": "from the synthetic G eligibility measurement."
             },
             {
               "start": 21.075,
@@ -2960,13 +3550,13 @@
             },
             {
               "start": 28.575000000000003,
-              "end": 36.153125,
-              "text": "Cold start, the moving average, switching costs and absent exploration are possible explanations,"
+              "end": 33.10625,
+              "text": "Cold start, the moving average, switching costs and absent"
             },
             {
-              "start": 36.153125,
+              "start": 33.10625,
               "end": 38.575,
-              "text": "not causally isolated findings."
+              "text": "exploration are possible explanations, not causally isolated findings."
             },
             {
               "start": 38.775000000000006,
@@ -2975,13 +3565,13 @@
             },
             {
               "start": 43.87500000000001,
-              "end": 50.74347826086957,
-              "text": "Measure stored resources, selected computation, permitted updates, actual changes, useful"
+              "end": 48.968478260869574,
+              "text": "Measure stored resources, selected computation, permitted updates,"
             },
             {
-              "start": 50.74347826086957,
+              "start": 48.968478260869574,
               "end": 54.525000000000006,
-              "text": "contribution and retained performance separately."
+              "text": "actual changes, useful contribution and retained performance separately."
             }
           ]
         },
@@ -3014,18 +3604,18 @@
           "captions": [
             {
               "start": 0.5,
-              "end": 6.87659574468085,
-              "text": "You can now explain why random fixed directions produce a learnable relationship, how task"
+              "end": 6.2389361702127655,
+              "text": "You can now explain why random fixed directions produce a learnable relationship,"
             },
             {
-              "start": 6.87659574468085,
-              "end": 13.890851063829786,
-              "text": "components are normalized, how predictions and gradients move through modules, and why sparse input"
+              "start": 6.2389361702127655,
+              "end": 11.765319148936168,
+              "text": "how task components are normalized, how predictions and gradients move through"
             },
             {
-              "start": 13.890851063829786,
+              "start": 11.765319148936168,
               "end": 17.15,
-              "text": "routing can expose many parameters to a batch."
+              "text": "modules, and why sparse input routing can expose many parameters to a batch."
             },
             {
               "start": 17.349999999999998,
@@ -3034,13 +3624,13 @@
             },
             {
               "start": 25.3,
-              "end": 32.91226993865031,
-              "text": "The historical GAUSE investigation found null-model and memory-matching explanations for earlier"
+              "end": 31.96073619631902,
+              "text": "The historical GAUSE investigation found null-model and memory-matching explanations"
             },
             {
-              "start": 32.91226993865031,
-              "end": 38.22500000000001,
-              "text": "headlines; not every proposed mechanism was comprehensively tested."
+              "start": 31.96073619631902,
+              "end": 38.225,
+              "text": "for earlier headlines; not every proposed mechanism was comprehensively tested."
             },
             {
               "start": 38.425,

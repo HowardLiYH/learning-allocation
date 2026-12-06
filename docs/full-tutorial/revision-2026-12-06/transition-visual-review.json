@@ -1,0 +1,13 @@
+{
+  "frames_reviewed": 20,
+  "scenes": [
+    "learning/04-03",
+    "learning/06-06",
+    "finance/06-02",
+    "finance/07-04",
+    "finance/04-02"
+  ],
+  "equation_double_exposure_resolved": true,
+  "captions_clear_of_equations": true,
+  "scope": "Selected before/during/after frames; not every video frame."
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "project": "learning",
+    "file": "full-tutorial-web.mp4",
+    "bytes": 80204159,
+    "sha256": "24458544ab42b6e6f515c0319035438ffb865ca70b64108590237c90055397e6",
+    "source_sha256": "1cfb9758b8d9e09ca67a1db974e62775040bf85cd89c2e76ba6dfade8d6bcf53",
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "fps": 30,
+    "duration_seconds": 2545.766667,
+    "chapters": 8,
+    "full_decode_passed": true,
+    "encoding": "H.264 CRF 24, animation tune, 96 kb/s AAC; complete content and burned captions unchanged"
+  },
+  {
+    "project": "finance",
+    "file": "full-tutorial-web.mp4",
+    "bytes": 88852945,
+    "sha256": "8ddc08607136d1c367427c752fd6b3dae20e4df6666bc9bce214601669bd40d8",
+    "source_sha256": "5a054987b56149bb9688858eaf1320cf981b54f18a87d9004a23b04b18960222",
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "fps": 30,
+    "duration_seconds": 2821.333333,
+    "chapters": 9,
+    "full_decode_passed": true,
+    "encoding": "H.264 CRF 24, animation tune, 96 kb/s AAC; complete content and burned captions unchanged"
+  }
+]

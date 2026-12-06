@@ -12,14 +12,17 @@ An expert is a trainable function, not a person.
 00:00:15.800 --> 00:00:20.200
 A router chooses which functions participate in a prediction.
 
-00:00:20.400 --> 00:00:27.450
-Our question is what these architectural choices actually cause the system to learn and retain.
+00:00:20.400 --> 00:00:24.000
+Our question is what these architectural choices
 
-00:00:28.250 --> 00:00:34.479
-We will construct the data, build the predictors, follow their gradients, and interpret the
+00:00:24.000 --> 00:00:27.450
+actually cause the system to learn and retain.
 
-00:00:34.479 --> 00:00:35.300
-experiments.
+00:00:28.250 --> 00:00:31.604
+We will construct the data, build the predictors,
+
+00:00:31.604 --> 00:00:35.300
+follow their gradients, and interpret the experiments.
 
 00:00:35.500 --> 00:00:40.800
 You need ordinary arithmetic and a willingness to pause at equations.
@@ -27,11 +30,11 @@ You need ordinary arithmetic and a willingness to pause at equations.
 00:00:41.000 --> 00:00:46.625
 We introduce vectors, probability and derivatives when they become useful.
 
-00:00:46.825 --> 00:00:54.346
-The results include useful contributions and negative findings; this is not a demonstration of a
+00:00:46.825 --> 00:00:51.761
+The results include useful contributions and negative findings;
 
-00:00:54.346 --> 00:00:56.775
-universally superior algorithm.
+00:00:51.761 --> 00:00:56.775
+this is not a demonstration of a universally superior algorithm.
 
 00:00:59.100 --> 00:01:04.750
 In ordinary supervised learning, we train and test on one relationship.
@@ -42,20 +45,26 @@ In continual learning, the relationship changes over time and earlier tasks retu
 00:01:11.450 --> 00:01:16.125
 Learning B can change parameters that were useful for A zero.
 
-00:01:16.325 --> 00:01:23.500
-A low error on the current task therefore does not tell us whether the earlier capability survives.
+00:01:16.325 --> 00:01:19.986
+A low error on the current task therefore does not
+
+00:01:19.986 --> 00:01:23.500
+tell us whether the earlier capability survives.
 
 00:01:24.300 --> 00:01:30.550
 This shortened timeline illustrates the question, not the complete experimental schedule.
 
-00:01:30.750 --> 00:01:36.942
-We want a setting with known opportunities for reuse, a fixed resource budget, and separate
+00:01:30.750 --> 00:01:35.513
+We want a setting with known opportunities for reuse, a fixed resource
 
-00:01:36.942 --> 00:01:39.800
-measurements of acquisition and retention.
+00:01:35.513 --> 00:01:39.800
+budget, and separate measurements of acquisition and retention.
 
-00:01:40.000 --> 00:01:47.300
-That is why we construct a small artificial world before moving to independent real-image data.
+00:01:40.000 --> 00:01:43.805
+That is why we construct a small artificial world
+
+00:01:43.805 --> 00:01:47.300
+before moving to independent real-image data.
 
 00:01:49.633 --> 00:01:55.283
 Sparsely-Gated Mixture of Experts motivates conditional computation.
@@ -69,11 +78,11 @@ DeepSeekMoE motivates finer expert segmentation and a dedicated shared contribut
 00:02:06.033 --> 00:02:10.558
 Switch Transformer emphasizes routing and utilization.
 
-00:02:10.758 --> 00:02:17.893
-We adapt these principles to small supervised continual learners; we do not reproduce their language
+00:02:10.758 --> 00:02:15.396
+We adapt these principles to small supervised continual learners;
 
-00:02:17.893 --> 00:02:20.533
-models or their large-scale training.
+00:02:15.396 --> 00:02:20.533
+we do not reproduce their language models or their large-scale training.
 
 00:02:21.333 --> 00:02:27.733
 Selective learning also has prior art, including SEED and Local Module Composition.
@@ -81,11 +90,14 @@ Selective learning also has prior art, including SEED and Local Module Compositi
 00:02:27.933 --> 00:02:32.483
 GEM and A-GEM contribute replay-gradient protection.
 
-00:02:32.683 --> 00:02:39.783
-These references explain the ingredients, not a claim that our combination is new or must work.
+00:02:32.683 --> 00:02:36.233
+These references explain the ingredients, not a
 
-00:02:39.983 --> 00:02:47.220
-The companion transcript links the literature and distinguishes implemented controls from related
+00:02:36.233 --> 00:02:39.783
+claim that our combination is new or must work.
 
-00:02:47.220 --> 00:02:49.383
-methods we did not reproduce.
+00:02:39.983 --> 00:02:44.683
+The companion transcript links the literature and distinguishes
+
+00:02:44.683 --> 00:02:49.383
+implemented controls from related methods we did not reproduce.

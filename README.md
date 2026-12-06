@@ -13,7 +13,7 @@
 <p align="center">
   <a href="https://howardliyh.github.io/learning-allocation/"><strong>Project page</strong></a> &nbsp;·&nbsp;
   <a href="paper/learning-allocation/output/pdf/learning-allocation-paper.pdf"><strong>Paper</strong></a> &nbsp;·&nbsp;
-  <a href="#watch-the-full-ground-up-tutorial"><strong>37-minute tutorial</strong></a> &nbsp;·&nbsp;
+  <a href="#watch-the-full-ground-up-tutorial"><strong>full tutorial</strong></a> &nbsp;·&nbsp;
   <a href="paper/learning-allocation/output/pdf/learning-allocation-brief.pdf"><strong>One-page brief</strong></a>
 </p>
 
@@ -32,29 +32,33 @@ A network can contain many experts and activate only a few for a prediction. We 
 
 ## Watch the full ground-up tutorial
 
-https://github.com/user-attachments/assets/b6ec8847-592a-4c7a-98cf-200cf36b627e
+[![Watch the revised full tutorial](site/tutorial/poster.jpg)](https://howardliyh.github.io/learning-allocation/tutorial/)
 
-**37:10 · 8 chapters · Michael narration · Manim animation · English captions.** Follow the synthetic data construction, model architecture, mathematical derivations and completed results step by step. Worked examples and measured findings are labeled separately.
+**42:26 · 8 chapters · Michael narration · Manim animation · English captions.** Revised after the paper/code and visual review. Follow the synthetic data construction, model architecture, mathematical derivations and completed results step by step. Worked examples and measured findings are labeled separately.
 
-[Watch with chapters and illustrated transcript](https://howardliyh.github.io/learning-allocation/tutorial/) · [Download full MP4](https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-05/full-tutorial.mp4) · [Text transcript](site/tutorial/transcript.md) · [SRT captions](site/tutorial/full-tutorial.srt) · [WebVTT captions](site/tutorial/full-tutorial.vtt) · [Production and verification](docs/full-tutorial/README.md)
+New worked examples: balanced versus nonempty matching, EMA and switching costs, and Holm correction; corrected projection and gradient animations.
+
+[Watch with chapters and illustrated transcript](https://howardliyh.github.io/learning-allocation/tutorial/) · [Download full MP4](https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-06-v2/full-tutorial.mp4) · [Text transcript](site/tutorial/transcript.md) · [SRT captions](site/tutorial/full-tutorial.srt) · [WebVTT captions](site/tutorial/full-tutorial.vtt) · [Production and verification](docs/full-tutorial/README.md)
 
 <details>
 <summary><strong>Jump to a chapter or download it individually</strong></summary>
 
 | Start | Chapter | Download |
 | --- | --- | --- |
-| [0:00](https://howardliyh.github.io/learning-allocation/tutorial/?t=0.000) | The question: what actually learns? | [MP4](https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-05/chapter-01.mp4) · [captions](site/tutorial/chapter-01.vtt) |
-| [2:51](https://howardliyh.github.io/learning-allocation/tutorial/?t=171.200) | Observable samples and hidden directions | [MP4](https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-05/chapter-02.mp4) · [captions](site/tutorial/chapter-02.vtt) |
-| [6:42](https://howardliyh.github.io/learning-allocation/tutorial/?t=402.233) | Why the components are independent and normalized | [MP4](https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-05/chapter-03.mp4) · [captions](site/tutorial/chapter-03.vtt) |
-| [11:49](https://howardliyh.github.io/learning-allocation/tutorial/?t=709.233) | Construct tasks and calculate a complete sample | [MP4](https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-05/chapter-04.mp4) · [captions](site/tutorial/chapter-04.vtt) |
-| [17:18](https://howardliyh.github.io/learning-allocation/tutorial/?t=1038.067) | Build the experts and their complete predictions | [MP4](https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-05/chapter-05.mp4) · [captions](site/tutorial/chapter-05.vtt) |
-| [21:03](https://howardliyh.github.io/learning-allocation/tutorial/?t=1262.833) | Follow one gradient and protect past learning | [MP4](https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-05/chapter-06.mp4) · [captions](site/tutorial/chapter-06.vtt) |
-| [28:09](https://howardliyh.github.io/learning-allocation/tutorial/?t=1689.000) | Read the experiments without overstating them | [MP4](https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-05/chapter-07.mp4) · [captions](site/tutorial/chapter-07.vtt) |
-| [32:08](https://howardliyh.github.io/learning-allocation/tutorial/?t=1928.067) | Independent real-image validation and the conclusion | [MP4](https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-05/chapter-08.mp4) · [captions](site/tutorial/chapter-08.vtt) |
+| [0:00](https://howardliyh.github.io/learning-allocation/tutorial/?t=0.000) | The question: what actually learns? | [MP4](https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-06-v2/chapter-01.mp4) · [captions](site/tutorial/chapter-01.vtt) |
+| [2:51](https://howardliyh.github.io/learning-allocation/tutorial/?t=171.200) | Observable samples and hidden directions | [MP4](https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-06-v2/chapter-02.mp4) · [captions](site/tutorial/chapter-02.vtt) |
+| [6:42](https://howardliyh.github.io/learning-allocation/tutorial/?t=402.233) | Why the components are independent and normalized | [MP4](https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-06-v2/chapter-03.mp4) · [captions](site/tutorial/chapter-03.vtt) |
+| [11:49](https://howardliyh.github.io/learning-allocation/tutorial/?t=709.233) | Construct tasks and calculate a complete sample | [MP4](https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-06-v2/chapter-04.mp4) · [captions](site/tutorial/chapter-04.vtt) |
+| [17:27](https://howardliyh.github.io/learning-allocation/tutorial/?t=1047.433) | Build the experts and their complete predictions | [MP4](https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-06-v2/chapter-05.mp4) · [captions](site/tutorial/chapter-05.vtt) |
+| [24:18](https://howardliyh.github.io/learning-allocation/tutorial/?t=1458.467) | Follow one gradient and protect past learning | [MP4](https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-06-v2/chapter-06.mp4) · [captions](site/tutorial/chapter-06.vtt) |
+| [31:25](https://howardliyh.github.io/learning-allocation/tutorial/?t=1884.633) | Read the experiments without overstating them | [MP4](https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-06-v2/chapter-07.mp4) · [captions](site/tutorial/chapter-07.vtt) |
+| [37:18](https://howardliyh.github.io/learning-allocation/tutorial/?t=2237.933) | Independent real-image validation and the conclusion | [MP4](https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-06-v2/chapter-08.mp4) · [captions](site/tutorial/chapter-08.vtt) |
 
 </details>
 
-[All tutorial downloads](https://github.com/HowardLiYH/learning-allocation/releases/tag/full-tutorial-2026-12-05) include individual chapters, captions and illustrated transcript. Captions are visible directly in the video; native chapter metadata and an optional English subtitle track are included in the MP4.
+[Previous full tutorial (December 5)](https://github.com/HowardLiYH/learning-allocation/releases/tag/full-tutorial-2026-12-05) remains available for provenance.
+
+[All tutorial downloads](https://github.com/HowardLiYH/learning-allocation/releases/tag/full-tutorial-2026-12-06-v2) include individual chapters, captions and transcripts. [Production source](docs/full-tutorial/production-source/README.md) is preserved in this repository. Captions are visible directly in the video; native chapter metadata and an optional English subtitle track are included in the MP4.
 
 ## Watch the idea unfold
 
@@ -137,7 +141,7 @@ Python 3.11+ and the standard library suffice. No dataset, GPU or model fitting 
 
 | Start with | What it contains |
 |---|---|
-| [Project page](https://howardliyh.github.io/learning-allocation/) | Full 37-minute tutorial with chapters, captions and illustrated transcript; visual explanations, result plots and preserved short presentations |
+| [Project page](https://howardliyh.github.io/learning-allocation/) | Full tutorial with chapters, captions and illustrated transcript; visual explanations, result plots and preserved short presentations |
 | [Paper](paper/learning-allocation/output/pdf/learning-allocation-paper.pdf) | 13-page editorial revision 2 by Yuhao Li; all CLEAR tables and limitations |
 | [One-page brief](paper/learning-allocation/output/pdf/learning-allocation-brief.pdf) | The research question, two observations and bounded contribution |
 | [Editable manuscript](paper/learning-allocation/README.md) | Portable build, figures and exact traceability |

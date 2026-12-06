@@ -1,0 +1,22 @@
+[
+  {
+    "project": "learning",
+    "desktop_width": 2560,
+    "mobile_width": 390,
+    "mobile_scroll_width": 390,
+    "equations_loaded": 90,
+    "missing_equations": 0,
+    "chapter_anchor_verified": true,
+    "stage": "Reader preflight; video transition rebuild pending; published playback is checked separately."
+  },
+  {
+    "project": "finance",
+    "desktop_width": null,
+    "mobile_width": 390,
+    "mobile_scroll_width": 390,
+    "equations_loaded": 105,
+    "missing_equations": 0,
+    "chapter_anchor_verified": true,
+    "stage": "Reader preflight; video transition rebuild pending; published playback is checked separately."
+  }
+]

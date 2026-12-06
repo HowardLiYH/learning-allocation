@@ -1,0 +1,18 @@
+[
+  {
+    "project": "learning",
+    "narration_caption_text_equal": true,
+    "captions": 507,
+    "minimum_seconds": 1.9250000000000007,
+    "maximum_characters_per_second": 15.339805825242712,
+    "max_characters": 92
+  },
+  {
+    "project": "finance",
+    "narration_caption_text_equal": true,
+    "captions": 570,
+    "minimum_seconds": 1.8499999999999996,
+    "maximum_characters_per_second": 15.21410579345088,
+    "max_characters": 90
+  }
+]

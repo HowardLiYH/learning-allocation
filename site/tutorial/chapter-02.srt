@@ -35,12 +35,12 @@ I seven is the seven by seven identity covariance matrix.
 Seven is a benchmark design choice.
 
 10
-00:00:43,625 --> 00:00:50,260
-Five orthonormal directions require at least five dimensions; seven leaves an additional
+00:00:43,625 --> 00:00:48,224
+Five orthonormal directions require at least five dimensions;
 
 11
-00:00:50,260 --> 00:00:53,200
-two-dimensional perpendicular subspace.
+00:00:48,224 --> 00:00:53,200
+seven leaves an additional two-dimensional perpendicular subspace.
 
 12
 00:00:55,533 --> 00:00:59,933
@@ -71,109 +71,121 @@ The geometric picture is a two-dimensional illustration of this operation.
 Place five directions side by side in a matrix Q.
 
 19
-00:01:29,058 --> 00:01:36,984
-Transposing Q gives five rows and seven columns, so multiplying it by a seven-entry input produces
+00:01:29,058 --> 00:01:34,153
+Transposing Q gives five rows and seven columns, so multiplying
 
 20
-00:01:36,984 --> 00:01:38,358
-five projections.
+00:01:34,153 --> 00:01:38,358
+it by a seven-entry input produces five projections.
 
 21
-00:01:38,558 --> 00:01:46,458
-Matrix dimensions are a useful error check: five by seven, times seven by one, gives five by one.
+00:01:38,558 --> 00:01:42,508
+Matrix dimensions are a useful error check: five
 
 22
+00:01:42,508 --> 00:01:46,458
+by seven, times seven by one, gives five by one.
+
+23
 00:01:46,658 --> 00:01:52,108
 The learner never receives Q or these projections as privileged inputs.
 
-23
-00:01:54,433 --> 00:02:01,918
-The implementation draws a seven by five Gaussian matrix and applies a reduced QR decomposition to
-
 24
-00:02:01,918 --> 00:02:06,958
-produce orthonormal columns, with a deterministic sign convention.
+00:01:54,433 --> 00:02:00,619
+The implementation draws a seven by five Gaussian matrix and applies a reduced QR
 
 25
+00:02:00,619 --> 00:02:06,958
+decomposition to produce orthonormal columns, with a deterministic sign convention.
+
+26
 00:02:07,158 --> 00:02:10,258
 This happens once per environment seed.
 
-26
+27
 00:02:10,458 --> 00:02:13,408
 It does not happen for every sample.
 
-27
-00:02:13,608 --> 00:02:20,705
-New observations and observation noise are drawn repeatedly while the hidden directions remain
-
 28
-00:02:20,705 --> 00:02:21,158
-fixed.
+00:02:13,608 --> 00:02:17,232
+New observations and observation noise are drawn
 
 29
-00:02:21,958 --> 00:02:28,858
-Randomly choosing a function once still leaves a stable input-output relationship to learn.
+00:02:17,232 --> 00:02:21,158
+repeatedly while the hidden directions remain fixed.
 
 30
+00:02:21,958 --> 00:02:25,485
+Randomly choosing a function once still leaves
+
+31
+00:02:25,485 --> 00:02:28,858
+a stable input-output relationship to learn.
+
+32
 00:02:29,058 --> 00:02:32,983
 Random observations explore that relationship.
 
-31
+33
 00:02:33,183 --> 00:02:37,758
 Noise makes individual targets imperfectly predictable.
 
-32
-00:02:37,958 --> 00:02:44,133
-Different environment seeds create different hidden functions and separately trained learners.
-
-33
-00:02:44,333 --> 00:02:51,203
-A fixed relationship makes statistical learning meaningful; it does not guarantee our finite network
-
 34
-00:02:51,203 --> 00:02:53,058
-will learn it successfully.
+00:02:37,958 --> 00:02:40,880
+Different environment seeds create different
 
 35
+00:02:40,880 --> 00:02:44,133
+hidden functions and separately trained learners.
+
+36
+00:02:44,333 --> 00:02:48,593
+A fixed relationship makes statistical learning meaningful; it
+
+37
+00:02:48,593 --> 00:02:53,058
+does not guarantee our finite network will learn it successfully.
+
+38
 00:02:55,367 --> 00:02:58,417
 Orthonormal combines two conditions.
 
-36
+39
 00:02:58,617 --> 00:03:01,292
 Each direction has length one.
 
-37
+40
 00:03:01,492 --> 00:03:06,692
 Different directions have zero dot product, so they are perpendicular.
 
-38
+41
 00:03:06,892 --> 00:03:12,717
 For unit vectors in a plane, the dot product equals the cosine of their angle.
 
-39
+42
 00:03:12,917 --> 00:03:18,092
 The animation turns one direction from overlap toward a right angle.
 
-40
+43
 00:03:18,292 --> 00:03:23,142
 This controls correlations in our particular Gaussian construction.
 
-41
+44
 00:03:23,942 --> 00:03:27,042
 The two matrix products are different.
 
-42
+45
 00:03:27,242 --> 00:03:32,292
 Q transpose Q is five by five and equals the identity.
 
-43
+46
 00:03:32,492 --> 00:03:38,867
 Q Q transpose is seven by seven and projects onto the five-dimensional span.
 
-44
+47
 00:03:39,067 --> 00:03:44,367
 The two remaining perpendicular directions are irrelevant to the target.
 
-45
+48
 00:03:44,567 --> 00:03:49,217
 They are generally not two specific original feature coordinates.

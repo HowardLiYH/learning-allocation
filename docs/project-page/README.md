@@ -4,6 +4,10 @@
 
 [Published project page](https://HowardLiYH.github.io/learning-allocation/) · [Paper and brief](../../paper/learning-allocation/README.md) · [Video](../../site/static/media/learning-allocation-overview.mp4) · [Lightweight package](../../lightweight/README.md) · [GitHub release](https://github.com/HowardLiYH/learning-allocation/releases/tag/presentation-2026-12)
 
+## Current full tutorial — December 6, 2026
+
+The primary video is now the [42-minute ground-up tutorial](../full-tutorial/README.md), revised with worked examples, Michael narration, captions and an illustrated transcript. The original presentation/video build instructions below describe the December 1 package and remain for provenance. Use the full-tutorial production snapshot for the current video.
+
 ## Scope
 
 This is a presentation-only update. It does not train learners, change algorithms, reopen research stages or alter any experimental result. The public page uses Yuhao Li's name and GitHub profile only, as requested. Synthetic video narration remains labeled to distinguish it from the author's voice.

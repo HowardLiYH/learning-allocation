@@ -1,0 +1,1367 @@
+[
+  {
+    "project": "learning",
+    "scene": "01-01",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "01-01",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "01-02",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "01-02",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "01-03",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "01-03",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "02-01",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "02-01",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "02-02",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "02-02",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "02-03",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "02-03",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "02-04",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "02-04",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "03-01",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "03-01",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "03-01",
+    "step": 2,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "03-02",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "03-02",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "03-03",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "03-03",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "03-04",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "03-04",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "03-04",
+    "step": 2,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "03-05",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "03-05",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "04-01",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "04-01",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "04-02",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "04-02",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "04-03",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "04-03",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "04-03",
+    "step": 2,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "04-04",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "04-04",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "04-04",
+    "step": 2,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "04-05",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "04-05",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "05-01",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "05-01",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "05-02",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "05-02",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "05-03",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "05-03",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "05-04",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "05-04",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "05-04",
+    "step": 2,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "05-05",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "05-05",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "05-05",
+    "step": 2,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "05-05",
+    "step": 3,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "05-06",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "05-06",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "06-01",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "06-01",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "06-02",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "06-02",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "06-03",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "06-03",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "06-04",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "06-04",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "06-04",
+    "step": 2,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "06-05",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "06-05",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "06-06",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "06-06",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "06-07",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "06-07",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "07-01",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "07-01",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "07-02",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "07-02",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "07-02",
+    "step": 2,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "07-02",
+    "step": 3,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "07-03",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "07-03",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "07-04",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "07-04",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "07-05",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "07-05",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "08-01",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "08-01",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "08-02",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "08-02",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "08-03",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "08-03",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "08-04",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "08-04",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "08-05",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "learning",
+    "scene": "08-05",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "01-01",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "01-01",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "01-02",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "01-02",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "02-01",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "02-01",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "02-02",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "02-02",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "02-03",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "02-03",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "02-04",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "02-04",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "03-01",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "03-01",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "03-02",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "03-02",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "03-02",
+    "step": 2,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "03-03",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "03-03",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "03-03",
+    "step": 2,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "03-03",
+    "step": 3,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "03-04",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "03-04",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "03-04",
+    "step": 2,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "03-05",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "03-05",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "03-06",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "03-06",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "03-07",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "03-07",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "03-07",
+    "step": 2,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "03-08",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "03-08",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "03-08",
+    "step": 2,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "04-01",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "04-01",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "04-02",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "04-02",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "04-02",
+    "step": 2,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "04-03",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "04-03",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "04-04",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "04-04",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "04-04",
+    "step": 2,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "04-05",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "04-05",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "05-01",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "05-01",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "05-02",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "05-02",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "05-02",
+    "step": 2,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "05-03",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "05-03",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "05-03",
+    "step": 2,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "05-04",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "05-04",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "05-05",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "05-05",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "06-01",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "06-01",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "06-02",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "06-02",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "06-03",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "06-03",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "06-04",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "06-04",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "07-01",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "07-01",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "07-02",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "07-02",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "07-03",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "07-03",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "07-03",
+    "step": 2,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "07-04",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "07-04",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "07-04",
+    "step": 2,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "07-05",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "07-05",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "07-06",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "07-06",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "07-06",
+    "step": 2,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "07-07",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "07-07",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "07-07",
+    "step": 2,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "07-07",
+    "step": 3,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "07-08",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "07-08",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "07-08",
+    "step": 2,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "07-08",
+    "step": 3,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "08-01",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "08-01",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "08-02",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "08-02",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "08-03",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "08-03",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "09-01",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "09-01",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "09-02",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "09-02",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "09-03",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "09-03",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "09-04",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "09-04",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "09-05",
+    "step": 0,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  },
+  {
+    "project": "finance",
+    "scene": "09-05",
+    "step": 1,
+    "mean_absolute_pixel_change": 0.0,
+    "changed_pixel_fraction": 0.0
+  }
+]

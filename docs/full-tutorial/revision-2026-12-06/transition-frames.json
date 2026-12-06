@@ -1,0 +1,122 @@
+[
+  {
+    "project": "learning",
+    "scene": "04-03",
+    "local_seconds": 54.05,
+    "step_offset": -0.2
+  },
+  {
+    "project": "learning",
+    "scene": "04-03",
+    "local_seconds": 54.65,
+    "step_offset": 0.4
+  },
+  {
+    "project": "learning",
+    "scene": "04-03",
+    "local_seconds": 55.65,
+    "step_offset": 1.4
+  },
+  {
+    "project": "learning",
+    "scene": "04-03",
+    "local_seconds": 57.45,
+    "step_offset": 3.2
+  },
+  {
+    "project": "learning",
+    "scene": "06-06",
+    "local_seconds": 20.1,
+    "step_offset": -0.2
+  },
+  {
+    "project": "learning",
+    "scene": "06-06",
+    "local_seconds": 20.7,
+    "step_offset": 0.4
+  },
+  {
+    "project": "learning",
+    "scene": "06-06",
+    "local_seconds": 21.7,
+    "step_offset": 1.4
+  },
+  {
+    "project": "learning",
+    "scene": "06-06",
+    "local_seconds": 23.5,
+    "step_offset": 3.2
+  },
+  {
+    "project": "finance",
+    "scene": "06-02",
+    "local_seconds": 22.600000000000005,
+    "step_offset": -0.2
+  },
+  {
+    "project": "finance",
+    "scene": "06-02",
+    "local_seconds": 23.200000000000003,
+    "step_offset": 0.4
+  },
+  {
+    "project": "finance",
+    "scene": "06-02",
+    "local_seconds": 24.200000000000003,
+    "step_offset": 1.4
+  },
+  {
+    "project": "finance",
+    "scene": "06-02",
+    "local_seconds": 26.000000000000004,
+    "step_offset": 3.2
+  },
+  {
+    "project": "finance",
+    "scene": "07-04",
+    "local_seconds": 51.125,
+    "step_offset": -0.2
+  },
+  {
+    "project": "finance",
+    "scene": "07-04",
+    "local_seconds": 51.725,
+    "step_offset": 0.4
+  },
+  {
+    "project": "finance",
+    "scene": "07-04",
+    "local_seconds": 52.725,
+    "step_offset": 1.4
+  },
+  {
+    "project": "finance",
+    "scene": "07-04",
+    "local_seconds": 54.525000000000006,
+    "step_offset": 3.2
+  },
+  {
+    "project": "finance",
+    "scene": "04-02",
+    "local_seconds": 48.525,
+    "step_offset": -0.2
+  },
+  {
+    "project": "finance",
+    "scene": "04-02",
+    "local_seconds": 49.125,
+    "step_offset": 0.4
+  },
+  {
+    "project": "finance",
+    "scene": "04-02",
+    "local_seconds": 50.125,
+    "step_offset": 1.4
+  },
+  {
+    "project": "finance",
+    "scene": "04-02",
+    "local_seconds": 51.925000000000004,
+    "step_offset": 3.2
+  }
+]
