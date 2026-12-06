@@ -2,6 +2,7 @@
 import importlib.util,hashlib,shutil,json
 from pathlib import Path
 from manim import MathTex,config
+from render import format_equation
 ROOT=Path(__file__).resolve().parent
 (ROOT/'output/equation-cache').mkdir(exist_ok=True)
 config.media_dir=str(ROOT/'output/equation-cache')
@@ -14,7 +15,7 @@ for name in ['learning','finance']:
         for si,s in enumerate(c['scenes']):
             for j,st in enumerate(s['steps']):
                 raw=st['eq'];key=hashlib.sha256(raw.encode()).hexdigest()[:16]
-                expr=r'\begin{gathered}'+raw.replace(r'\quad',r'\\')+r'\end{gathered}' if len(raw)>85 and r'\quad' in raw else raw
+                expr=format_equation(raw)
                 tex=MathTex(expr)
                 shutil.copyfile(tex.file_name,folder/f'{key}.svg')
                 records.append(dict(project=name,scene=f'{ci+1:02}-{si+1:02}',step=j,sha256=hashlib.sha256(raw.encode()).hexdigest(),equation=raw))

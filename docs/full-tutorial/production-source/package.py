@@ -39,7 +39,8 @@ def movie(name,slug,scenes,chapters):
          '-map','0:v:0','-map','1:a:0','-map','2:s:0','-map_metadata','3','-map_chapters','3',
          '-c:v','copy','-af','loudnorm=I=-17:TP=-1.5:LRA=11','-c:a','aac','-ar','48000','-b:a','128k',
          '-c:s','mov_text','-metadata:s:s:0','language=eng','-disposition:s:0','0',
-         '-t',sum(s['duration'] for s in scenes),'-movflags','+faststart',folder/f'{slug}.mp4'],folder/'logs'/f'{slug}-package.log')
+         '-t',sum(s['duration'] for s in scenes),'-movflags','+faststart',folder/f'{slug}-building.mp4'],folder/'logs'/f'{slug}-package.log')
+    (folder/f'{slug}-building.mp4').replace(folder/f'{slug}.mp4')
     wav.unlink()
     return caps
 
@@ -48,7 +49,7 @@ CSS='''*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;backgro
 def package(name):
     p=json.loads((ROOT/'output'/f'{name}-timing.json').read_text())
     scenes=[s for c in p['chapters'] for s in c['scenes']]
-    expected=37 if name=='learning' else 38
+    expected=40 if name=='learning' else 44
     assert len(scenes)==expected and all('duration' in s for s in scenes)
     folder=ROOT/'output'/name
     offset=0;chs=[]
@@ -70,7 +71,7 @@ def package(name):
     # No external scripts, fonts or player dependencies. SVG equations are generated locally.
     md=[f'# {NAMES[name]} — Ground-up tutorial','',f'Yuhao Li · Michael (Kokoro am_michael) · {clock(offset)} · {len(chs)} chapters · 1080p / 30 fps','',
         'An illustrated walkthrough of the completed study. Worked examples and schematic diagrams are explicitly distinguished from saved experimental evidence. No new experiments were run for this production.','',
-        'Captions use measured sentence boundaries; splits inside long sentences use proportional text timing rather than forced word alignment. The video includes burned captions and a selectable English subtitle track, with matching SRT and WebVTT files.','', '## Chapters','']
+        'Captions use measured sentence boundaries; balanced phrase chunks inside long sentences use proportional text timing rather than forced word alignment. The video includes burned captions and a selectable English subtitle track, with matching SRT and WebVTT files.','', '## Chapters','']
     body=[f'<p class="eyebrow">Yuhao Li / Illustrated paper walkthrough</p><h1>{NAMES[name]}</h1><p class="muted">{clock(offset)} · {len(chs)} chapters · Michael narration · Manim animation · 1080p</p>',
         '<video id="player" controls preload="metadata" poster="poster.jpg"><source src="full-tutorial.mp4" type="video/mp4"><track kind="captions" src="full-tutorial.vtt" srclang="en" label="English"></video>',
         '<p><a href="full-tutorial.mp4">Download full video</a> · <a href="full-tutorial.srt">SRT captions</a> · <a href="full-tutorial.vtt">WebVTT</a> · <a href="transcript.md">Markdown transcript</a> · <a href="../../index.html">Both tutorials</a></p>',
@@ -78,7 +79,7 @@ def package(name):
     for c in chs:
         md.append(f'- {clock(c["start"])} — [{c["title"]}]({c["file"]})')
         body.append(f'<a href="#chapter-{c["number"]}">{clock(c["start"])} · {html.escape(c["title"])}</a>')
-    body.append('</nav><h2>Read alongside the animation</h2><p>Each equation is paired with its spoken explanation. Use the play buttons to return to that moment.</p>')
+    body.append('</nav><h2>Read alongside the animation</h2><p>Each equation is paired with its spoken explanation. Use the play buttons to return to that moment. Tap an equation to open its scalable full-size image.</p>')
     eqdir=folder/'equations';eqdir.mkdir(exist_ok=True)
     for ci,ch in enumerate(p['chapters']):
         md.extend(['',f'## {ci+1}. {ch["title"]}','',f'Source: {ch["source"]}',''])
@@ -89,17 +90,17 @@ def package(name):
             for si,st in enumerate(sc['steps']):
                 t=sc['global_start']+st['start'];md.extend(['$$',st['eq'],'$$','',st['say'],''])
                 key=hashlib.sha256(st['eq'].encode()).hexdigest()[:16]
-                body.append(f'<button onclick="seek({t:.3f})" aria-label="Play at {clock(t)}">▶ {clock(t)}</button><div class="equation"><img src="equations/{key}.svg" alt="{html.escape(st["eq"],quote=True)}"></div><p>{html.escape(st["say"])}</p><details><summary>Equation in LaTeX</summary><code>{html.escape(st["eq"])}</code></details>')
+                body.append(f'<button onclick="seek({t:.3f})" aria-label="Play at {clock(t)}">▶ {clock(t)}</button><div class="equation"><a href="equations/{key}.svg" aria-label="Open equation at full size"><img src="equations/{key}.svg" alt="{html.escape(st["eq"],quote=True)}"></a></div><p>{html.escape(st["say"])}</p><details><summary>Equation in LaTeX</summary><code>{html.escape(st["eq"])}</code></details>')
         body.append('</section>')
     md.extend(['## Sources and further reading',''])
     body.append('<h2>Sources and further reading</h2><p>Repository links are locked to the source versions used for this tutorial. Literature links are drawn from those manuscripts; the full reviews record their access limitations.</p><ul>')
     for title,url,role in REFERENCES[name]:
         md.append(f'- [{title}]({url}) — {role}')
         body.append(f'<li><a href="{html.escape(url)}">{html.escape(title)}</a> — {html.escape(role)}</li>')
-    body.append('</ul><footer>Original educational animation in Manim Community; no affiliation with 3Blue1Brown. Michael is Kokoro’s am_michael voice. Sentence timing is measured; within-sentence caption subdivisions are estimated. Research evidence remains in the linked repositories.</footer><script>function seek(t){const v=document.getElementById("player");v.currentTime=t;v.play();v.scrollIntoView({behavior:"smooth",block:"center"});}</script>')
+    body.append('</ul><footer>Original educational animation in Manim Community; no affiliation with 3Blue1Brown. Michael is Kokoro’s am_michael voice. Sentence timing is measured; balanced within-sentence caption subdivisions are estimated. Research evidence remains in the linked repositories.</footer><script>function seek(t){const v=document.getElementById("player");v.currentTime=t;v.play();v.scrollIntoView({behavior:"smooth",block:"center"});}</script>')
     (folder/'transcript.md').write_text('\n'.join(md)+'\n')
     (folder/'index.html').write_text(f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{NAMES[name]} — Tutorial</title><style>{CSS}</style><main>'+''.join(body)+'</main></html>')
-    (folder/'production.json').write_text(json.dumps(dict(title=NAMES[name],duration=offset,chapters=chs,scenes=len(scenes),caption_cues=len(caps),voice='am_michael',model_revision='f3ff3571791e39611d31c381e3a41a3af07b4987',frame_rate=30,width=1920,height=1080,caption_timing='Measured sentences; proportional text subdivisions inside sentences',new_experiments=False),indent=2)+'\n')
+    (folder/'production.json').write_text(json.dumps(dict(title=NAMES[name],duration=offset,chapters=chs,scenes=len(scenes),caption_cues=len(caps),voice='am_michael',model_revision='f3ff3571791e39611d31c381e3a41a3af07b4987',frame_rate=30,width=1920,height=1080,caption_timing='Measured sentences; balanced phrase subdivisions inside sentences (minimum 1.2 seconds)',new_experiments=False),indent=2)+'\n')
     run([FF,'-y','-ss','9','-i',folder/'full-tutorial.mp4','-frames:v','1','-update','1',folder/'poster.jpg'],folder/'logs'/'poster.log')
     print('PACKAGED',name,flush=True)
 

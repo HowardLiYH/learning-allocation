@@ -1,10 +1,10 @@
 WEBVTT
 
-00:00:00.500 --> 00:00:07.914
-The architecture study crosses six configurations, two update rules, twelve environments and two
+00:00:00.500 --> 00:00:04.671
+The architecture study crosses six configurations, two
 
-00:00:07.914 --> 00:00:09.150
-initializations.
+00:00:04.671 --> 00:00:09.150
+update rules, twelve environments and two initializations.
 
 00:00:09.350 --> 00:00:13.975
 The learned-router study uses eight configurations instead.
@@ -12,11 +12,14 @@ The learned-router study uses eight configurations instead.
 00:00:14.175 --> 00:00:19.325
 That gives two hundred eighty-eight and three hundred eighty-four trajectories.
 
-00:00:19.525 --> 00:00:26.572
-Initializations are paired across comparisons, and environment-level results remain the basis of
+00:00:19.525 --> 00:00:24.543
+Initializations are paired across comparisons, and environment-level
 
-00:00:26.572 --> 00:00:33.325
-uncertainty; hundreds of correlated checkpoints are not hundreds of independent experiments.
+00:00:24.543 --> 00:00:29.192
+results remain the basis of uncertainty; hundreds of correlated
+
+00:00:29.192 --> 00:00:33.325
+checkpoints are not hundreds of independent experiments.
 
 00:00:34.125 --> 00:00:39.325
 A paired comparison subtracts two outcomes under the same environment.
@@ -27,101 +30,176 @@ Negative differences favor the candidate when lower loss is better.
 00:00:45.050 --> 00:00:51.375
 An uncertainty interval summarizes variation under the stated sampling design.
 
-00:00:51.575 --> 00:00:58.922
-It is not a ninety-five percent probability that this particular fixed parameter lies inside the
+00:00:51.575 --> 00:00:55.631
+It is not a ninety-five percent probability that this
 
-00:00:58.922 --> 00:01:00.300
-observed interval.
+00:00:55.631 --> 00:01:00.300
+particular fixed parameter lies inside the observed interval.
 
 00:01:00.500 --> 00:01:06.000
 Multiple tested contrasts also require the prespecified correction.
 
-00:01:08.300 --> 00:01:14.969
-Holm sorts the p values and compares them sequentially with increasingly permissive thresholds,
+00:01:06.200 --> 00:01:10.496
+The primary synthetic mean squared error excludes the first
 
-00:01:14.969 --> 00:01:17.075
-stopping at the first failure.
+00:01:10.496 --> 00:01:14.500
+one hundred updates, which form the forced-path prefix.
 
-00:01:17.275 --> 00:01:21.350
+00:01:16.800 --> 00:01:22.109
+A p value measures how extreme the observed test statistic is under a
+
+00:01:22.109 --> 00:01:27.725
+specified null model, in the direction or directions defined by the test.
+
+00:01:27.925 --> 00:01:31.400
+It is not the probability that the null is true.
+
+00:01:31.600 --> 00:01:35.835
+Imagine three valid p values: zero point zero one,
+
+00:01:35.835 --> 00:01:39.900
+zero point zero three, and zero point zero four.
+
+00:01:40.100 --> 00:01:43.975
+This is a teaching family, not the study results.
+
+00:01:44.175 --> 00:01:50.475
+We want the chance of any false rejection across the family controlled at five percent.
+
+00:01:51.275 --> 00:01:54.800
+Sort the p values from smallest to largest.
+
+00:01:55.000 --> 00:01:59.525
+With three hypotheses remaining, divide alpha by three.
+
+00:01:59.725 --> 00:02:05.500
+The first value passes that threshold, so reject its null and continue.
+
+00:02:05.700 --> 00:02:12.650
+The subscript in parentheses denotes sorted position, not the original experiment number.
+
+00:02:13.450 --> 00:02:19.475
+The second threshold is alpha divided by two, or zero point zero two five.
+
+00:02:19.675 --> 00:02:22.375
+The second p value is larger.
+
+00:02:22.575 --> 00:02:27.225
+Stop here: the second and third hypotheses are not rejected.
+
+00:02:27.425 --> 00:02:32.673
+We cannot rescue the third by comparing its zero point zero four with
+
+00:02:32.673 --> 00:02:38.225
+the final zero point zero five threshold after the procedure has stopped.
+
+00:02:39.025 --> 00:02:42.973
+Holm controls familywise error when its p values are
+
+00:02:42.973 --> 00:02:47.225
+valid, without requiring independence between the tests.
+
+00:02:47.425 --> 00:02:51.250
+It says nothing by itself about whether an effect is
+
+00:02:51.250 --> 00:02:55.075
+large enough or retained capabilities are protected.
+
+00:02:55.275 --> 00:03:00.225
+Those are separate requirements in the prospective study criteria.
+
+00:03:02.533 --> 00:03:06.675
+Holm sorts the p values and compares them sequentially with
+
+00:03:06.675 --> 00:03:11.308
+increasingly permissive thresholds, stopping at the first failure.
+
+00:03:11.508 --> 00:03:15.583
 It controls familywise error under its assumptions.
 
-00:01:21.550 --> 00:01:27.050
+00:03:15.783 --> 00:03:21.283
 The architecture family has eighteen tests and the learned-router family eight.
 
-00:01:27.250 --> 00:01:33.400
+00:03:21.483 --> 00:03:27.633
 Passing a significance threshold was only one part of the prospective decision.
 
-00:01:34.200 --> 00:01:41.069
-Prediction-led success also required at least ten percent mean relative improvement, favorable
+00:03:28.433 --> 00:03:32.989
+Prediction-led success also required at least ten percent mean
 
-00:01:41.069 --> 00:01:47.500
-uncertainty, at least eight improving environments, and every retained-capability guard.
+00:03:32.989 --> 00:03:37.324
+relative improvement, favorable uncertainty, at least eight
 
-00:01:47.700 --> 00:01:53.675
+00:03:37.324 --> 00:03:41.733
+improving environments, and every retained-capability guard.
+
+00:03:41.933 --> 00:03:47.908
 This guard permits bounded harm relative to the reference at each specified endpoint.
 
-00:01:53.875 --> 00:01:59.200
+00:03:48.108 --> 00:03:53.433
 A favorable average cannot erase one failed protected condition.
 
-00:01:59.400 --> 00:02:05.400
+00:03:53.633 --> 00:03:59.633
 The architecture protocol also included a stated retention-led alternative.
 
-00:02:07.733 --> 00:02:14.628
-Fine-grained composition improved synthetic prediction over the selector-matched whole-expert
+00:04:01.967 --> 00:04:07.898
+Fine-grained composition improved synthetic prediction over the selector-matched
 
-00:02:14.628 --> 00:02:18.483
-control by three point four nine percent with A-GEM.
+00:04:07.898 --> 00:04:12.717
+whole-expert control by three point four nine percent with A-GEM.
 
-00:02:18.683 --> 00:02:25.019
-That contrast survived Holm correction, but the improvement was smaller than the ten percent
+00:04:12.917 --> 00:04:18.701
+That contrast survived Holm correction, but the improvement was smaller than the ten
 
-00:02:25.019 --> 00:02:30.183
-practical target and retention guards failed in ten of twelve environments.
+00:04:18.701 --> 00:04:24.417
+percent practical target and retention guards failed in ten of twelve environments.
 
-00:02:30.383 --> 00:02:36.458
+00:04:24.617 --> 00:04:30.692
 Statistical evidence for an effect did not establish the complete intended benefit.
 
-00:02:37.258 --> 00:02:44.855
-The shared block in D met the predefined multi-parent removal criterion in all twenty-four A-GEM
+00:04:31.492 --> 00:04:35.685
+The shared block in D met the predefined multi-parent
 
-00:02:44.855 --> 00:02:45.883
-trajectories.
+00:04:35.685 --> 00:04:40.117
+removal criterion in all twenty-four A-GEM trajectories.
 
-00:02:46.083 --> 00:02:53.376
-Yet D did not beat C on prediction, and the D versus C comparison changes route count as well as
+00:04:40.317 --> 00:04:44.267
+Yet D did not beat C on prediction, and the D versus
 
-00:02:53.376 --> 00:02:53.983
-sharing.
+00:04:44.267 --> 00:04:48.217
+C comparison changes route count as well as sharing.
 
-00:02:54.183 --> 00:03:01.158
-Useful within-model contribution is different from superiority of the complete architecture.
+00:04:48.417 --> 00:04:51.866
+Useful within-model contribution is different
 
-00:03:03.467 --> 00:03:11.481
-G used two of four experts per input, while mean expert eligibility per batch was ninety-six point
+00:04:51.866 --> 00:04:55.392
+from superiority of the complete architecture.
 
-00:03:11.481 --> 00:03:14.017
-zero seven percent under A-GEM.
+00:04:57.700 --> 00:05:03.179
+G used two of four experts per input, while mean expert eligibility
 
-00:03:14.217 --> 00:03:21.154
-Its dynamic function beat its own best weighted fixed pair in one hundred three of one hundred
+00:05:03.179 --> 00:05:08.250
+per batch was ninety-six point zero seven percent under A-GEM.
 
-00:03:21.154 --> 00:03:23.442
-twenty final capability states.
+00:05:08.450 --> 00:05:12.952
+Its dynamic function beat its own best weighted fixed pair in
 
-00:03:23.642 --> 00:03:28.967
+00:05:12.952 --> 00:05:17.675
+one hundred three of one hundred twenty final capability states.
+
+00:05:17.875 --> 00:05:23.200
 These are correlated states, not one hundred twenty independent trials.
 
-00:03:29.767 --> 00:03:36.978
-All eight mean prediction comparisons against the chosen controls favored those references, although
+00:05:24.000 --> 00:05:28.688
+All eight mean prediction comparisons against the chosen controls
 
-00:03:36.978 --> 00:03:39.142
-none survived Holm correction.
+00:05:28.688 --> 00:05:33.375
+favored those references, although none survived Holm correction.
 
-00:03:39.342 --> 00:03:44.417
+00:05:33.575 --> 00:05:38.650
 Every comparison failed retention guards in all twelve environments.
 
-00:03:44.617 --> 00:03:50.592
+00:05:38.850 --> 00:05:44.825
 These results do not establish an overall advantage for the learned routing package.
 
-00:03:50.792 --> 00:03:57.242
+00:05:45.025 --> 00:05:51.475
 Broad eligibility measures learning opportunity, not a causal explanation of forgetting.

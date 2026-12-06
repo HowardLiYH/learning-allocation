@@ -1,47 +1,51 @@
 {
   "title": "Learning Allocation",
-  "published_package": "full-tutorial-2026-12-05",
-  "duration_seconds": 2230.333333333333,
+  "published_package": "full-tutorial-2026-12-06-v2",
+  "duration_seconds": 2545.7666666666664,
   "chapters": 8,
   "voice": "am_michael",
-  "video_url": "https://github.com/user-attachments/assets/b6ec8847-592a-4c7a-98cf-200cf36b627e",
-  "release_url": "https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-05/",
+  "video_url": "https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-06-v2/full-tutorial-web.mp4",
+  "release_url": "https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-06-v2/",
   "assets": {
     "chapter-03.mp4": {
-      "bytes": 12639350,
-      "sha256": "86a73b1e637fe2078b2f895b83b706446712898f204d0aae2312df6f251afdf6"
+      "bytes": 13117592,
+      "sha256": "3ddfa5d4e197314dd8b2a831ff69295e27a9991a537c92f674620a6b6a99647e"
+    },
+    "full-tutorial-web.mp4": {
+      "bytes": 80204159,
+      "sha256": "24458544ab42b6e6f515c0319035438ffb865ca70b64108590237c90055397e6"
     },
     "chapter-02.mp4": {
-      "bytes": 9688526,
-      "sha256": "f492c9c647f647eefcd8d6ad374d4a54f839cf3587d21bd9e0cbe4e3cf1f0ab9"
+      "bytes": 10093248,
+      "sha256": "ff037c8e7c1daeaf68e4a94bd27b1dad06b04df8bf2519edbac8c0847de4da34"
     },
     "chapter-01.mp4": {
-      "bytes": 7463919,
-      "sha256": "c2449338ade3694efb5b7976ba90f44bc87ebdc592f6396462ae59749fe342fe"
+      "bytes": 7667301,
+      "sha256": "8c4471cf95dbbd58542f8ae44e657ab90f28b42b7e619d0a6a0f6b25ef1f6390"
     },
     "chapter-05.mp4": {
-      "bytes": 10260814,
-      "sha256": "7cff54846bd19677d4e51ad0173952f71d9a9f6db3278332e8b80a88a52ca030"
+      "bytes": 18162209,
+      "sha256": "e5628bb02872a97d261730c2b90f0d6f63e8434f173a7645d9c91772901edc91"
     },
     "chapter-04.mp4": {
-      "bytes": 13768414,
-      "sha256": "00d5c18016a1f931f6b31fe59b37f746e41a48fbe084a55d56f2782d35aa69fd"
+      "bytes": 14105484,
+      "sha256": "9a30f911a7a8215a14ee2d425375e8d2d77b85579447fcdc2423aba8aa03f43f"
     },
     "chapter-06.mp4": {
-      "bytes": 17294378,
-      "sha256": "da97cd4908d339b3d374153baf019f6640d2161babff7f019b574ae15886b416"
+      "bytes": 17279011,
+      "sha256": "ebcb6b9404d1fa3959eb609eabe6cb4c6db15b440464cbf4cc3199d7de9bd2fc"
     },
     "full-tutorial.mp4": {
-      "bytes": 93824135,
-      "sha256": "235e84a0632b8057679dbd1679581e38a938865d3beddb2d2048a531d81d4374"
+      "bytes": 108012622,
+      "sha256": "1cfb9758b8d9e09ca67a1db974e62775040bf85cd89c2e76ba6dfade8d6bcf53"
     },
     "chapter-07.mp4": {
-      "bytes": 9785440,
-      "sha256": "776220226d48645957cc1ee6debf90cd0bf2efee757419f02d74d04c9f5de231"
+      "bytes": 14246235,
+      "sha256": "d2221d20ff32e2aa7b7caf19dc05b1b4d084d2f982fe667024d03912f3fed6fa"
     },
     "chapter-08.mp4": {
-      "bytes": 12965639,
-      "sha256": "273dfd33f3bd304049c9c54a4ab68432dba8ec4dbdaa814c2f4bf51df1512b01"
+      "bytes": 13398871,
+      "sha256": "9790b32800f5c722417cfc3e2866a25752e6d1f640c00ffb47c78c23267c57d2"
     }
   }
 }

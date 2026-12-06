@@ -1,0 +1,902 @@
+[
+  {
+    "project": "learning",
+    "scene": "01-01",
+    "step": 0,
+    "title": "A prediction is only the beginning",
+    "visual": "network",
+    "local": 5.5,
+    "time": 5.5,
+    "eq": "x\\longrightarrow F_\\theta(x)\\longrightarrow\\hat y"
+  },
+  {
+    "project": "learning",
+    "scene": "01-01",
+    "step": 1,
+    "title": "A prediction is only the beginning",
+    "visual": "network",
+    "local": 33.25,
+    "time": 33.25,
+    "eq": "\\text{predict}\\ \\neq\\ \\text{learn}\\ \\neq\\ \\text{retain}"
+  },
+  {
+    "project": "learning",
+    "scene": "01-02",
+    "step": 0,
+    "title": "A sequence changes the problem",
+    "visual": "timeline",
+    "local": 5.5,
+    "time": 64.1,
+    "eq": "A_0\\ \\to B\\ \\to D\\ \\to A_1\\ \\to A_0"
+  },
+  {
+    "project": "learning",
+    "scene": "01-02",
+    "step": 1,
+    "title": "A sequence changes the problem",
+    "visual": "timeline",
+    "local": 30.700000000000003,
+    "time": 89.30000000000001,
+    "eq": "\\text{acquire}\\ \\to\\ \\text{adapt}\\ \\to\\ \\text{revisit}"
+  },
+  {
+    "project": "learning",
+    "scene": "01-03",
+    "step": 0,
+    "title": "The ideas we adapt",
+    "visual": "cards",
+    "local": 5.5,
+    "time": 114.63333333333333,
+    "eq": "\\text{sparse computation}\\ +\\ \\text{modular composition}"
+  },
+  {
+    "project": "learning",
+    "scene": "01-03",
+    "step": 1,
+    "title": "The ideas we adapt",
+    "visual": "cards",
+    "local": 37.2,
+    "time": 146.33333333333331,
+    "eq": "\\text{prior architecture}\\ \\not\\Rightarrow\\ \\text{retention guarantee}"
+  },
+  {
+    "project": "learning",
+    "scene": "02-01",
+    "step": 0,
+    "title": "What is a seven-dimensional input?",
+    "visual": "vector",
+    "local": 5.5,
+    "time": 176.7,
+    "eq": "z=(z_1,\\ldots,z_7)^\\top\\in\\mathbb R^7"
+  },
+  {
+    "project": "learning",
+    "scene": "02-01",
+    "step": 1,
+    "title": "What is a seven-dimensional input?",
+    "visual": "vector",
+    "local": 28.600000000000005,
+    "time": 199.79999999999998,
+    "eq": "z\\sim\\mathcal N(0,I_7)"
+  },
+  {
+    "project": "learning",
+    "scene": "02-02",
+    "step": 0,
+    "title": "A direction is a weighted combination",
+    "visual": "projection",
+    "local": 5.5,
+    "time": 231.73333333333332,
+    "eq": "a_j=q_j^\\top z=\\sum_{r=1}^{7}q_{jr}z_r"
+  },
+  {
+    "project": "learning",
+    "scene": "02-02",
+    "step": 1,
+    "title": "A direction is a weighted combination",
+    "visual": "projection",
+    "local": 34.72500000000001,
+    "time": 260.9583333333333,
+    "eq": "Q=[q_0\\ \\cdots\\ q_4]\\in\\mathbb R^{7\\times5},\\quad a=Q^\\top z\\in\\mathbb R^5"
+  },
+  {
+    "project": "learning",
+    "scene": "02-03",
+    "step": 0,
+    "title": "Random once, fixed within an environment",
+    "visual": "timeline",
+    "local": 5.5,
+    "time": 290.6333333333333,
+    "eq": "Q\\sim\\text{random orthonormal construction};\\quad Q\\text{ then fixed}"
+  },
+  {
+    "project": "learning",
+    "scene": "02-03",
+    "step": 1,
+    "title": "Random once, fixed within an environment",
+    "visual": "timeline",
+    "local": 33.025,
+    "time": 318.1583333333333,
+    "eq": "y=f_k(z)+\\epsilon"
+  },
+  {
+    "project": "learning",
+    "scene": "02-04",
+    "step": 0,
+    "title": "Orthonormal: unit length and perpendicular",
+    "visual": "orthogonal",
+    "local": 5.5,
+    "time": 351.56666666666666,
+    "eq": "q_i^\\top q_j=\\begin{cases}1&i=j\\\\0&i\\ne j\\end{cases},\\qquad Q^\\top Q=I_5"
+  },
+  {
+    "project": "learning",
+    "scene": "02-04",
+    "step": 1,
+    "title": "Orthonormal: unit length and perpendicular",
+    "visual": "orthogonal",
+    "local": 34.075,
+    "time": 380.14166666666665,
+    "eq": "Q^\\top Q=I_5\\quad\\text{but}\\quad QQ^\\top\\ne I_7"
+  },
+  {
+    "project": "learning",
+    "scene": "03-01",
+    "step": 0,
+    "title": "Derive projection covariance",
+    "visual": "orthogonal",
+    "local": 5.5,
+    "time": 407.73333333333335,
+    "eq": "\\mathbb E[a_i\\mid Q]=q_i^\\top\\mathbb E[z]=0"
+  },
+  {
+    "project": "learning",
+    "scene": "03-01",
+    "step": 1,
+    "title": "Derive projection covariance",
+    "visual": "orthogonal",
+    "local": 31.000000000000004,
+    "time": 433.23333333333335,
+    "eq": "\\mathbb E[q_i^\\top zz^\\top q_j]=q_i^\\top\\mathbb E[zz^\\top]q_j\\quad\\operatorname{Cov}(z)=\\mathbb E[zz^\\top]-\\mu\\mu^\\top,\\ \\mu=0"
+  },
+  {
+    "project": "learning",
+    "scene": "03-01",
+    "step": 2,
+    "title": "Derive projection covariance",
+    "visual": "orthogonal",
+    "local": 53.925000000000004,
+    "time": 456.15833333333336,
+    "eq": "\\mathbb E[zz^\\top]=I_7\\quad\\Rightarrow\\quad\\operatorname{Cov}(a_i,a_j\\mid Q)=q_i^\\top q_j"
+  },
+  {
+    "project": "learning",
+    "scene": "03-02",
+    "step": 0,
+    "title": "From a projection to a nonlinear function",
+    "visual": "sine",
+    "local": 5.5,
+    "time": 485.73333333333335,
+    "eq": "a_j=q_j^\\top z\\quad\\longrightarrow\\quad\\sin(1.5a_j)"
+  },
+  {
+    "project": "learning",
+    "scene": "03-02",
+    "step": 1,
+    "title": "From a projection to a nonlinear function",
+    "visual": "sine",
+    "local": 33.175000000000004,
+    "time": 513.4083333333333,
+    "eq": "a_j=0.8\\quad\\Rightarrow\\quad\\sin(1.5a_j)=\\sin(1.2)\\approx0.9320"
+  },
+  {
+    "project": "learning",
+    "scene": "03-03",
+    "step": 0,
+    "title": "Derive the sine variance",
+    "visual": "sine",
+    "local": 5.5,
+    "time": 541.0,
+    "eq": "Z\\sim\\mathcal N(0,1),\\qquad\\mathbb E[\\sin(cZ)]=0"
+  },
+  {
+    "project": "learning",
+    "scene": "03-03",
+    "step": 1,
+    "title": "Derive the sine variance",
+    "visual": "sine",
+    "local": 33.775000000000006,
+    "time": 569.275,
+    "eq": "\\operatorname{Var}[\\sin(cZ)]=\\tfrac12\\{1-\\mathbb E[\\cos(2cZ)]\\}"
+  },
+  {
+    "project": "learning",
+    "scene": "03-04",
+    "step": 0,
+    "title": "Where the exponential comes from",
+    "visual": "math",
+    "local": 5.5,
+    "time": 592.4,
+    "eq": "C(t)=\\mathbb E[\\cos(tZ)],\\qquad C^\\prime(t)=-\\mathbb E[Z\\sin(tZ)]"
+  },
+  {
+    "project": "learning",
+    "scene": "03-04",
+    "step": 1,
+    "title": "Where the exponential comes from",
+    "visual": "math",
+    "local": 26.150000000000002,
+    "time": 613.05,
+    "eq": "\\varphi^\\prime(z)=-z\\varphi(z)\\quad\\mathbb E[Z\\sin(tZ)]=-\\int\\sin(tz)\\varphi^\\prime(z)\\,dz\\quad=-[\\sin(tz)\\varphi(z)]_{-\\infty}^{\\infty}+t\\int\\cos(tz)\\varphi(z)\\,dz=tC(t)"
+  },
+  {
+    "project": "learning",
+    "scene": "03-04",
+    "step": 2,
+    "title": "Where the exponential comes from",
+    "visual": "math",
+    "local": 52.275000000000006,
+    "time": 639.175,
+    "eq": "C^\\prime=-tC,\\ C(0)=1\\quad\\frac{d}{dt}\\big[e^{t^2/2}C(t)\\big]=0\\quad C(t)=e^{-t^2/2}"
+  },
+  {
+    "project": "learning",
+    "scene": "03-05",
+    "step": 0,
+    "title": "Unit variance, not unit amplitude",
+    "visual": "sine",
+    "local": 5.5,
+    "time": 663.5333333333333,
+    "eq": "\\operatorname{Var}[\\sin(1.5Z)]=\\frac{1-e^{-4.5}}2"
+  },
+  {
+    "project": "learning",
+    "scene": "03-05",
+    "step": 1,
+    "title": "Unit variance, not unit amplitude",
+    "visual": "sine",
+    "local": 25.450000000000003,
+    "time": 683.4833333333333,
+    "eq": "h_j(z)=\\frac{\\sin(1.5q_j^\\top z)}{\\sqrt{(1-e^{-4.5})/2}}"
+  },
+  {
+    "project": "learning",
+    "scene": "04-01",
+    "step": 0,
+    "title": "Build related tasks deliberately",
+    "visual": "components",
+    "local": 5.5,
+    "time": 714.7333333333333,
+    "eq": "A_0=h_0,\\quad B=\\frac{h_0+0.5h_1}{\\sqrt{1.25}},\\quad C=\\frac{h_0+0.5h_2}{\\sqrt{1.25}}"
+  },
+  {
+    "project": "learning",
+    "scene": "04-01",
+    "step": 1,
+    "title": "Build related tasks deliberately",
+    "visual": "components",
+    "local": 32.975,
+    "time": 742.2083333333334,
+    "eq": "D=\\frac{h_3+h_4}{\\sqrt2},\\qquad A_1=\\frac{h_0+h_4}{\\sqrt2}"
+  },
+  {
+    "project": "learning",
+    "scene": "04-02",
+    "step": 0,
+    "title": "Why divide by square roots?",
+    "visual": "math",
+    "local": 5.5,
+    "time": 769.4333333333334,
+    "eq": "\\operatorname{Var}(X+aY)=\\operatorname{Var}(X)+a^2\\operatorname{Var}(Y)+2a\\operatorname{Cov}(X,Y)"
+  },
+  {
+    "project": "learning",
+    "scene": "04-02",
+    "step": 1,
+    "title": "Why divide by square roots?",
+    "visual": "math",
+    "local": 27.425,
+    "time": 791.3583333333333,
+    "eq": "\\operatorname{Var}\\!\\left(\\frac{h_0+0.5h_1}{\\sqrt{1.25}}\\right)=\\frac{1+0.25}{1.25}=1"
+  },
+  {
+    "project": "learning",
+    "scene": "04-03",
+    "step": 0,
+    "title": "A transparent numerical example",
+    "visual": "worked_projection",
+    "local": 5.5,
+    "time": 818.4000000000001,
+    "eq": "q_0=\\frac{(1,1,0,0,0,0,0)^\\top}{\\sqrt2},\\quad q_1=\\frac{(1,-1,0,0,0,0,0)^\\top}{\\sqrt2}"
+  },
+  {
+    "project": "learning",
+    "scene": "04-03",
+    "step": 1,
+    "title": "A transparent numerical example",
+    "visual": "worked_projection",
+    "local": 29.650000000000002,
+    "time": 842.5500000000001,
+    "eq": "z=(0.6,0.2,-0.4,0.3,0.5,-0.1,0.7)^\\top"
+  },
+  {
+    "project": "learning",
+    "scene": "04-03",
+    "step": 2,
+    "title": "A transparent numerical example",
+    "visual": "worked_projection",
+    "local": 59.25,
+    "time": 872.1500000000001,
+    "eq": "a_0\\approx0.565685,\\quad a_1\\approx0.282843"
+  },
+  {
+    "project": "learning",
+    "scene": "04-04",
+    "step": 0,
+    "title": "Finish the target, then hide its construction",
+    "visual": "math",
+    "local": 5.5,
+    "time": 904.2666666666668,
+    "eq": "d=\\sqrt{(1-e^{-4.5})/2}\\approx0.703168"
+  },
+  {
+    "project": "learning",
+    "scene": "04-04",
+    "step": 1,
+    "title": "Finish the target, then hide its construction",
+    "visual": "math",
+    "local": 31.25,
+    "time": 930.0166666666668,
+    "eq": "h_0\\approx1.067039,\\quad h_1\\approx0.585422,\\quad f_B(z)\\approx1.216198"
+  },
+  {
+    "project": "learning",
+    "scene": "04-04",
+    "step": 2,
+    "title": "Finish the target, then hide its construction",
+    "visual": "math",
+    "local": 64.575,
+    "time": 963.3416666666668,
+    "eq": "x=(z^\\top,0,1,0,0,0)^\\top\\in\\mathbb R^{12},\\quad y=f_B(z)+0.03"
+  },
+  {
+    "project": "learning",
+    "scene": "04-05",
+    "step": 0,
+    "title": "What is the learning objective?",
+    "visual": "network",
+    "local": 5.5,
+    "time": 992.4000000000001,
+    "eq": "\\hat y=F_\\theta(x),\\qquad\\ell=(\\hat y-y)^2"
+  },
+  {
+    "project": "learning",
+    "scene": "04-05",
+    "step": 1,
+    "title": "What is the learning objective?",
+    "visual": "network",
+    "local": 34.025000000000006,
+    "time": 1020.9250000000001,
+    "eq": "A_0,B,C,D,A_1,B,A_0,C,D,A_1,A_0,B"
+  },
+  {
+    "project": "learning",
+    "scene": "05-01",
+    "step": 0,
+    "title": "Inside one expert",
+    "visual": "network",
+    "local": 5.5,
+    "time": 1052.9333333333334,
+    "eq": "W_m\\in\\mathbb R^{w\\times12},\\ b_m,v_m\\in\\mathbb R^w"
+  },
+  {
+    "project": "learning",
+    "scene": "05-01",
+    "step": 1,
+    "title": "Inside one expert",
+    "visual": "network",
+    "local": 28.025,
+    "time": 1075.4583333333335,
+    "eq": "f_m(x)=v_m^\\top\\tanh(W_mx+b_m),\\quad P_m=12w+w+w=14w"
+  },
+  {
+    "project": "learning",
+    "scene": "05-02",
+    "step": 0,
+    "title": "Whole networks or smaller compositions?",
+    "visual": "architecture",
+    "local": 5.5,
+    "time": 1103.8,
+    "eq": "A:f_0/\\sqrt2;\\quad F:f_i;\\quad C:f_i+f_j"
+  },
+  {
+    "project": "learning",
+    "scene": "05-02",
+    "step": 1,
+    "title": "Whole networks or smaller compositions?",
+    "visual": "architecture",
+    "local": 30.050000000000004,
+    "time": 1128.35,
+    "eq": "D:f_0+f_j\\ (j=1,2,3)"
+  },
+  {
+    "project": "learning",
+    "scene": "05-03",
+    "step": 0,
+    "title": "A matched selector matters",
+    "visual": "timeline",
+    "local": 5.5,
+    "time": 1156.8999999999999,
+    "eq": "E_{r,t}=0.8E_{r,t-1}+0.2\\ell_{r,t}"
+  },
+  {
+    "project": "learning",
+    "scene": "05-03",
+    "step": 1,
+    "title": "A matched selector matters",
+    "visual": "timeline",
+    "local": 31.4,
+    "time": 1182.8,
+    "eq": "\\text{predict}\\ \\to\\ \\text{feedback}\\ \\to\\ \\text{allocate}\\ \\to\\ \\text{update}"
+  },
+  {
+    "project": "learning",
+    "scene": "05-04",
+    "step": 0,
+    "title": "Work through global matching",
+    "visual": "matching",
+    "local": 5.5,
+    "time": 1217.3999999999999,
+    "eq": "L=\\begin{pmatrix}0.1&0.2&0.3&0.9\\\\0.8&0.7&0.6&0.1\\end{pmatrix}"
+  },
+  {
+    "project": "learning",
+    "scene": "05-04",
+    "step": 1,
+    "title": "Work through global matching",
+    "visual": "matching",
+    "local": 35.25,
+    "time": 1247.1499999999999,
+    "eq": "o=(0,0,1,1),\\quad \\overline L(o)=(0.1+0.2+0.6+0.1)/4=0.25"
+  },
+  {
+    "project": "learning",
+    "scene": "05-04",
+    "step": 2,
+    "title": "Work through global matching",
+    "visual": "matching",
+    "local": 62.325,
+    "time": 1274.225,
+    "eq": "o^\\prime=(0,0,0,1),\\quad \\overline L(o^\\prime)=(0.1+0.2+0.3+0.1)/4=0.175"
+  },
+  {
+    "project": "learning",
+    "scene": "05-05",
+    "step": 0,
+    "title": "Switching costs and a local selector",
+    "visual": "math",
+    "local": 5.5,
+    "time": 1302.4999999999998,
+    "eq": "J(o^\\prime)=\\tfrac14\\sum_{r=1}^{4}L_{o^\\prime_r,r}+0.1\\,\\tfrac14\\sum_{r=1}^{4}\\mathbf1[o^\\prime_r\\ne o_r]"
+  },
+  {
+    "project": "learning",
+    "scene": "05-05",
+    "step": 1,
+    "title": "Switching costs and a local selector",
+    "visual": "math",
+    "local": 26.625,
+    "time": 1323.6249999999998,
+    "eq": "J(0,0,0,1)=0.175+0.1(1/4)=0.200<0.250"
+  },
+  {
+    "project": "learning",
+    "scene": "05-05",
+    "step": 2,
+    "title": "Switching costs and a local selector",
+    "visual": "math",
+    "local": 50.325,
+    "time": 1347.3249999999998,
+    "eq": "(0.50,0.35)\\xrightarrow{\\;0.8\\,\\mathrm{old}+0.2\\,\\mathrm{new}\\;}(0.44,0.30)"
+  },
+  {
+    "project": "learning",
+    "scene": "05-05",
+    "step": 3,
+    "title": "Switching costs and a local selector",
+    "visual": "math",
+    "local": 78.95,
+    "time": 1375.9499999999998,
+    "eq": "\\text{incumbent route }0:\\quad(0.44,\\ 0.30+0.10)=(0.44,0.40)"
+  },
+  {
+    "project": "learning",
+    "scene": "05-06",
+    "step": 0,
+    "title": "Learned top-two routing",
+    "visual": "network",
+    "local": 5.5,
+    "time": 1403.6666666666665,
+    "eq": "S(x)=\\operatorname{Top2}(Ux+b),\\quad\\pi_i=\\frac{e^{a_i}}{\\sum_{j\\in S(x)}e^{a_j}}"
+  },
+  {
+    "project": "learning",
+    "scene": "05-06",
+    "step": 1,
+    "title": "Learned top-two routing",
+    "visual": "network",
+    "local": 31.55,
+    "time": 1429.7166666666665,
+    "eq": "F_G(x)=2\\sum_{i\\in S(x)}\\pi_i f_i(x),\\quad P_G=4(14\\cdot7)+52=444"
+  },
+  {
+    "project": "learning",
+    "scene": "06-01",
+    "step": 0,
+    "title": "What does a gradient tell us?",
+    "visual": "math",
+    "local": 5.5,
+    "time": 1463.9666666666665,
+    "eq": "\\ell=(\\hat y-y)^2,\\quad\\frac{\\partial\\ell}{\\partial\\hat y}=2(\\hat y-y)"
+  },
+  {
+    "project": "learning",
+    "scene": "06-01",
+    "step": 1,
+    "title": "What does a gradient tell us?",
+    "visual": "math",
+    "local": 28.55,
+    "time": 1487.0166666666664,
+    "eq": "\\nabla_\\theta\\ell=2(\\hat y-y)\\nabla_\\theta\\hat y,\\qquad\\theta^+=\\theta-\\eta\\nabla_\\theta\\ell"
+  },
+  {
+    "project": "learning",
+    "scene": "06-02",
+    "step": 0,
+    "title": "Differentiate the complete expert path",
+    "visual": "math",
+    "local": 5.5,
+    "time": 1517.2666666666664,
+    "eq": "a=Wx+b,\\quad h=\\tanh(a),\\quad f=v^\\top h"
+  },
+  {
+    "project": "learning",
+    "scene": "06-02",
+    "step": 1,
+    "title": "Differentiate the complete expert path",
+    "visual": "math",
+    "local": 30.75,
+    "time": 1542.5166666666664,
+    "eq": "\\frac{\\partial f}{\\partial v}=h,\\quad\\frac{\\partial f}{\\partial W}=[v\\odot(1-h^2)]x^\\top"
+  },
+  {
+    "project": "learning",
+    "scene": "06-03",
+    "step": 0,
+    "title": "The gate also receives gradients",
+    "visual": "math",
+    "local": 5.5,
+    "time": 1573.3666666666663,
+    "eq": "Z_S=\\sum_{k\\in S}e^{a_k},\\ \\pi_i=e^{a_i}/Z_S\\quad\\frac{\\partial\\pi_i}{\\partial a_j}=\\frac{\\mathbf1[i=j]e^{a_i}Z_S-e^{a_i}e^{a_j}}{Z_S^2}=\\pi_i(\\mathbf1[i=j]-\\pi_j)"
+  },
+  {
+    "project": "learning",
+    "scene": "06-03",
+    "step": 1,
+    "title": "The gate also receives gradients",
+    "visual": "math",
+    "local": 33.425000000000004,
+    "time": 1601.2916666666663,
+    "eq": "\\frac{\\partial F_G}{\\partial a_j}=2\\pi_j\\!\\left(f_j-\\sum_i\\pi_i f_i\\right)"
+  },
+  {
+    "project": "learning",
+    "scene": "06-04",
+    "step": 0,
+    "title": "Why sparse predictions expose many experts",
+    "visual": "batch",
+    "local": 5.5,
+    "time": 1634.1666666666663,
+    "eq": "U(B)=\\bigcup_{x\\in B}S(x)"
+  },
+  {
+    "project": "learning",
+    "scene": "06-04",
+    "step": 1,
+    "title": "Why sparse predictions expose many experts",
+    "visual": "batch",
+    "local": 32.45,
+    "time": 1661.1166666666663,
+    "eq": "\\Pr(m\\in U)=1-(1-p_m)^n"
+  },
+  {
+    "project": "learning",
+    "scene": "06-04",
+    "step": 2,
+    "title": "Why sparse predictions expose many experts",
+    "visual": "batch",
+    "local": 60.30000000000001,
+    "time": 1688.9666666666662,
+    "eq": "p_m=\\tfrac12,\\ n=4:\\quad1-(\\tfrac12)^4=\\tfrac{15}{16}=93.75\\%"
+  },
+  {
+    "project": "learning",
+    "scene": "06-05",
+    "step": 0,
+    "title": "Replay checks a direction against the past",
+    "visual": "gradient",
+    "local": 5.5,
+    "time": 1721.5333333333328,
+    "eq": "L_{\\rm old}(\\theta-\\eta g)-L_{\\rm old}(\\theta)\\approx-\\eta r^\\top g"
+  },
+  {
+    "project": "learning",
+    "scene": "06-05",
+    "step": 1,
+    "title": "Replay checks a direction against the past",
+    "visual": "gradient",
+    "local": 32.425,
+    "time": 1748.4583333333328,
+    "eq": "\\tilde g=g-\\frac{g^\\top r}{r^\\top r}r\\quad\\text{if }g^\\top r<0"
+  },
+  {
+    "project": "learning",
+    "scene": "06-06",
+    "step": 0,
+    "title": "Work the projection by hand",
+    "visual": "gradient",
+    "local": 5.5,
+    "time": 1777.733333333333,
+    "eq": "g=(-1,2)^\\top,\\quad r=(1,0)^\\top,\\quad g^\\top r=-1"
+  },
+  {
+    "project": "learning",
+    "scene": "06-06",
+    "step": 1,
+    "title": "Work the projection by hand",
+    "visual": "gradient",
+    "local": 25.3,
+    "time": 1797.5333333333328,
+    "eq": "\\tilde g=(0,2)^\\top,\\quad r^\\top\\tilde g=0"
+  },
+  {
+    "project": "learning",
+    "scene": "06-07",
+    "step": 0,
+    "title": "Protect the function, not just a module name",
+    "visual": "cards",
+    "local": 5.5,
+    "time": 1832.2666666666662,
+    "eq": "\\text{past route}\\ +\\ \\text{current parameters}\\ \\longrightarrow\\ \\text{replay loss}"
+  },
+  {
+    "project": "learning",
+    "scene": "06-07",
+    "step": 1,
+    "title": "Protect the function, not just a module name",
+    "visual": "cards",
+    "local": 32.725,
+    "time": 1859.491666666666,
+    "eq": "\\Delta L=-\\eta\\langle\\nabla L,\\tilde g\\rangle+O(\\eta^2\\|\\tilde g\\|^2)"
+  },
+  {
+    "project": "learning",
+    "scene": "07-01",
+    "step": 0,
+    "title": "What counts as an independent comparison?",
+    "visual": "timeline",
+    "local": 5.5,
+    "time": 1890.1333333333328,
+    "eq": "6\\times2\\times12\\times2=288;\\qquad8\\times2\\times12\\times2=384"
+  },
+  {
+    "project": "learning",
+    "scene": "07-01",
+    "step": 1,
+    "title": "What counts as an independent comparison?",
+    "visual": "timeline",
+    "local": 39.12500000000001,
+    "time": 1923.7583333333328,
+    "eq": "d_e=\\text{candidate loss}_e-\\text{reference loss}_e"
+  },
+  {
+    "project": "learning",
+    "scene": "07-02",
+    "step": 0,
+    "title": "A small Holm correction example",
+    "visual": "math",
+    "local": 5.5,
+    "time": 1966.4333333333327,
+    "eq": "m=3,\\quad\\alpha=0.05,\\quad p_{(1)},p_{(2)},p_{(3)}=(0.01,0.03,0.04)"
+  },
+  {
+    "project": "learning",
+    "scene": "07-02",
+    "step": 1,
+    "title": "A small Holm correction example",
+    "visual": "math",
+    "local": 39.975,
+    "time": 2000.9083333333326,
+    "eq": "\\frac{0.05}{3}=0.01667,\\qquad0.01<0.01667:\\ \\text{reject first}"
+  },
+  {
+    "project": "learning",
+    "scene": "07-02",
+    "step": 2,
+    "title": "A small Holm correction example",
+    "visual": "math",
+    "local": 62.150000000000006,
+    "time": 2023.0833333333328,
+    "eq": "\\frac{0.05}{2}=0.025,\\qquad0.03>0.025:\\ \\text{stop}"
+  },
+  {
+    "project": "learning",
+    "scene": "07-02",
+    "step": 3,
+    "title": "A small Holm correction example",
+    "visual": "math",
+    "local": 87.725,
+    "time": 2048.658333333333,
+    "eq": "\\text{statistical rejection}\\ \\ne\\ \\text{large benefit}\\ \\ne\\ \\text{retention}"
+  },
+  {
+    "project": "learning",
+    "scene": "07-03",
+    "step": 0,
+    "title": "Statistical evidence and practical success",
+    "visual": "math",
+    "local": 5.5,
+    "time": 2072.166666666666,
+    "eq": "p_{(i)}\\le\\frac{\\alpha}{m-i+1}\\quad\\text{(Holm step-down)}"
+  },
+  {
+    "project": "learning",
+    "scene": "07-03",
+    "step": 1,
+    "title": "Statistical evidence and practical success",
+    "visual": "math",
+    "local": 31.400000000000002,
+    "time": 2098.066666666666,
+    "eq": "\\Delta R\\le\\max(0.01,0.10R_{\\rm ref})\\quad\\text{at every retention guard}"
+  },
+  {
+    "project": "learning",
+    "scene": "07-04",
+    "step": 0,
+    "title": "Useful effects, but no full success",
+    "visual": "bars",
+    "local": 5.5,
+    "time": 2131.5999999999995,
+    "eq": "C/F\\text{ with A-GEM}:\\ -3.49\\%\\quad\\text{versus }-10\\%\\text{ target}"
+  },
+  {
+    "project": "learning",
+    "scene": "07-04",
+    "step": 1,
+    "title": "Useful effects, but no full success",
+    "visual": "bars",
+    "local": 35.025,
+    "time": 2161.1249999999995,
+    "eq": "D\\text{ shared contribution}\\ \\not\\Rightarrow\\ D\\text{ superiority}"
+  },
+  {
+    "project": "learning",
+    "scene": "07-05",
+    "step": 0,
+    "title": "A router can be useful without winning",
+    "visual": "bars",
+    "local": 5.5,
+    "time": 2187.3333333333326,
+    "eq": "\\text{per-input activation}=50\\%,\\quad\\text{batch eligibility}=96.07\\%"
+  },
+  {
+    "project": "learning",
+    "scene": "07-05",
+    "step": 1,
+    "title": "A router can be useful without winning",
+    "visual": "bars",
+    "local": 31.799999999999997,
+    "time": 2213.6333333333328,
+    "eq": "\\text{within-model diagnostic}\\ \\neq\\ \\text{between-model advantage}"
+  },
+  {
+    "project": "learning",
+    "scene": "08-01",
+    "step": 0,
+    "title": "What changes on CLEAR?",
+    "visual": "timeline",
+    "local": 5.5,
+    "time": 2243.4333333333325,
+    "eq": "\\text{image}\\to\\text{frozen encoder}\\to\\mathbb R^{2048}\\to\\text{trainable head}"
+  },
+  {
+    "project": "learning",
+    "scene": "08-01",
+    "step": 1,
+    "title": "What changes on CLEAR?",
+    "visual": "timeline",
+    "local": 37.375,
+    "time": 2275.3083333333325,
+    "eq": "17\\text{ configurations},\\quad408\\text{ reporting trajectories}"
+  },
+  {
+    "project": "learning",
+    "scene": "08-02",
+    "step": 0,
+    "title": "Classification loss and retention",
+    "visual": "math",
+    "local": 5.5,
+    "time": 2309.4333333333325,
+    "eq": "p_c=\\frac{e^{a_c}}{\\sum_j e^{a_j}},\\quad\\ell=-\\log p_{y}"
+  },
+  {
+    "project": "learning",
+    "scene": "08-02",
+    "step": 1,
+    "title": "Classification loss and retention",
+    "visual": "math",
+    "local": 36.05,
+    "time": 2339.9833333333327,
+    "eq": "\\Delta\\text{error}\\le-2\\text{ percentage points};\\quad16\\times20\\times12=3840"
+  },
+  {
+    "project": "learning",
+    "scene": "08-03",
+    "step": 0,
+    "title": "What the real-image comparison found",
+    "visual": "bars",
+    "local": 5.5,
+    "time": 2377.7333333333327,
+    "eq": "C:12.494\\%,\\quad F:12.550\\%,\\quad\\Delta=-0.056\\text{ points}"
+  },
+  {
+    "project": "learning",
+    "scene": "08-03",
+    "step": 1,
+    "title": "What the real-image comparison found",
+    "visual": "bars",
+    "local": 27.475,
+    "time": 2399.7083333333326,
+    "eq": "\\text{linear ER}:10.907\\%;\\quad\\text{monolith}:11.319\\%"
+  },
+  {
+    "project": "learning",
+    "scene": "08-04",
+    "step": 0,
+    "title": "Stored capacity versus trained capacity",
+    "visual": "batch",
+    "local": 5.5,
+    "time": 2430.1333333333328,
+    "eq": "48/48\\text{ C trajectories}:\\quad\\Delta\\theta_2=\\Delta\\theta_3=0"
+  },
+  {
+    "project": "learning",
+    "scene": "08-04",
+    "step": 1,
+    "title": "Stored capacity versus trained capacity",
+    "visual": "batch",
+    "local": 33.575,
+    "time": 2458.2083333333326,
+    "eq": "\\text{capacity}\\to\\text{activation}\\to\\text{eligibility}\\to\\text{change}\\to\\text{capability}"
+  },
+  {
+    "project": "learning",
+    "scene": "08-05",
+    "step": 0,
+    "title": "What you should now be able to explain",
+    "visual": "cards",
+    "local": 5.5,
+    "time": 2486.4666666666662,
+    "eq": "\\text{known generator}\\ \\neq\\ \\text{known learner representation}"
+  },
+  {
+    "project": "learning",
+    "scene": "08-05",
+    "step": 1,
+    "title": "What you should now be able to explain",
+    "visual": "cards",
+    "local": 30.3,
+    "time": 2511.2666666666664,
+    "eq": "\\text{supported contribution: a reproducible mechanism study}"
+  }
+]

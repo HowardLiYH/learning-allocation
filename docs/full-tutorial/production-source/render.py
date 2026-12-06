@@ -16,10 +16,13 @@ def txt(s,size=25,color=WHITE_,width=None):
     if width and t.width>width:t.scale_to_fit_width(width)
     return t
 
+def format_equation(s):
+    if len(s)>68 and (r'\quad' in s or r'\qquad' in s):
+        s=r'\begin{gathered}'+s.replace(r'\qquad',r'\\').replace(r'\quad',r'\\')+r'\end{gathered}'
+    return s
+
 def equation(s,maxwidth=12,maxheight=2.7):
-    # Break only explicit separators, preserving fractions and matrix environments.
-    if len(s)>85 and '\\quad' in s:
-        s=r'\begin{gathered}'+s.replace(r'\quad',r'\\')+r'\end{gathered}'
+    s=format_equation(s)
     t=MathTex(s,font_size=36,color=WHITE_)
     if t.width>maxwidth:t.scale_to_fit_width(maxwidth)
     if t.height>maxheight:t.scale_to_fit_height(maxheight)
@@ -71,12 +74,10 @@ class Walkthrough(Scene):
             if current is None:self.play(Write(eq),run_time=1.2)
             else:
                 if previous:self.remove(previous)
-                if ismath:
-                    previous=current.copy().set_opacity(.32)
-                    if previous.width>10:previous.scale_to_fit_width(10)
-                    if previous.height>.7:previous.scale_to_fit_height(.7)
-                    previous.move_to([0,1.85,0]);self.add(previous)
-                self.play(FadeTransform(current,eq),run_time=.85)
+                # Each step retains its needed premises explicitly; do not shrink a whole derivation into a faint ghost.
+                # Clear the old formula before revealing the next; no double-exposure of equations.
+                self.play(FadeOut(current),run_time=.30)
+                self.play(FadeIn(eq),run_time=.55)
             current=eq
             # Motion illustrates an actual relationship, rather than decorative slide transitions.
             if animator:animator(i,visual)
@@ -161,42 +162,112 @@ class Walkthrough(Scene):
                 r=RoundedRectangle(width=1.0,height=.46,corner_radius=.06,color=DIM,fill_color='#172235',fill_opacity=1).move_to([-.65,1.55-j*.5,0]);t=txt(v,20).move_to(r);g.add(r,t,txt(f'z{j+1}',17,MUTED).next_to(r,LEFT));cells.append(VGroup(r,t))
             g.add(txt('One sample',22,BLUE_).move_to([.8,2.1,0]),txt('7 observed coordinates',18,MUTED).move_to([.6,-2.15,0]))
             def animate(i,vis):self.play(LaggedStart(*[Indicate(c,color=BLUE_,scale_factor=1.03) for c in cells],lag_ratio=.08),run_time=1.5)
-        elif kind in ('projection','orthogonal','gradient','covariance'):
-            ax=Axes(x_range=[-2,2,1],y_range=[-2,2,1],x_length=4.5,y_length=4.5,tips=False,axis_config={'color':DIM,'stroke_width':1.5})
-            g.add(ax)
-            if kind=='covariance':
-                ell=Ellipse(width=3.4,height=1.6,color=BLUE_).rotate(PI/4);g.add(ell,Arrow(ax.c2p(0,0),ax.c2p(1.2,1),buff=0,color=MINT));moving=ell
-                g.add(txt('Illustrative dependence geometry',14,MUTED).move_to([0,-2.5,0]))
-            elif kind=='gradient':
-                r=Arrow(ax.c2p(0,0),ax.c2p(1,0),buff=0,color=GOLD)
-                moving=Arrow(ax.c2p(0,0),ax.c2p(-1,2),buff=0,color=BLUE_)
-                g.add(r,moving,DashedLine(ax.c2p(0,-1.8),ax.c2p(0,1.8),color=MINT),txt('r',20,GOLD).move_to(ax.c2p(1.6,-.2)),txt('g',20,BLUE_).move_to(ax.c2p(-1.2,1.8)))
-            else:
-                fixed=Arrow(ax.c2p(0,0),ax.c2p(1.7,0),buff=0,color=BLUE_)
-                moving=Arrow(ax.c2p(0,0),ax.c2p(1.2,1.2),buff=0,color=MINT)
-                g.add(fixed,moving,txt('q₀',20,BLUE_).move_to(ax.c2p(1.6,-.25)),txt('q₁',20,MINT).move_to(ax.c2p(.9,1.5)))
-                if kind=='projection':g.add(Dot(ax.c2p(.65,1.4),color=GOLD),DashedLine(ax.c2p(.65,1.4),ax.c2p(.65,0),color=GOLD),txt('2D illustration',15,MUTED).move_to([0,-2.5,0]))
+        elif kind in ('projection','worked_projection'):
+            ax=Axes(x_range=[-1,1,.5],y_range=[-1,1,.5],x_length=4.1,y_length=4.1,tips=False,axis_config={'color':DIM,'stroke_width':1.5})
+            q0=np.array([1,1])/np.sqrt(2);q1=np.array([1,-1])/np.sqrt(2);z=np.array([.6,.2])
+            p0=(q0@z)*q0;p1=(q1@z)*q1
+            vectors=VGroup(Arrow(ax.c2p(0,0),ax.c2p(*q0),buff=0,color=BLUE_),Arrow(ax.c2p(0,0),ax.c2p(*q1),buff=0,color=MINT))
+            g.add(ax,vectors,txt('q₀',21,BLUE_).move_to(ax.c2p(.83,.83)),txt('q₁',21,MINT).move_to(ax.c2p(.83,-.83)))
+            # The actual directions are perpendicular; the projections use the actual sample.
+            corner=np.array([0.,0.]);u=.12*q0;v=.12*q1
+            g.add(Line(ax.c2p(*u),ax.c2p(*(u+v)),color=MUTED),Line(ax.c2p(*(u+v)),ax.c2p(*v),color=MUTED))
+            point=VGroup(Dot(ax.c2p(*z),color=GOLD),txt('z = (0.6, 0.2)',16,GOLD).move_to(ax.c2p(-.35,.90)))
+            guides=VGroup(DashedLine(ax.c2p(*z),ax.c2p(*p0),color=GOLD),DashedLine(ax.c2p(*z),ax.c2p(*p1),color=GOLD),Dot(ax.c2p(*p0),radius=.045,color=BLUE_),Dot(ax.c2p(*p1),radius=.045,color=MINT))
+            foot=txt('a₀ = 0.565685     a₁ = 0.282843',16,MUTED,width=5.3).move_to([0,-2.45,0])
+            g.add(point,guides,foot)
+            if kind=='worked_projection':point.set_opacity(0);guides.set_opacity(0);foot.set_opacity(0)
+            else:foot.become(txt('2D example • projection, not coordinate selection',14,MUTED,width=5.3).move_to(foot))
             def animate(i,vis):
-                if kind=='orthogonal':
-                    target=Arrow(ax.c2p(0,0),ax.c2p(0,1.7),buff=0,color=MINT)
-                    self.play(Transform(moving,target),run_time=1.8)
-                elif kind=='gradient':
-                    self.play(Transform(moving,Arrow(ax.c2p(0,0),ax.c2p(0,2),buff=0,color=MINT)),run_time=1.5)
-                elif kind=='covariance':self.play(Indicate(moving,color=MINT,scale_factor=1.05),run_time=1.3)
-                else:self.play(Indicate(moving,color=MINT,scale_factor=1.08),run_time=1.0)
-        elif kind in ('sine','qlike','riskcurve','returns'):
-            if kind=='sine':xr=[-3,3,1];yr=[-1.7,1.7,1];fn=lambda x:np.sin(1.5*x);lo,hi=-2.8,2.8;lab='Projection → sine'
-            elif kind=='riskcurve':xr=[0,.0021,.001];yr=[0,.85,.25];fn=lambda x:min(.75,(.1/np.sqrt(365))/np.sqrt(max(x,1e-8)));lo,hi=.00002,.002;lab='Forecast variance → exposure'
-            elif kind=='qlike':xr=[.15,4.2,1];yr=[0,2.6,1];fn=lambda x:x-np.log(x)-1;lo,hi=.2,4;lab='Variance ratio → loss'
-            else:xr=[0,4,1];yr=[-.02,.025,.01];fn=lambda x:.016*np.sin(2*x)-.004*np.cos(3*x);lo,hi=0,4;lab='Illustrative return path'
-            ax=Axes(x_range=xr,y_range=yr,x_length=4.9,y_length=3.8,tips=False,axis_config={'color':DIM,'stroke_width':1.5})
+                if kind=='worked_projection' and i==1:self.play(point.animate.set_opacity(1),run_time=.7)
+                if kind=='worked_projection' and i==2:self.play(guides.animate.set_opacity(1),foot.animate.set_opacity(1),run_time=.9)
+                if kind=='projection':self.play(Indicate(point,color=GOLD,scale_factor=1.03),run_time=.7)
+        elif kind=='orthogonal':
+            ax=Axes(x_range=[-1.3,1.3,.5],y_range=[-1.3,1.3,.5],x_length=4.1,y_length=4.1,tips=False,axis_config={'color':DIM,'stroke_width':1.5})
+            fixed=Arrow(ax.c2p(0,0),ax.c2p(1,0),buff=0,color=BLUE_)
+            moving=Arrow(ax.c2p(0,0),ax.c2p(1/np.sqrt(2),1/np.sqrt(2)),buff=0,color=MINT)
+            label=txt('q₁',21,MINT).move_to(ax.c2p(.8,.95))
+            g.add(ax,fixed,moving,label,txt('q₀',21,BLUE_).move_to(ax.c2p(1.1,-.2)),txt('Unit vectors • dot product becomes zero',15,MUTED,width=5.3).move_to([0,-2.35,0]))
+            def animate(i,vis):
+                if i==0:self.play(Transform(moving,Arrow(ax.c2p(0,0),ax.c2p(0,1),buff=0,color=MINT)),label.animate.move_to(ax.c2p(.2,1.12)),run_time=1.8)
+        elif kind=='gradient':
+            ax=Axes(x_range=[-2,2,1],y_range=[-2,2,1],x_length=4.3,y_length=4.3,tips=False,axis_config={'color':DIM,'stroke_width':1.5})
+            r=Arrow(ax.c2p(0,0),ax.c2p(1,0),buff=0,color=GOLD)
+            original=Arrow(ax.c2p(0,0),ax.c2p(-1,2),buff=0,color=BLUE_)
+            moving=original.copy();label=txt('g',21,BLUE_).move_to(ax.c2p(-1.3,1.75))
+            projected_label=MathTex(r'\tilde g',font_size=29,color=MINT).move_to(ax.c2p(.35,1.7)).set_opacity(0)
+            g.add(ax,r,original,moving,label,projected_label,DashedLine(ax.c2p(0,-1.8),ax.c2p(0,1.8),color=DIM),txt('r',21,GOLD).move_to(ax.c2p(1.25,-.25)))
+            def animate(i,vis):
+                if i==1:
+                    original.set_opacity(.55)
+                    self.play(Transform(moving,Arrow(ax.c2p(0,0),ax.c2p(0,2),buff=0,color=MINT)),projected_label.animate.set_opacity(1),run_time=1.5)
+        elif kind=='covariance':
+            ax=Axes(x_range=[-2,2,1],y_range=[-2,2,1],x_length=4.0,y_length=4.0,tips=False,axis_config={'color':DIM,'stroke_width':1.5})
+            worked=sc['title']=='Calculate the effect of correlation'
+            def contour(rho):
+                unit=np.linalg.norm(ax.c2p(1,0)-ax.c2p(0,0))
+                return Ellipse(width=2.5*unit*np.sqrt(1+rho),height=2.5*unit*np.sqrt(1-rho),color=BLUE_).rotate(PI/4).move_to(ax.c2p(0,0))
+            ellipse=contour(0 if worked else .5)
+            label=txt('ρ = 0' if worked else 'Illustrative ρ = 0.5',19,BLUE_).move_to([0,2.25,0])
+            g.add(ax,ellipse,Arrow(ax.c2p(0,0),ax.c2p(.9,.9),buff=0,color=MINT),txt('b direction',15,MINT).move_to(ax.c2p(-.9,1.65)),label,txt('Equal marginal scales • illustrative contours',14,MUTED,width=5.4).move_to([0,-2.35,0]))
+            def animate(i,vis):
+                if worked and i==1:
+                    target=contour(.5);nextlabel=txt('ρ = 0.5',19,BLUE_).move_to(label)
+                    self.play(Transform(ellipse,target),Transform(label,nextlabel),run_time=1.5)
+        elif kind in ('sine','qlike','normalized_qlike','riskcurve','returns'):
+            if kind=='sine':xr=[-3,3,1];yr=[-1.7,1.7,1];fn=lambda x:np.sin(1.5*x);lo,hi=-2.8,2.8;lab='Projection a → sine output';value=.8
+            elif kind=='riskcurve':xr=[0,.0021,.001];yr=[0,.85,.25];fn=lambda x:min(.75,(.1/np.sqrt(365))/np.sqrt(max(x,1e-12)));lo,hi=0,.002;lab='Forecast variance h → exposure s';value=.0004
+            elif kind in ('qlike','normalized_qlike'):xr=[.15,4.2,1];yr=[0,2.6,1];fn=lambda x:x-np.log(x)-1;lo,hi=.2,4;lab='Ratio r = realized / forecast variance';value=1
+            else:xr=[0,4,1];yr=[-.02,.025,.01];fn=lambda x:.016*np.sin(2*x)-.004*np.cos(3*x);lo,hi=0,4;lab='Illustrative return path';value=1
+            ax=Axes(x_range=xr,y_range=yr,x_length=4.7,y_length=3.6,tips=False,axis_config={'color':DIM,'stroke_width':1.5})
             curve=ax.plot(fn,x_range=[lo,hi],color=BLUE_,use_smoothing=True)
-            dot=Dot(ax.c2p(lo,fn(lo)),color=GOLD,radius=.075)
-            g.add(ax,curve,dot,txt(lab,18,MUTED,width=5).move_to([0,-2.3,0]))
-            if kind=='qlike':g.add(ax.plot(lambda x:(np.sqrt(x)-1)**2,x_range=[lo,hi],color=MINT),txt('Blue: QLIKE   Mint: uncapped decision loss',13,MUTED,width=5).move_to([0,2.3,0]))
+            dot=Dot(ax.c2p(value,fn(value)),color=GOLD,radius=.06)
+            guides=VGroup(DashedLine(ax.c2p(value,0),ax.c2p(value,fn(value)),color=GOLD,stroke_width=1.5),DashedLine(ax.c2p(0,fn(value)),ax.c2p(value,fn(value)),color=GOLD,stroke_width=1.5))
+            def marker_text(v,f):
+                if kind=='riskcurve':return f'h = {v:.4f}     s = {f(v):.6f}'
+                if kind=='sine':return f'a = {v:.1f}     output = {f(v):.4f}'
+                if kind in ('qlike','normalized_qlike'):return f'r = {v:g}     Q = {f(v):.3f}'
+                return 'Illustrative samples, not observed prices'
+            marker=txt(marker_text(value,fn),16,GOLD,width=5.3).move_to([0,-2.15,0])
+            g.add(ax,curve,guides,dot,txt(lab,15,MUTED,width=5.4).move_to([0,-2.55,0]),marker)
+            if kind in ('qlike','normalized_qlike'):
+                label='Blue: normalized QLIKE' if kind=='normalized_qlike' else 'Blue: normalized QLIKE   Mint: decision loss'
+                g.add(txt(label,13,MUTED,width=5.3).move_to([0,2.15,0]))
+                if kind=='qlike':g.add(ax.plot(lambda x:(np.sqrt(x)-1)**2,x_range=[lo,hi],color=MINT))
             def animate(i,vis):
-                path=ax.plot(fn,x_range=[lo,hi],use_smoothing=True)
-                self.play(MoveAlongPath(dot,path),run_time=2.4,rate_func=linear)
+                v=value;f=fn
+                if kind=='riskcurve' and sc['title']=='Compute an exposure by hand' and i==2:v=.0016
+                if kind=='normalized_qlike' and i==2:v=4
+                if kind=='qlike' and i>=1:v=4
+                if kind=='sine' and sc['title']=='Unit variance, not unit amplitude' and i==1:
+                    f=lambda x:np.sin(1.5*x)/np.sqrt((1-np.exp(-4.5))/2)
+                    self.play(Transform(curve,ax.plot(f,x_range=[lo,hi],color=BLUE_,use_smoothing=True)),run_time=.9)
+                target=VGroup(DashedLine(ax.c2p(v,0),ax.c2p(v,f(v)),color=GOLD,stroke_width=1.5),DashedLine(ax.c2p(0,f(v)),ax.c2p(v,f(v)),color=GOLD,stroke_width=1.5))
+                self.play(dot.animate.move_to(ax.c2p(v,f(v))),Transform(guides,target),Transform(marker,txt(marker_text(v,f),16,GOLD,width=5.3).move_to(marker)),run_time=.8)
+        elif kind=='matching':
+            cells=[]
+            for j,l in enumerate(['A','B','C','D']):g.add(txt(l,22,BLUE_).move_to([-1.2+j*.95,1.5,0]))
+            for row,values in enumerate([[.1,.2,.3,.9],[.8,.7,.6,.1]]):
+                g.add(txt(f'Expert {row}',17,MUTED).move_to([-2.15,.65-row*1.05,0]))
+                for j,v in enumerate(values):
+                    box=RoundedRectangle(width=.8,height=.72,corner_radius=.06,color=DIM,fill_color='#172235',fill_opacity=1).move_to([-1.2+j*.95,.65-row*1.05,0])
+                    g.add(box,txt(f'{v:.1f}',24).move_to(box));cells.append(box)
+            footer=txt('Quality losses • lower is better',16,MUTED,width=5.1).move_to([0,-1.6,0]);g.add(footer)
+            def animate(i,vis):
+                if i==0:return
+                mapping=[0,0,1,1] if i==1 else [0,0,0,1]
+                self.play(*[box.animate.set_stroke(MINT if mapping[j%4]==j//4 else DIM,width=3).set_fill(MINT if mapping[j%4]==j//4 else '#172235',opacity=.2 if mapping[j%4]==j//4 else 1) for j,box in enumerate(cells)],run_time=.9)
+                message='Balanced: two parents per expert' if i==1 else 'Nonempty: three parents and one parent'
+                self.play(Transform(footer,txt(message,16,MUTED,width=5.1).move_to(footer)),run_time=.4)
+        elif kind=='softmax_example':
+            for j,t in enumerate(['Logit','Exp(logit)','Weight']):g.add(txt(t,18,MUTED).move_to([-1.8+j*1.8,1.55,0]))
+            weights=[]
+            for i,(score,value,weight) in enumerate([('log 6','6','0.6'),('log 3','3','0.3'),('log 1','1','0.1')]):
+                y=.7-i*.85
+                g.add(txt(score,23,BLUE_).move_to([-1.8,y,0]),txt(value,23,GOLD).move_to([0,y,0]))
+                w=txt(weight,23,MINT).move_to([1.8,y,0]);weights.append(w);w.set_opacity(0);g.add(w)
+            foot=txt('Exponentiate, add, then divide',17,MUTED,width=5.2).move_to([0,-2,0]);g.add(foot)
+            def animate(i,vis):
+                if i==1:self.play(*[w.animate.set_opacity(1) for w in weights],run_time=.8)
         elif kind=='components':
             rows=[('A₀',[(0,1)]),('B',[(0,1),(1,.5)]),('C',[(0,1),(2,.5)]),('D',[(3,1),(4,1)]),('A₁',[(0,1),(4,1)])]
             colors=[BLUE_,MINT,'#B298F1',GOLD,RED_]
@@ -216,7 +287,7 @@ class Walkthrough(Scene):
                 w=(1.8 if signed else 3.1)*abs(v)/maximum
                 origin=.15 if signed else -.7
                 bar=Rectangle(width=max(w,.015),height=.27,stroke_width=0,fill_color=MINT if v<0 else BLUE_,fill_opacity=.8).move_to([origin+(-w/2 if v<0 else w/2),y,0])
-                label=txt(l,16,MUTED,width=4.5).move_to([0,y+.45,0]) if signed else txt(l,15,MUTED,width=1.6).move_to([-1.65,y,0])
+                label=txt(l,16,MUTED,width=1.2).move_to([-2.6,y,0]) if signed else txt(l,15,MUTED,width=1.6).move_to([-1.65,y,0])
                 g.add(label,bar,txt(f'{v:g}',15,WHITE_).next_to(bar,LEFT if v<0 else RIGHT,buff=.1))
             g.add(txt('Exact saved values • labels give units',13,MUTED).move_to([0,-2.5,0]))
             def animate(i,vis):self.play(Indicate(vis,color=MINT,scale_factor=1.02),run_time=1)

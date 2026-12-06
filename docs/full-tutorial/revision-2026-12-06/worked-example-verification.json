@@ -1,0 +1,113 @@
+[
+  {
+    "check": "Actual balanced assignment example",
+    "passed": true,
+    "owner": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "minimum": 0.25
+  },
+  {
+    "check": "Actual nonempty assignment example",
+    "passed": true,
+    "owner": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "minimum": 0.2
+  },
+  {
+    "check": "EMA and local switching example",
+    "passed": true
+  },
+  {
+    "check": "Holm stopping example",
+    "passed": true
+  },
+  {
+    "check": "Overlapping HAR averages",
+    "passed": true,
+    "week": 0.00014285714285714287,
+    "month": 0.00018666666666666666
+  },
+  {
+    "check": "Training-only standardization example",
+    "passed": true
+  },
+  {
+    "check": "HAR coefficients and smearing example",
+    "passed": true,
+    "m": -8.0,
+    "smear": 1.25,
+    "forecast": 0.0004193282848781398
+  },
+  {
+    "check": "Numerically stable softmax example",
+    "passed": true
+  },
+  {
+    "check": "Expected-loss two-outcome example",
+    "passed": true,
+    "sstar": 0.20936956903608553,
+    "splug": 0.23408229439226116,
+    "loss_star": 0.19999999999999998,
+    "loss_plug": 0.2111456180001683
+  },
+  {
+    "check": "Corrected diagram directions and projection feet",
+    "passed": true
+  },
+  {
+    "check": "Corrected gradient diagram",
+    "passed": true
+  },
+  {
+    "check": "Numerical sine marker",
+    "passed": true
+  },
+  {
+    "check": "Numerical exposure markers",
+    "passed": true
+  },
+  {
+    "check": "Contour covariance at rho 0",
+    "passed": true
+  },
+  {
+    "check": "Contour covariance at rho 0.5",
+    "passed": true
+  },
+  {
+    "check": "Preserved research source: LA manuscript",
+    "passed": true
+  },
+  {
+    "check": "Preserved research source: LA generator",
+    "passed": true
+  },
+  {
+    "check": "Preserved research source: Finance manuscript",
+    "passed": true
+  },
+  {
+    "check": "Preserved research source: Finance generator",
+    "passed": true
+  },
+  {
+    "check": "Preserved research source: Finance synthetic results",
+    "passed": true
+  },
+  {
+    "check": "Preserved research source: Finance forecast table",
+    "passed": true
+  },
+  {
+    "check": "Preserved research source: Finance account table",
+    "passed": true
+  }
+]

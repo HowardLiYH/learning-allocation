@@ -5,7 +5,7 @@
     "source": "Manuscript \u00a7\u00a71\u20132; Shazeer et al. 2017; Dai et al. 2024",
     "start": 0,
     "end": 171.2,
-    "file": "https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-05/chapter-01.mp4"
+    "file": "https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-06-v2/chapter-01.mp4"
   },
   {
     "number": 2,
@@ -13,7 +13,7 @@
     "source": "Generator: stage5a/environment.py; Manuscript \u00a74.2",
     "start": 171.2,
     "end": 402.23333333333335,
-    "file": "https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-05/chapter-02.mp4"
+    "file": "https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-06-v2/chapter-02.mp4"
   },
   {
     "number": 3,
@@ -21,46 +21,46 @@
     "source": "Generator equations; elementary Gaussian identities",
     "start": 402.23333333333335,
     "end": 709.2333333333333,
-    "file": "https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-05/chapter-03.mp4"
+    "file": "https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-06-v2/chapter-03.mp4"
   },
   {
     "number": 4,
     "title": "Construct tasks and calculate a complete sample",
     "source": "Generator: stage5a/environment.py; task versions and public context",
     "start": 709.2333333333333,
-    "end": 1038.0666666666666,
-    "file": "https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-05/chapter-04.mp4"
+    "end": 1047.4333333333334,
+    "file": "https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-06-v2/chapter-04.mp4"
   },
   {
     "number": 5,
     "title": "Build the experts and their complete predictions",
     "source": "Manuscript \u00a74.2; architecture contracts, Stages 7A\u20137B",
-    "start": 1038.0666666666668,
-    "end": 1262.8333333333335,
-    "file": "https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-05/chapter-05.mp4"
+    "start": 1047.4333333333334,
+    "end": 1458.4666666666667,
+    "file": "https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-06-v2/chapter-05.mp4"
   },
   {
     "number": 6,
     "title": "Follow one gradient and protect past learning",
     "source": "Manuscript \u00a73; GEM 2017; A-GEM 2019",
-    "start": 1262.8333333333333,
-    "end": 1689.0,
-    "file": "https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-05/chapter-06.mp4"
+    "start": 1458.4666666666665,
+    "end": 1884.6333333333332,
+    "file": "https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-06-v2/chapter-06.mp4"
   },
   {
     "number": 7,
     "title": "Read the experiments without overstating them",
     "source": "Manuscript \u00a7\u00a74\u20135; frozen Stage 7A/7B reports",
-    "start": 1688.9999999999995,
-    "end": 1928.0666666666662,
-    "file": "https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-05/chapter-07.mp4"
+    "start": 1884.6333333333328,
+    "end": 2237.933333333333,
+    "file": "https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-06-v2/chapter-07.mp4"
   },
   {
     "number": 8,
     "title": "Independent real-image validation and the conclusion",
     "source": "Manuscript \u00a7\u00a76\u20139; CLEAR, ER, DER++, ER-ACE and PVBF-D",
-    "start": 1928.0666666666662,
-    "end": 2230.333333333333,
-    "file": "https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-05/chapter-08.mp4"
+    "start": 2237.9333333333325,
+    "end": 2545.766666666666,
+    "file": "https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-06-v2/chapter-08.mp4"
   }
 ]

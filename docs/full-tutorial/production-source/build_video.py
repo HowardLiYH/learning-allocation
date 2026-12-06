@@ -40,7 +40,8 @@ def build(name, tail=0):
             if not silent.exists():raise RuntimeError(f'Missing render {silent}')
             run([FF,'-y','-i',silent,'-i',ROOT/'audio'/name/f'{ident}.wav',
                  '-map','0:v:0','-map','1:a:0','-c:v','copy','-af','loudnorm=I=-17:TP=-1.5:LRA=11',
-                 '-ar','48000','-c:a','aac','-b:a','128k','-t',str(sc['duration']),'-movflags','+faststart',target],logs/f'{ident}-mux.log')
+                 '-ar','48000','-c:a','aac','-b:a','128k','-t',str(sc['duration']),'-movflags','+faststart',folder/f'{ident}-building.mp4'],logs/f'{ident}-mux.log')
+            (folder/f'{ident}-building.mp4').replace(target)
             receipt.write_text(json.dumps(dict(signature=signature,duration=sc['duration'],render_seconds=time.time()-start),indent=2))
             print(f'DONE {name} {ident} {time.time()-start:.1f}s',flush=True)
             # Keep final silent scene for reproducibility, remove regenerable partial segments.

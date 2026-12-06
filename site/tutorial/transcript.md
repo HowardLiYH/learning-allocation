@@ -1,21 +1,21 @@
 # Learning Allocation — Ground-up tutorial
 
-Yuhao Li · Michael (Kokoro am_michael) · 37:10 · 8 chapters · 1080p / 30 fps
+Yuhao Li · Michael (Kokoro am_michael) · 42:26 · 8 chapters · 1080p / 30 fps
 
 An illustrated walkthrough of the completed study. Worked examples and schematic diagrams are explicitly distinguished from saved experimental evidence. No new experiments were run for this production.
 
-Captions use measured sentence boundaries; splits inside long sentences use proportional text timing rather than forced word alignment. The video includes burned captions and a selectable English subtitle track, with matching SRT and WebVTT files.
+Captions use measured sentence boundaries; balanced phrase chunks inside long sentences use proportional text timing rather than forced word alignment. The video includes burned captions and a selectable English subtitle track, with matching SRT and WebVTT files.
 
 ## Chapters
 
-- 0:00 — [The question: what actually learns?](https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-05/chapter-01.mp4)
-- 2:51 — [Observable samples and hidden directions](https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-05/chapter-02.mp4)
-- 6:42 — [Why the components are independent and normalized](https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-05/chapter-03.mp4)
-- 11:49 — [Construct tasks and calculate a complete sample](https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-05/chapter-04.mp4)
-- 17:18 — [Build the experts and their complete predictions](https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-05/chapter-05.mp4)
-- 21:03 — [Follow one gradient and protect past learning](https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-05/chapter-06.mp4)
-- 28:09 — [Read the experiments without overstating them](https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-05/chapter-07.mp4)
-- 32:08 — [Independent real-image validation and the conclusion](https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-05/chapter-08.mp4)
+- 0:00 — [The question: what actually learns?](https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-06-v2/chapter-01.mp4)
+- 2:51 — [Observable samples and hidden directions](https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-06-v2/chapter-02.mp4)
+- 6:42 — [Why the components are independent and normalized](https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-06-v2/chapter-03.mp4)
+- 11:49 — [Construct tasks and calculate a complete sample](https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-06-v2/chapter-04.mp4)
+- 17:27 — [Build the experts and their complete predictions](https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-06-v2/chapter-05.mp4)
+- 24:18 — [Follow one gradient and protect past learning](https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-06-v2/chapter-06.mp4)
+- 31:25 — [Read the experiments without overstating them](https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-06-v2/chapter-07.mp4)
+- 37:18 — [Independent real-image validation and the conclusion](https://github.com/HowardLiYH/learning-allocation/releases/download/full-tutorial-2026-12-06-v2/chapter-08.mp4)
 
 ## 1. The question: what actually learns?
 
@@ -292,9 +292,9 @@ $$
 a_0\approx0.565685,\quad a_1\approx0.282843
 $$
 
-We have computed the hidden projections from the observable input rather than assuming their values. Next apply the same nonlinear transformation used by the real generator. Keep the normalization constant identical, so the whole worked example is internally consistent.
+The yellow point is the first two observed coordinates. Its perpendicular projections land on the two directions shown. We have computed the hidden projections from the observable input rather than assuming their values. Next apply the same nonlinear transformation used by the real generator. Keep the normalization constant identical, so the whole worked example is internally consistent.
 
-### 14:49 — Finish the target, then hide its construction
+### 14:59 — Finish the target, then hide its construction
 
 Illustration • not a new experiment
 
@@ -316,7 +316,7 @@ $$
 
 The learner input contains the seven observed coordinates, four parent indicators, and one version token. B has indicator zero, one, zero, zero and version zero. A zero and A one instead use version negative one and positive one. The target is a scalar. Hidden directions and components stay behind the generator boundary.
 
-### 16:18 — What is the learning objective?
+### 16:27 — What is the learning objective?
 
 Illustration • not a new experiment
 
@@ -337,7 +337,7 @@ The actual schedule contains these twelve visits, with one hundred updates per v
 
 Source: Manuscript §4.2; architecture contracts, Stages 7A–7B
 
-### 17:18 — Inside one expert
+### 17:27 — Inside one expert
 
 Illustration • not a new experiment
 
@@ -353,7 +353,7 @@ $$
 
 There is no output bias in this synthetic architecture. Count twelve input weights, one hidden bias and one output weight per hidden unit. That is fourteen parameters per unit. Width thirty-two therefore stores four hundred forty-eight expert parameters. Counting parameters is one control, not a claim of identical computation.
 
-### 18:09 — Whole networks or smaller compositions?
+### 18:18 — Whole networks or smaller compositions?
 
 Illustration • not a new experiment
 
@@ -369,7 +369,7 @@ $$
 
 D makes module zero mandatory and selects one of three routed modules. It also stores four width-eight modules, but has only three possible routes. Comparing D with C changes both mandatory sharing and route count. It cannot isolate the causal effect of sharing alone. Possible compositions are not automatically acquired skills.
 
-### 19:02 — A matched selector matters
+### 19:11 — A matched selector matters
 
 Illustration • not a new experiment
 
@@ -385,7 +385,57 @@ $$
 
 The current prediction is fixed before its feedback. A later learning allocation need not equal the serving route. The synthetic study provides a separate quality packet, with eight examples scored by the architectural selectors. B uses balanced global matching; E relaxes that ownership constraint. F is the local-selector whole-expert control, so C versus F is more informative about segmentation than C versus B.
 
-### 20:03 — Learned top-two routing
+### 20:12 — Work through global matching
+
+Illustration • not a new experiment
+
+$$
+L=\begin{pmatrix}0.1&0.2&0.3&0.9\\0.8&0.7&0.6&0.1\end{pmatrix}
+$$
+
+Consider two experts and four parent contexts, A, B, C and D. Rows are experts zero and one; columns are parents. Each entry is an illustrative current quality-loss estimate. Lower is better. Expert zero is better for the first three parents; expert one is better for D. These numbers are a teaching fixture, not saved experimental scores.
+
+$$
+o=(0,0,1,1),\quad \overline L(o)=(0.1+0.2+0.6+0.1)/4=0.25
+$$
+
+Balanced matching requires two parents per expert. There are six feasible assignments. The best assigns A and B to expert zero, and C and D to expert one. Add the four selected entries and divide by four: the average is zero point two five. C goes to its weaker expert because the global balance constraint must be respected.
+
+$$
+o^\prime=(0,0,0,1),\quad \overline L(o^\prime)=(0.1+0.2+0.3+0.1)/4=0.175
+$$
+
+Nonempty matching allows a three-to-one split, as long as neither expert owns zero parents. It has fourteen feasible assignments. Now C can join A and B on expert zero. The mean loss falls to zero point one seven five before switching cost. This is an allocation decision; it does not yet update any network parameters.
+
+### 21:37 — Switching costs and a local selector
+
+Illustration • not a new experiment
+
+$$
+J(o^\prime)=\tfrac14\sum_{r=1}^{4}L_{o^\prime_r,r}+0.1\,\tfrac14\sum_{r=1}^{4}\mathbf1[o^\prime_r\ne o_r]
+$$
+
+The implemented global objective adds a switching penalty to the mean loss. An indicator equals one when a parent changes owner and zero otherwise. The coefficient is zero point one, multiplied by the fraction of changed parents, not by an unnormalized count.
+
+$$
+J(0,0,0,1)=0.175+0.1(1/4)=0.200<0.250
+$$
+
+Relative to the old assignment zero, zero, one, one, only C changes owner. Its penalty is zero point zero two five. The total becomes zero point two, still below the old zero point two five. Thus the relaxed assignment wins this illustrative comparison even after paying for the switch.
+
+$$
+(0.50,0.35)\xrightarrow{\;0.8\,\mathrm{old}+0.2\,\mathrm{new}\;}(0.44,0.30)
+$$
+
+F uses a local selector instead of global ownership. Suppose two route scores were zero point five and zero point three five, and the newly observed quality losses are zero point two and zero point one. The exponential moving average keeps eighty percent of each old score and twenty percent of the new loss, producing zero point four four and zero point three zero.
+
+$$
+\text{incumbent route }0:\quad(0.44,\ 0.30+0.10)=(0.44,0.40)
+$$
+
+If route zero is the incumbent, route one pays the zero point one switching cost. Zero point four remains lower than zero point four four, so the next learning allocation chooses route one. Ties preserve the incumbent when applicable. The current prediction was already made before this feedback; a learning choice cannot retroactively change it.
+
+### 23:18 — Learned top-two routing
 
 Illustration • not a new experiment
 
@@ -406,7 +456,7 @@ G has four width-seven experts and fifty-two router parameters: four times twelv
 
 Source: Manuscript §3; GEM 2017; A-GEM 2019
 
-### 21:03 — What does a gradient tell us?
+### 24:18 — What does a gradient tell us?
 
 Illustration • not a new experiment
 
@@ -422,7 +472,7 @@ $$
 
 The chain rule translates that output error into parameter derivatives. The gradient collects those derivatives into a vector. Gradient descent subtracts a small learning-rate multiple. This is a local direction, not a promise that any large step will improve every task. The geometric arrows are a two-dimensional illustration of a much larger parameter space.
 
-### 21:56 — Differentiate the complete expert path
+### 25:12 — Differentiate the complete expert path
 
 Illustration • not a new experiment
 
@@ -438,7 +488,7 @@ $$
 
 For a composed output f i plus f j, both selected functions contribute to the prediction error. Each receives the derivative of the same complete-path loss. Inactive expert blocks receive zero update. The implementation also clips the joint gradient norm at ten and uses one joint parameter commit; a diagram showing activation alone would miss those learning rules.
 
-### 22:52 — The gate also receives gradients
+### 26:08 — The gate also receives gradients
 
 Illustration • not a new experiment
 
@@ -454,7 +504,7 @@ $$
 
 Substitute the softmax derivative into the weighted prediction and collect the common pi j factor. A selected expert is compared with the selected weighted average. Multiply again by the loss derivative to train the router. Hard top-two membership itself is discontinuous and is not differentiated. Branch gradients are checked away from ties; route changes require separate interpretation.
 
-### 23:53 — Why sparse predictions expose many experts
+### 27:09 — Why sparse predictions expose many experts
 
 Illustration • not a new experiment
 
@@ -476,7 +526,7 @@ $$
 
 With balanced selection probability one half, four independent inputs already give ninety-three point seven five percent eligibility for one expert. This is an idealized calculation, not a fit to the measured ninety-six point zero seven percent. Correlated inputs and unequal or changing route probabilities can change the result. Eligibility does not establish a nonzero update or damage.
 
-### 25:20 — Replay checks a direction against the past
+### 28:36 — Replay checks a direction against the past
 
 Illustration • not a new experiment
 
@@ -492,7 +542,7 @@ $$
 
 A-GEM projects a conflicting current gradient onto the boundary perpendicular to the aggregate replay gradient. Subtracting the component along r makes the new dot product zero. When the dot product is nonnegative, keep g. A zero replay gradient has no direction to constrain. The method comes from A-GEM, not a new theorem of this study.
 
-### 26:17 — Work the projection by hand
+### 29:32 — Work the projection by hand
 
 Illustration • not a new experiment
 
@@ -508,7 +558,7 @@ $$
 
 The projected vector lies on the compatibility boundary. Remember that the actual parameter motion is negative eta times this vector. This protects one sampled aggregate to first order. Individual capabilities can cancel inside that aggregate, replay can differ from the population, and finite steps have curvature effects. GEM uses multiple sampled constraints, but it does not remove those distinctions.
 
-### 27:11 — Protect the function, not just a module name
+### 30:27 — Protect the function, not just a module name
 
 Illustration • not a new experiment
 
@@ -529,7 +579,7 @@ With a smooth fixed branch, the neglected Taylor term grows quadratically with s
 
 Source: Manuscript §§4–5; frozen Stage 7A/7B reports
 
-### 28:09 — What counts as an independent comparison?
+### 31:25 — What counts as an independent comparison?
 
 Illustration • not a new experiment
 
@@ -543,9 +593,37 @@ $$
 d_e=\text{candidate loss}_e-\text{reference loss}_e
 $$
 
-A paired comparison subtracts two outcomes under the same environment. Negative differences favor the candidate when lower loss is better. An uncertainty interval summarizes variation under the stated sampling design. It is not a ninety-five percent probability that this particular fixed parameter lies inside the observed interval. Multiple tested contrasts also require the prespecified correction.
+A paired comparison subtracts two outcomes under the same environment. Negative differences favor the candidate when lower loss is better. An uncertainty interval summarizes variation under the stated sampling design. It is not a ninety-five percent probability that this particular fixed parameter lies inside the observed interval. Multiple tested contrasts also require the prespecified correction. The primary synthetic mean squared error excludes the first one hundred updates, which form the forced-path prefix.
 
-### 29:17 — Statistical evidence and practical success
+### 32:41 — A small Holm correction example
+
+Illustration • not a new experiment
+
+$$
+m=3,\quad\alpha=0.05,\quad p_{(1)},p_{(2)},p_{(3)}=(0.01,0.03,0.04)
+$$
+
+A p value measures how extreme the observed test statistic is under a specified null model, in the direction or directions defined by the test. It is not the probability that the null is true. Imagine three valid p values: zero point zero one, zero point zero three, and zero point zero four. This is a teaching family, not the study results. We want the chance of any false rejection across the family controlled at five percent.
+
+$$
+\frac{0.05}{3}=0.01667,\qquad0.01<0.01667:\ \text{reject first}
+$$
+
+Sort the p values from smallest to largest. With three hypotheses remaining, divide alpha by three. The first value passes that threshold, so reject its null and continue. The subscript in parentheses denotes sorted position, not the original experiment number.
+
+$$
+\frac{0.05}{2}=0.025,\qquad0.03>0.025:\ \text{stop}
+$$
+
+The second threshold is alpha divided by two, or zero point zero two five. The second p value is larger. Stop here: the second and third hypotheses are not rejected. We cannot rescue the third by comparing its zero point zero four with the final zero point zero five threshold after the procedure has stopped.
+
+$$
+\text{statistical rejection}\ \ne\ \text{large benefit}\ \ne\ \text{retention}
+$$
+
+Holm controls familywise error when its p values are valid, without requiring independence between the tests. It says nothing by itself about whether an effect is large enough or retained capabilities are protected. Those are separate requirements in the prospective study criteria.
+
+### 34:27 — Statistical evidence and practical success
 
 Illustration • not a new experiment
 
@@ -561,7 +639,7 @@ $$
 
 Prediction-led success also required at least ten percent mean relative improvement, favorable uncertainty, at least eight improving environments, and every retained-capability guard. This guard permits bounded harm relative to the reference at each specified endpoint. A favorable average cannot erase one failed protected condition. The architecture protocol also included a stated retention-led alternative.
 
-### 30:16 — Useful effects, but no full success
+### 35:26 — Useful effects, but no full success
 
 Saved Stage 7A results • relative MSE change (%)
 
@@ -577,7 +655,7 @@ $$
 
 The shared block in D met the predefined multi-parent removal criterion in all twenty-four A-GEM trajectories. Yet D did not beat C on prediction, and the D versus C comparison changes route count as well as sharing. Useful within-model contribution is different from superiority of the complete architecture.
 
-### 31:12 — A router can be useful without winning
+### 36:22 — A router can be useful without winning
 
 Saved Stage 7B A-GEM measurements • percentages
 
@@ -598,7 +676,7 @@ All eight mean prediction comparisons against the chosen controls favored those 
 
 Source: Manuscript §§6–9; CLEAR, ER, DER++, ER-ACE and PVBF-D
 
-### 32:08 — What changes on CLEAR?
+### 37:18 — What changes on CLEAR?
 
 Illustration • not a new experiment
 
@@ -614,7 +692,7 @@ $$
 
 Seventeen configurations include replay baselines: experience replay, DER plus plus, ER-ACE, a specified PVBF ablation, and linear replay. Twelve fixed-data order randomizations and two initializations give four hundred eight runs. Test features were generated locally with the released frozen encoder after development-image parity checks; that data-availability remedy is not a learner improvement.
 
-### 33:14 — Classification loss and retention
+### 38:24 — Classification loss and retention
 
 Illustration • not a new experiment
 
@@ -628,9 +706,9 @@ $$
 \Delta\text{error}\le-2\text{ percentage points};\quad16\times20\times12=3840
 $$
 
-The success criterion required at least a two-percentage-point prediction reduction and all retention checks. Sixteen contrasts, twenty endpoints and twelve orders produce three thousand eight hundred forty guards. Initialization averages are taken within each order. Uncertainty is conditional on this dataset and these two initialization draws, not a claim about arbitrary image datasets.
+The success criterion required at least a two-percentage-point prediction reduction and all retention checks. Sixteen contrasts, twenty endpoints and twelve orders produce three thousand eight hundred forty guards. The primary CLEAR prediction metric excludes the first thirty-two packets. Initialization averages are taken within each order. Uncertainty is conditional on this dataset and these two initialization draws, not a claim about arbitrary image datasets.
 
-### 34:17 — What the real-image comparison found
+### 39:32 — What the real-image comparison found
 
 Saved CLEAR results • selected primary error rates (%)
 
@@ -646,7 +724,7 @@ $$
 
 The monolith and all five external baselines predicted better than C in every reporting order under both update rules. The selected chart shows descriptive error levels, not new pairwise significance claims. No complete CLEAR success criterion passed. The earlier synthetic benefits remain evidence in their own setting; they do not override this independent-data result.
 
-### 35:09 — Stored capacity versus trained capacity
+### 40:25 — Stored capacity versus trained capacity
 
 Saved CLEAR allocation audit • modules 2/3 unchanged
 
@@ -662,7 +740,7 @@ $$
 
 Cold start, the moving average, switching costs and absent exploration are possible explanations, not causally isolated findings. The same diagram can conceal very different learning behavior. Measure stored resources, selected computation, permitted updates, actual changes, useful contribution and retained performance separately.
 
-### 36:06 — What you should now be able to explain
+### 41:21 — What you should now be able to explain
 
 Illustration • not a new experiment
 

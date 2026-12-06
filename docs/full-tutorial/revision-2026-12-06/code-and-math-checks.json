@@ -1,0 +1,198 @@
+{
+  "scope": "Deterministic code/arithmetic and media-structure review; no training, fitting, committed updates or new research runs.",
+  "checks": [
+    {
+      "name": "Locked source unchanged: LA manuscript",
+      "passed": true,
+      "sha256": "10f0465c1506c53a4779a16cda6109c99ddd6673d2525d73d261dc5645d169a2"
+    },
+    {
+      "name": "Locked source unchanged: LA generator",
+      "passed": true,
+      "sha256": "5c3e868e53223174dbe662767794695b21cfb22d2a472158de579e395286d4de"
+    },
+    {
+      "name": "Locked source unchanged: Finance manuscript",
+      "passed": true,
+      "sha256": "1e0450fdc312af0901db89e6bdcf3225b99af664c979a0fcddb5a52868b91261"
+    },
+    {
+      "name": "Locked source unchanged: Finance generator",
+      "passed": true,
+      "sha256": "4664e716c83eaffdc01a496ea0330971a8c15edd0af76bab94eed92baf2a3eac"
+    },
+    {
+      "name": "Locked source unchanged: Finance synthetic results",
+      "passed": true,
+      "sha256": "05bb41720c177edfcfeb83213e097dda7faf77b65b69b472c38145cb0d188f5f"
+    },
+    {
+      "name": "Locked source unchanged: Finance forecast table",
+      "passed": true,
+      "sha256": "1252db362732d8b41b2cd2f318de4ff0cf29eeb427eaa3b88b4094b6e5f3d4fb"
+    },
+    {
+      "name": "Locked source unchanged: Finance account table",
+      "passed": true,
+      "sha256": "1afe5a853ab8ec79bf6d4071673926eaab9c864886c21f4bfd97f612091b66fa"
+    },
+    {
+      "name": "Actual QR generator gives orthonormal directions",
+      "passed": true
+    },
+    {
+      "name": "Actual generator reproduces the worked sample",
+      "passed": true,
+      "components": [
+        1.0670394354816115,
+        0.5854221149377253,
+        -0.8029977498896763,
+        0.618579652839042,
+        0.9693822486382209
+      ],
+      "noiseless_B": 1.2161978138704435,
+      "noisy_y": 1.2461978138704435
+    },
+    {
+      "name": "Sine variance normalization displayed rounding",
+      "passed": true,
+      "denominator": 0.7031681887933205
+    },
+    {
+      "name": "Actual A complete-path MSE gradient",
+      "passed": true,
+      "max_abs_error": 2.2534854537958893e-10,
+      "parameters": 448
+    },
+    {
+      "name": "Actual B complete-path MSE gradient",
+      "passed": true,
+      "max_abs_error": 6.254203405164915e-11,
+      "parameters": 448
+    },
+    {
+      "name": "Actual C complete-path MSE gradient",
+      "passed": true,
+      "max_abs_error": 4.641248496639605e-11,
+      "parameters": 448
+    },
+    {
+      "name": "Actual D complete-path MSE gradient",
+      "passed": true,
+      "max_abs_error": 4.641248496639605e-11,
+      "parameters": 448
+    },
+    {
+      "name": "Actual E complete-path MSE gradient",
+      "passed": true,
+      "max_abs_error": 6.254203405164915e-11,
+      "parameters": 448
+    },
+    {
+      "name": "Actual F complete-path MSE gradient",
+      "passed": true,
+      "max_abs_error": 6.254203405164915e-11,
+      "parameters": 448
+    },
+    {
+      "name": "Actual G selected-softmax/expert gradients away from top-k boundaries",
+      "passed": true,
+      "max_abs_error": 7.672860263818748e-11,
+      "parameters": 444,
+      "hard_membership_derivative_claimed": false
+    },
+    {
+      "name": "Actual G inactive expert gradients are zero",
+      "passed": true
+    },
+    {
+      "name": "Actual H and G parameter budgets",
+      "passed": true
+    },
+    {
+      "name": "Actual financial QLIKE+tanh+ridge gradient: head0",
+      "passed": true,
+      "max_abs_error": 7.969726684153855e-10
+    },
+    {
+      "name": "Actual financial QLIKE+tanh+ridge gradient: head1",
+      "passed": true,
+      "max_abs_error": 8.877640254867369e-10
+    },
+    {
+      "name": "Actual financial QLIKE+tanh+ridge gradient: head2",
+      "passed": true,
+      "max_abs_error": 6.206687386267618e-10
+    },
+    {
+      "name": "Actual financial QLIKE+tanh+ridge gradient: router",
+      "passed": true,
+      "max_abs_error": 9.066679460163762e-10
+    },
+    {
+      "name": "Actual financial correction parameter counts",
+      "passed": true
+    },
+    {
+      "name": "Actual covariance worked example rho=0",
+      "passed": true,
+      "variance": 0.0002
+    },
+    {
+      "name": "Actual covariance worked example rho=0.5",
+      "passed": true,
+      "variance": 0.00030000000000000003
+    },
+    {
+      "name": "Risk exposure worked example",
+      "passed": true,
+      "scale": 0.2617119612951069,
+      "each_asset": 0.08723732043170229
+    },
+    {
+      "name": "Expected unconstrained decision-loss optimum",
+      "passed": true,
+      "s_star": 0.20936956903608553,
+      "implied_variance": 0.0006250000000000001,
+      "mean_variance": 0.0005
+    },
+    {
+      "name": "QLIKE versus uncapped decision-loss identity",
+      "passed": true
+    }
+  ],
+  "media": [
+    {
+      "project": "learning",
+      "scenes": 40,
+      "equations": 90,
+      "caption_cues": 507,
+      "duration_seconds": 2545.7666666666664,
+      "chapters": 8,
+      "video_dimensions": [
+        1920,
+        1080
+      ],
+      "frame_rate": 30,
+      "source_consistency": true,
+      "synchronized": true,
+      "all_local_links_exist": true
+    },
+    {
+      "project": "finance",
+      "scenes": 44,
+      "equations": 105,
+      "caption_cues": 570,
+      "duration_seconds": 2821.3333333333335,
+      "chapters": 9,
+      "video_dimensions": [
+        1920,
+        1080
+      ],
+      "frame_rate": 30,
+      "source_consistency": true,
+      "synchronized": true,
+      "all_local_links_exist": true
+    }
+  ]
+}

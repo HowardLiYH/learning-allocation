@@ -1,0 +1,22 @@
+[
+  {
+    "project": "learning",
+    "scenes": 40,
+    "equations": 90,
+    "captions": 507,
+    "text_box_collisions": [],
+    "min_note_caption_gap_pixels": 13.539551625000046,
+    "cues_under_1point2_seconds": [],
+    "limitations": "Static headline/note/source/equation/caption rectangles; internal diagram labels and animation semantics require visual inspection. No assertion about every intermediate animation frame."
+  },
+  {
+    "project": "finance",
+    "scenes": 44,
+    "equations": 105,
+    "captions": 570,
+    "text_box_collisions": [],
+    "min_note_caption_gap_pixels": 13.77685462500005,
+    "cues_under_1point2_seconds": [],
+    "limitations": "Static headline/note/source/equation/caption rectangles; internal diagram labels and animation semantics require visual inspection. No assertion about every intermediate animation frame."
+  }
+]
