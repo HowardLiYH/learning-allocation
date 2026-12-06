@@ -42,11 +42,11 @@ Start from this identity.
 00:01:02.475 --> 00:01:08.575
 Our components have unit variance and are independent, so their covariance is zero.
 
-00:01:08.775 --> 00:01:15.951
-With weights one and one half, the variance becomes one plus one quarter, equal to one point two
+00:01:08.775 --> 00:01:12.587
+With weights one and one half, the variance becomes
 
-00:01:15.951 --> 00:01:16.325
-five.
+00:01:12.587 --> 00:01:16.325
+one plus one quarter, equal to one point two five.
 
 00:01:17.125 --> 00:01:21.575
 Variance scales with the square of a multiplicative constant.
@@ -54,17 +54,20 @@ Variance scales with the square of a multiplicative constant.
 00:01:21.775 --> 00:01:28.100
 Dividing by the square root of one point two five therefore restores unit variance.
 
-00:01:28.300 --> 00:01:35.425
-Two equally weighted independent components similarly require division by square root of two.
+00:01:28.300 --> 00:01:31.630
+Two equally weighted independent components
+
+00:01:31.630 --> 00:01:35.425
+similarly require division by square root of two.
 
 00:01:35.625 --> 00:01:41.850
 This keeps signal scales comparable; it does not make the tasks equally easy to learn.
 
-00:01:44.167 --> 00:01:51.933
-For arithmetic we choose a simple valid orthonormal example, not a recorded random experimental
+00:01:44.167 --> 00:01:48.336
+For arithmetic we choose a simple valid orthonormal
 
-00:01:51.933 --> 00:01:52.342
-draw.
+00:01:48.336 --> 00:01:52.342
+example, not a recorded random experimental draw.
 
 00:01:52.542 --> 00:01:56.392
 These two directions mix the first two coordinates.
@@ -87,101 +90,116 @@ The second uses their difference instead.
 00:02:21.717 --> 00:02:27.942
 In this deliberately simple example the last two coordinates do not affect the targets.
 
-00:02:28.142 --> 00:02:35.846
-In the actual random rotated environments, that irrelevant subspace is generally not aligned with
+00:02:28.142 --> 00:02:32.748
+In the actual random rotated environments, that irrelevant
 
-00:02:35.846 --> 00:02:37.117
-coordinate axes.
+00:02:32.748 --> 00:02:37.117
+subspace is generally not aligned with coordinate axes.
 
-00:02:37.917 --> 00:02:44.867
-We have computed the hidden projections from the observable input rather than assuming their values.
+00:02:37.917 --> 00:02:41.992
+The yellow point is the first two observed coordinates.
 
-00:02:45.067 --> 00:02:50.917
+00:02:42.192 --> 00:02:47.092
+Its perpendicular projections land on the two directions shown.
+
+00:02:47.292 --> 00:02:50.661
+We have computed the hidden projections from the
+
+00:02:50.661 --> 00:02:54.242
+observable input rather than assuming their values.
+
+00:02:54.442 --> 00:03:00.292
 Next apply the same nonlinear transformation used by the real generator.
 
-00:02:51.117 --> 00:02:58.342
-Keep the normalization constant identical, so the whole worked example is internally consistent.
+00:03:00.492 --> 00:03:04.218
+Keep the normalization constant identical, so the
 
-00:03:00.667 --> 00:03:06.892
+00:03:04.218 --> 00:03:07.717
+whole worked example is internally consistent.
+
+00:03:10.033 --> 00:03:16.258
 The common denominator is approximately zero point seven zero three one six eight.
 
-00:03:07.092 --> 00:03:15.079
-Compute h zero as sine of one point five times zero point five six five six eight five, divided by
+00:03:16.458 --> 00:03:20.615
+Compute h zero as sine of one point five times zero
 
-00:03:15.079 --> 00:03:15.242
-d.
+00:03:20.615 --> 00:03:24.608
+point five six five six eight five, divided by d.
 
-00:03:15.442 --> 00:03:20.467
+00:03:24.808 --> 00:03:29.833
 Compute h one the same way from zero point two eight two eight four three.
 
-00:03:20.667 --> 00:03:25.617
+00:03:30.033 --> 00:03:34.983
 The resulting values will be displayed with calculator precision.
 
-00:03:26.417 --> 00:03:34.082
-These rounded values produce the noiseless task B target by adding h zero and half of h one, then
+00:03:35.783 --> 00:03:41.552
+These rounded values produce the noiseless task B target by adding h zero
 
-00:03:34.082 --> 00:03:37.717
-dividing by square root of one point two five.
+00:03:41.552 --> 00:03:47.083
+and half of h one, then dividing by square root of one point two five.
 
-00:03:37.917 --> 00:03:44.592
+00:03:47.283 --> 00:03:53.958
 Values above one are allowed because normalization controlled variance, not amplitude.
 
-00:03:44.792 --> 00:03:51.941
-Add an illustrative noise realization of zero point zero three, giving approximately one point two
+00:03:54.158 --> 00:03:58.754
+Add an illustrative noise realization of zero point zero three,
 
-00:03:51.941 --> 00:03:53.692
-four six one nine eight.
+00:03:58.754 --> 00:04:03.058
+giving approximately one point two four six one nine eight.
 
-00:03:53.892 --> 00:03:58.942
+00:04:03.258 --> 00:04:08.308
 The numerical verification supplies the unrounded calculation.
 
-00:03:59.742 --> 00:04:07.233
-The learner input contains the seven observed coordinates, four parent indicators, and one version
+00:04:09.108 --> 00:04:13.542
+The learner input contains the seven observed coordinates,
 
-00:04:07.233 --> 00:04:07.692
-token.
+00:04:13.542 --> 00:04:17.058
+four parent indicators, and one version token.
 
-00:04:07.892 --> 00:04:12.892
+00:04:17.258 --> 00:04:22.258
 B has indicator zero, one, zero, zero and version zero.
 
-00:04:13.092 --> 00:04:18.667
+00:04:22.458 --> 00:04:28.033
 A zero and A one instead use version negative one and positive one.
 
-00:04:18.867 --> 00:04:21.217
+00:04:28.233 --> 00:04:30.583
 The target is a scalar.
 
-00:04:21.417 --> 00:04:26.492
+00:04:30.783 --> 00:04:35.858
 Hidden directions and components stay behind the generator boundary.
 
-00:04:28.800 --> 00:04:32.025
+00:04:38.167 --> 00:04:41.392
 The network receives x and predicts y.
 
-00:04:32.225 --> 00:04:38.675
+00:04:41.592 --> 00:04:48.042
 It is not trained to reconstruct z, which is already observed, or explicitly recover Q.
 
-00:04:38.875 --> 00:04:43.925
+00:04:48.242 --> 00:04:53.292
 Squared error penalizes the difference between prediction and target.
 
-00:04:44.125 --> 00:04:51.673
-Observation noise has standard deviation zero point one and variance zero point zero one; even the
+00:04:53.492 --> 00:04:59.576
+Observation noise has standard deviation zero point one and variance zero point
 
-00:04:51.673 --> 00:04:56.525
-correct conditional mean cannot predict each noise realization.
+00:04:59.576 --> 00:05:05.892
+zero one; even the correct conditional mean cannot predict each noise realization.
 
-00:04:57.325 --> 00:05:04.141
-The actual schedule contains these twelve visits, with one hundred updates per visit and sixteen
+00:05:06.692 --> 00:05:11.378
+The actual schedule contains these twelve visits, with one hundred
 
-00:05:04.141 --> 00:05:06.200
-training examples per update.
+00:05:11.378 --> 00:05:15.567
+updates per visit and sixteen training examples per update.
 
-00:05:06.400 --> 00:05:10.475
+00:05:15.767 --> 00:05:19.842
 The synthetic benchmark is deliberately tractable.
 
-00:05:10.675 --> 00:05:17.794
-Its purpose is to examine sequential learning under resource limits, not to demonstrate a uniquely
+00:05:20.042 --> 00:05:24.981
+Its purpose is to examine sequential learning under resource limits,
 
-00:05:17.794 --> 00:05:19.900
-difficult regression problem.
+00:05:24.981 --> 00:05:29.267
+not to demonstrate a uniquely difficult regression problem.
 
-00:05:20.100 --> 00:05:27.025
-Independent evaluation later asks whether the observations transfer beyond this construction.
+00:05:29.467 --> 00:05:32.854
+Independent evaluation later asks whether the
+
+00:05:32.854 --> 00:05:36.392
+observations transfer beyond this construction.

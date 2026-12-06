@@ -2,7 +2,7 @@
 2:51 Observable samples and hidden directions
 6:42 Why the components are independent and normalized
 11:49 Construct tasks and calculate a complete sample
-17:18 Build the experts and their complete predictions
-21:03 Follow one gradient and protect past learning
-28:09 Read the experiments without overstating them
-32:08 Independent real-image validation and the conclusion
+17:27 Build the experts and their complete predictions
+24:18 Follow one gradient and protect past learning
+31:25 Read the experiments without overstating them
+37:18 Independent real-image validation and the conclusion

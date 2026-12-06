@@ -3,11 +3,11 @@ WEBVTT
 00:00:00.500 --> 00:00:05.775
 A derivative measures how a small change in one quantity changes another.
 
-00:00:05.975 --> 00:00:13.364
-If prediction is one point two and the target is one, squared error is zero point zero four, and its
+00:00:05.975 --> 00:00:11.960
+If prediction is one point two and the target is one, squared error is zero point
 
-00:00:13.364 --> 00:00:17.575
-derivative with respect to prediction is zero point four.
+00:00:11.960 --> 00:00:17.575
+zero four, and its derivative with respect to prediction is zero point four.
 
 00:00:17.775 --> 00:00:22.750
 To reduce loss locally, move prediction in the opposite direction.
@@ -33,11 +33,11 @@ Keep the intermediate quantities visible.
 00:00:57.275 --> 00:01:01.000
 The derivative with respect to output weights is h.
 
-00:01:01.200 --> 00:01:08.885
-The derivative with respect to a hidden preactivation multiplies its output weight by one minus tanh
+00:01:01.200 --> 00:01:05.273
+The derivative with respect to a hidden preactivation
 
-00:01:08.885 --> 00:01:09.500
-squared.
+00:01:05.273 --> 00:01:09.500
+multiplies its output weight by one minus tanh squared.
 
 00:01:09.700 --> 00:01:12.875
 This follows from the derivative of tanh.
@@ -45,8 +45,11 @@ This follows from the derivative of tanh.
 00:01:13.075 --> 00:01:18.250
 The input then enters the matrix gradient through an outer product.
 
-00:01:19.050 --> 00:01:26.700
-For a composed output f i plus f j, both selected functions contribute to the prediction error.
+00:01:19.050 --> 00:01:23.038
+For a composed output f i plus f j, both selected
+
+00:01:23.038 --> 00:01:26.700
+functions contribute to the prediction error.
 
 00:01:26.900 --> 00:01:31.350
 Each receives the derivative of the same complete-path loss.
@@ -54,11 +57,11 @@ Each receives the derivative of the same complete-path loss.
 00:01:31.550 --> 00:01:35.275
 Inactive expert blocks receive zero update.
 
-00:01:35.475 --> 00:01:42.779
-The implementation also clips the joint gradient norm at ten and uses one joint parameter commit; a
+00:01:35.475 --> 00:01:41.304
+The implementation also clips the joint gradient norm at ten and uses one joint
 
-00:01:42.779 --> 00:01:47.575
-diagram showing activation alone would miss those learning rules.
+00:01:41.304 --> 00:01:47.575
+parameter commit; a diagram showing activation alone would miss those learning rules.
 
 00:01:49.900 --> 00:01:52.450
 Hold the selected set fixed.
@@ -66,8 +69,11 @@ Hold the selected set fixed.
 00:01:52.650 --> 00:01:58.975
 Differentiating exponential divided by its selected sum uses the quotient rule.
 
-00:01:59.175 --> 00:02:07.300
-When i equals j, the numerator and denominator both change; otherwise only the denominator changes.
+00:01:59.175 --> 00:02:03.403
+When i equals j, the numerator and denominator both
+
+00:02:03.403 --> 00:02:07.300
+change; otherwise only the denominator changes.
 
 00:02:07.500 --> 00:02:11.750
 Combining the cases yields this softmax derivative.
@@ -75,8 +81,11 @@ Combining the cases yields this softmax derivative.
 00:02:11.950 --> 00:02:17.025
 The indicator is one if the indices match and zero otherwise.
 
-00:02:17.825 --> 00:02:25.275
-Substitute the softmax derivative into the weighted prediction and collect the common pi j factor.
+00:02:17.825 --> 00:02:21.742
+Substitute the softmax derivative into the weighted
+
+00:02:21.742 --> 00:02:25.275
+prediction and collect the common pi j factor.
 
 00:02:25.475 --> 00:02:30.400
 A selected expert is compared with the selected weighted average.
@@ -87,8 +96,11 @@ Multiply again by the loss derivative to train the router.
 00:02:35.550 --> 00:02:41.450
 Hard top-two membership itself is discontinuous and is not differentiated.
 
-00:02:41.650 --> 00:02:48.375
-Branch gradients are checked away from ties; route changes require separate interpretation.
+00:02:41.650 --> 00:02:44.938
+Branch gradients are checked away from ties;
+
+00:02:44.938 --> 00:02:48.375
+route changes require separate interpretation.
 
 00:02:50.700 --> 00:02:53.200
 Return to the four experts.
@@ -111,11 +123,11 @@ This is a possible illustration, not an observed trace and not the learning rule
 00:03:17.650 --> 00:03:21.075
 Condition on the current model and context.
 
-00:03:21.275 --> 00:03:29.152
-If the n inputs are conditionally independent and identically distributed, each misses expert m with
+00:03:21.275 --> 00:03:26.080
+If the n inputs are conditionally independent and identically
 
-00:03:29.152 --> 00:03:31.200
-probability one minus p m.
+00:03:26.080 --> 00:03:31.200
+distributed, each misses expert m with probability one minus p m.
 
 00:03:31.400 --> 00:03:34.800
 All miss it with that probability raised to n.
@@ -126,14 +138,17 @@ Taking the complement gives the formula.
 00:03:38.325 --> 00:03:44.700
 Independence between different experts is not required for this single-expert statement.
 
-00:03:45.500 --> 00:03:52.253
-With balanced selection probability one half, four independent inputs already give ninety-three
+00:03:45.500 --> 00:03:50.974
+With balanced selection probability one half, four independent inputs already
 
-00:03:52.253 --> 00:03:55.950
-point seven five percent eligibility for one expert.
+00:03:50.974 --> 00:03:55.950
+give ninety-three point seven five percent eligibility for one expert.
 
-00:03:56.150 --> 00:04:03.725
-This is an idealized calculation, not a fit to the measured ninety-six point zero seven percent.
+00:03:56.150 --> 00:03:59.818
+This is an idealized calculation, not a fit to
+
+00:03:59.818 --> 00:04:03.725
+the measured ninety-six point zero seven percent.
 
 00:04:03.925 --> 00:04:10.525
 Correlated inputs and unequal or changing route probabilities can change the result.
@@ -147,20 +162,20 @@ Replay stores a small permitted sample of past experience.
 00:04:22.817 --> 00:04:28.317
 Let r be the gradient of its loss, and g the proposed current gradient.
 
-00:04:28.517 --> 00:04:36.022
-A first-order Taylor expansion says the old loss changes approximately by negative learning rate
+00:04:28.517 --> 00:04:32.895
+A first-order Taylor expansion says the old loss changes
 
-00:04:36.022 --> 00:04:37.117
-times r dot g.
+00:04:32.895 --> 00:04:37.117
+approximately by negative learning rate times r dot g.
 
 00:04:37.317 --> 00:04:44.192
 If that dot product is negative, descending along g may increase the sampled old loss.
 
-00:04:44.992 --> 00:04:51.849
-A-GEM projects a conflicting current gradient onto the boundary perpendicular to the aggregate
+00:04:44.992 --> 00:04:48.931
+A-GEM projects a conflicting current gradient onto the
 
-00:04:51.849 --> 00:04:53.017
-replay gradient.
+00:04:48.931 --> 00:04:53.017
+boundary perpendicular to the aggregate replay gradient.
 
 00:04:53.217 --> 00:04:58.567
 Subtracting the component along r makes the new dot product zero.
@@ -183,8 +198,11 @@ The current gradient is negative one, two, and the replay gradient is one, zero.
 00:05:23.167 --> 00:05:26.192
 Their dot product is negative one.
 
-00:05:26.392 --> 00:05:33.267
-Substituting into the projection adds one, zero to the current gradient, leaving zero, two.
+00:05:26.392 --> 00:05:29.600
+Substituting into the projection adds one,
+
+00:05:29.600 --> 00:05:33.267
+zero to the current gradient, leaving zero, two.
 
 00:05:34.067 --> 00:05:38.717
 The projected vector lies on the compatibility boundary.
@@ -195,29 +213,29 @@ Remember that the actual parameter motion is negative eta times this vector.
 00:05:45.417 --> 00:05:49.442
 This protects one sampled aggregate to first order.
 
-00:05:49.642 --> 00:05:57.270
-Individual capabilities can cancel inside that aggregate, replay can differ from the population, and
+00:05:49.642 --> 00:05:54.829
+Individual capabilities can cancel inside that aggregate, replay can
 
-00:05:57.270 --> 00:06:00.017
-finite steps have curvature effects.
+00:05:54.829 --> 00:06:00.017
+differ from the population, and finite steps have curvature effects.
 
 00:06:00.217 --> 00:06:06.467
 GEM uses multiple sampled constraints, but it does not remove those distinctions.
 
-00:06:08.800 --> 00:06:15.712
-If a historical capability used two modules together, its current replay prediction needs both
+00:06:08.800 --> 00:06:14.903
+If a historical capability used two modules together, its current replay prediction
 
-00:06:15.712 --> 00:06:21.300
-partner functions, even when only one parameter block is eligible to change.
+00:06:14.903 --> 00:06:21.300
+needs both partner functions, even when only one parameter block is eligible to change.
 
 00:06:21.500 --> 00:06:25.575
 C, D and F preserve historical complete routes.
 
-00:06:25.775 --> 00:06:32.558
-G re-evaluates the current dynamic function, including router gradients, and records past
+00:06:25.775 --> 00:06:30.424
+G re-evaluates the current dynamic function, including router
 
-00:06:32.558 --> 00:06:35.225
-per-example routes for diagnostics.
+00:06:30.424 --> 00:06:35.225
+gradients, and records past per-example routes for diagnostics.
 
 00:06:36.025 --> 00:06:42.525
 With a smooth fixed branch, the neglected Taylor term grows quadratically with step size.
@@ -228,8 +246,8 @@ Hard route membership changes add another effect outside that branch calculation
 00:06:49.125 --> 00:06:55.425
 Equal replay row limits also need not mean equal realized replay exposure.
 
-00:06:55.625 --> 00:07:02.709
-These are reasons to measure retention directly rather than treating a compatible gradient as a
+00:06:55.625 --> 00:07:00.025
+These are reasons to measure retention directly rather than
 
-00:07:02.709 --> 00:07:04.350
-retention certificate.
+00:07:00.025 --> 00:07:04.350
+treating a compatible gradient as a retention certificate.

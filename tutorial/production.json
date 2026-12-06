@@ -1,6 +1,6 @@
 {
   "title": "Learning Allocation",
-  "duration": 2230.333333333333,
+  "duration": 2545.7666666666664,
   "chapters": [
     {
       "number": 1,
@@ -31,49 +31,49 @@
       "title": "Construct tasks and calculate a complete sample",
       "source": "Generator: stage5a/environment.py; task versions and public context",
       "start": 709.2333333333333,
-      "end": 1038.0666666666666,
+      "end": 1047.4333333333334,
       "file": "chapter-04.mp4"
     },
     {
       "number": 5,
       "title": "Build the experts and their complete predictions",
       "source": "Manuscript \u00a74.2; architecture contracts, Stages 7A\u20137B",
-      "start": 1038.0666666666668,
-      "end": 1262.8333333333335,
+      "start": 1047.4333333333334,
+      "end": 1458.4666666666667,
       "file": "chapter-05.mp4"
     },
     {
       "number": 6,
       "title": "Follow one gradient and protect past learning",
       "source": "Manuscript \u00a73; GEM 2017; A-GEM 2019",
-      "start": 1262.8333333333333,
-      "end": 1689.0,
+      "start": 1458.4666666666665,
+      "end": 1884.6333333333332,
       "file": "chapter-06.mp4"
     },
     {
       "number": 7,
       "title": "Read the experiments without overstating them",
       "source": "Manuscript \u00a7\u00a74\u20135; frozen Stage 7A/7B reports",
-      "start": 1688.9999999999995,
-      "end": 1928.0666666666662,
+      "start": 1884.6333333333328,
+      "end": 2237.933333333333,
       "file": "chapter-07.mp4"
     },
     {
       "number": 8,
       "title": "Independent real-image validation and the conclusion",
       "source": "Manuscript \u00a7\u00a76\u20139; CLEAR, ER, DER++, ER-ACE and PVBF-D",
-      "start": 1928.0666666666662,
-      "end": 2230.333333333333,
+      "start": 2237.9333333333325,
+      "end": 2545.766666666666,
       "file": "chapter-08.mp4"
     }
   ],
-  "scenes": 37,
-  "caption_cues": 409,
+  "scenes": 40,
+  "caption_cues": 507,
   "voice": "am_michael",
   "model_revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
   "frame_rate": 30,
   "width": 1920,
   "height": 1080,
-  "caption_timing": "Measured sentences; proportional text subdivisions inside sentences",
+  "caption_timing": "Measured sentences; balanced phrase subdivisions inside sentences (minimum 1.2 seconds)",
   "new_experiments": false
 }

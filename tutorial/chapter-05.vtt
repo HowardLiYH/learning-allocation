@@ -1,16 +1,19 @@
 WEBVTT
 
-00:00:00.500 --> 00:00:09.050
-A width w expert first multiplies the twelve-entry input by a matrix W, then adds a bias vector b.
+00:00:00.500 --> 00:00:04.907
+A width w expert first multiplies the twelve-entry
+
+00:00:04.907 --> 00:00:09.050
+input by a matrix W, then adds a bias vector b.
 
 00:00:09.250 --> 00:00:12.800
 Each hidden unit forms a different weighted sum.
 
-00:00:13.000 --> 00:00:20.794
-Tanh bends that sum into a nonlinear response, and the vector v combines the hidden responses into
+00:00:13.000 --> 00:00:17.851
+Tanh bends that sum into a nonlinear response, and the vector
 
-00:00:20.794 --> 00:00:22.225
-one scalar output.
+00:00:17.851 --> 00:00:22.225
+v combines the hidden responses into one scalar output.
 
 00:00:23.025 --> 00:00:27.275
 There is no output bias in this synthetic architecture.
@@ -60,8 +63,11 @@ Possible compositions are not automatically acquired skills.
 00:01:44.467 --> 00:01:50.967
 C, D and F use an exponential moving average of permitted quality evidence.
 
-00:01:51.167 --> 00:01:57.467
-This update retains eighty percent of the old score and adds twenty percent of the new loss.
+00:01:51.167 --> 00:01:54.282
+This update retains eighty percent of the old
+
+00:01:54.282 --> 00:01:57.467
+score and adds twenty percent of the new loss.
 
 00:01:57.667 --> 00:01:59.592
 Lower is better.
@@ -78,53 +84,170 @@ The current prediction is fixed before its feedback.
 00:02:14.192 --> 00:02:18.942
 A later learning allocation need not equal the serving route.
 
-00:02:19.142 --> 00:02:25.344
-The synthetic study provides a separate quality packet, with eight examples scored by the
+00:02:19.142 --> 00:02:22.975
+The synthetic study provides a separate quality packet,
 
-00:02:25.344 --> 00:02:27.017
-architectural selectors.
+00:02:22.975 --> 00:02:27.017
+with eight examples scored by the architectural selectors.
 
 00:02:27.217 --> 00:02:32.867
 B uses balanced global matching; E relaxes that ownership constraint.
 
-00:02:33.067 --> 00:02:41.319
-F is the local-selector whole-expert control, so C versus F is more informative about segmentation
+00:02:33.067 --> 00:02:37.867
+F is the local-selector whole-expert control, so C versus
 
-00:02:41.319 --> 00:02:42.667
-than C versus B.
+00:02:37.867 --> 00:02:42.667
+F is more informative about segmentation than C versus B.
 
-00:02:44.967 --> 00:02:50.542
+00:02:44.967 --> 00:02:50.592
+Consider two experts and four parent contexts, A, B, C and D.
+
+00:02:50.792 --> 00:02:55.242
+Rows are experts zero and one; columns are parents.
+
+00:02:55.442 --> 00:03:00.167
+Each entry is an illustrative current quality-loss estimate.
+
+00:03:00.367 --> 00:03:02.292
+Lower is better.
+
+00:03:02.492 --> 00:03:08.342
+Expert zero is better for the first three parents; expert one is better for D.
+
+00:03:08.542 --> 00:03:13.917
+These numbers are a teaching fixture, not saved experimental scores.
+
+00:03:14.717 --> 00:03:18.492
+Balanced matching requires two parents per expert.
+
+00:03:18.692 --> 00:03:21.417
+There are six feasible assignments.
+
+00:03:21.617 --> 00:03:27.417
+The best assigns A and B to expert zero, and C and D to expert one.
+
+00:03:27.617 --> 00:03:34.267
+Add the four selected entries and divide by four: the average is zero point two five.
+
+00:03:34.467 --> 00:03:40.992
+C goes to its weaker expert because the global balance constraint must be respected.
+
+00:03:41.792 --> 00:03:45.357
+Nonempty matching allows a three-to-one split,
+
+00:03:45.357 --> 00:03:48.767
+as long as neither expert owns zero parents.
+
+00:03:48.967 --> 00:03:51.992
+It has fourteen feasible assignments.
+
+00:03:52.192 --> 00:03:55.917
+Now C can join A and B on expert zero.
+
+00:03:56.117 --> 00:04:01.492
+The mean loss falls to zero point one seven five before switching cost.
+
+00:04:01.692 --> 00:04:07.767
+This is an allocation decision; it does not yet update any network parameters.
+
+00:04:10.067 --> 00:04:15.667
+The implemented global objective adds a switching penalty to the mean loss.
+
+00:04:15.867 --> 00:04:21.542
+An indicator equals one when a parent changes owner and zero otherwise.
+
+00:04:21.742 --> 00:04:25.831
+The coefficient is zero point one, multiplied by the
+
+00:04:25.831 --> 00:04:30.392
+fraction of changed parents, not by an unnormalized count.
+
+00:04:31.192 --> 00:04:37.117
+Relative to the old assignment zero, zero, one, one, only C changes owner.
+
+00:04:37.317 --> 00:04:40.992
+Its penalty is zero point zero two five.
+
+00:04:41.192 --> 00:04:46.967
+The total becomes zero point two, still below the old zero point two five.
+
+00:04:47.167 --> 00:04:50.850
+Thus the relaxed assignment wins this illustrative
+
+00:04:50.850 --> 00:04:54.092
+comparison even after paying for the switch.
+
+00:04:54.892 --> 00:04:59.642
+F uses a local selector instead of global ownership.
+
+00:04:59.842 --> 00:05:05.217
+Suppose two route scores were zero point five and zero point three five,
+
+00:05:05.217 --> 00:05:10.892
+and the newly observed quality losses are zero point two and zero point one.
+
+00:05:11.092 --> 00:05:16.832
+The exponential moving average keeps eighty percent of each old score and twenty
+
+00:05:16.832 --> 00:05:22.717
+percent of the new loss, producing zero point four four and zero point three zero.
+
+00:05:23.517 --> 00:05:29.517
+If route zero is the incumbent, route one pays the zero point one switching cost.
+
+00:05:29.717 --> 00:05:33.917
+Zero point four remains lower than zero point four four,
+
+00:05:33.917 --> 00:05:37.667
+so the next learning allocation chooses route one.
+
+00:05:37.867 --> 00:05:41.242
+Ties preserve the incumbent when applicable.
+
+00:05:41.442 --> 00:05:44.907
+The current prediction was already made before this
+
+00:05:44.907 --> 00:05:48.917
+feedback; a learning choice cannot retroactively change it.
+
+00:05:51.233 --> 00:05:56.808
 G replaces the local quality selector with a trainable linear router.
 
-00:02:50.742 --> 00:02:54.167
+00:05:57.008 --> 00:06:00.433
 Four logits score the modules for each input.
 
-00:02:54.367 --> 00:02:57.117
+00:06:00.633 --> 00:06:03.383
 Top two chooses their membership.
 
-00:02:57.317 --> 00:03:04.410
-Within that chosen pair, softmax exponentiates and normalizes the logits into positive weights
+00:06:03.583 --> 00:06:07.356
+Within that chosen pair, softmax exponentiates and
 
-00:03:04.410 --> 00:03:05.542
-summing to one.
+00:06:07.356 --> 00:06:11.808
+normalizes the logits into positive weights summing to one.
 
-00:03:05.742 --> 00:03:10.217
+00:06:12.008 --> 00:06:16.483
 Membership selection and weighting are different operations.
 
-00:03:11.017 --> 00:03:18.699
-G has four width-seven experts and fifty-two router parameters: four times twelve weights plus four
+00:06:17.283 --> 00:06:21.241
+G has four width-seven experts and fifty-two router
 
-00:03:18.699 --> 00:03:19.242
-biases.
+00:06:21.241 --> 00:06:25.508
+parameters: four times twelve weights plus four biases.
 
-00:03:19.442 --> 00:03:26.667
-Its output has the protocol factor two, so equal selected weights recover a simple pair sum.
+00:06:25.708 --> 00:06:29.519
+Its output has the protocol factor two, so equal
 
-00:03:26.867 --> 00:03:34.567
-H has the same expert widths and an EMA selector, storing three hundred ninety-two parameters.
+00:06:29.519 --> 00:06:32.933
+selected weights recover a simple pair sum.
 
-00:03:34.767 --> 00:03:42.124
-G versus H compares the complete packages, not an isolated change after identical training
+00:06:33.133 --> 00:06:37.190
+H has the same expert widths and an EMA selector,
 
-00:03:42.124 --> 00:03:42.942
-histories.
+00:06:37.190 --> 00:06:40.833
+storing three hundred ninety-two parameters.
+
+00:06:41.033 --> 00:06:45.039
+G versus H compares the complete packages, not an
+
+00:06:45.039 --> 00:06:49.208
+isolated change after identical training histories.

@@ -39,181 +39,209 @@ Since the mean is zero here, the second moment equals the covariance.
 Substitute the identity covariance.
 
 11
-00:00:52,250 --> 00:00:59,175
-Distinct orthonormal directions give zero, and each individual projection has variance one.
+00:00:52,250 --> 00:00:55,482
+Distinct orthonormal directions give zero,
 
 12
+00:00:55,482 --> 00:00:59,175
+and each individual projection has variance one.
+
+13
 00:00:59,375 --> 00:01:04,325
 Linear transformations of a Gaussian vector are jointly Gaussian.
 
-13
+14
 00:01:04,525 --> 00:01:09,900
 For jointly Gaussian variables, zero covariance gives independence.
 
-14
+15
 00:01:10,100 --> 00:01:16,175
 Without that Gaussian assumption, uncorrelated projections need not be independent.
 
-15
+16
 00:01:18,500 --> 00:01:24,975
 A linear combination of linear projections would still be a linear function of the input.
 
-16
+17
 00:01:25,175 --> 00:01:29,275
 We apply sine to create a controlled nonlinear target.
 
-17
+18
 00:01:29,475 --> 00:01:35,775
 Sine turns an input coordinate along a direction into an oscillating output.
 
-18
+19
 00:01:35,975 --> 00:01:39,875
 The factor one point five controls its frequency.
 
-19
+20
 00:01:40,075 --> 00:01:45,375
 Neither sine nor that frequency is a universal requirement.
 
-20
+21
 00:01:46,175 --> 00:01:50,575
 Here is a numerical projection value, zero point eight.
 
-21
+22
 00:01:50,775 --> 00:01:55,625
 Multiplying by one point five gives one point two radians.
 
-22
+23
 00:01:55,825 --> 00:01:59,825
 Its sine is approximately zero point nine three two.
 
-23
-00:02:00,025 --> 00:02:07,450
-The plot uses the projection as its horizontal coordinate, not one of the seven original features.
-
 24
+00:02:00,025 --> 00:02:03,546
+The plot uses the projection as its horizontal
+
+25
+00:02:03,546 --> 00:02:07,450
+coordinate, not one of the seven original features.
+
+26
 00:02:07,650 --> 00:02:11,450
 We still need to scale the output to unit variance.
 
-25
+27
 00:02:13,767 --> 00:02:17,942
 Let capital Z be one standard Gaussian projection.
 
-26
-00:02:18,142 --> 00:02:25,642
-Sine is odd and the Gaussian density is symmetric, so positive and negative contributions cancel.
+28
+00:02:18,142 --> 00:02:22,048
+Sine is odd and the Gaussian density is symmetric,
 
-27
+29
+00:02:22,048 --> 00:02:25,642
+so positive and negative contributions cancel.
+
+30
 00:02:25,842 --> 00:02:28,642
 The sine output has mean zero.
 
-28
+31
 00:02:28,842 --> 00:02:32,667
 Its variance is therefore its expected square.
 
-29
-00:02:32,867 --> 00:02:40,683
-We use the trigonometric identity that sine squared of u equals one minus cosine of two u, divided
+32
+00:02:32,867 --> 00:02:36,935
+We use the trigonometric identity that sine squared
 
-30
-00:02:40,683 --> 00:02:41,242
-by two.
+33
+00:02:36,935 --> 00:02:41,242
+of u equals one minus cosine of two u, divided by two.
 
-31
+34
 00:02:42,042 --> 00:02:45,767
 Taking expectations preserves that identity.
 
-32
+35
 00:02:45,967 --> 00:02:50,692
 The only missing piece is the Gaussian cosine expectation.
 
-33
+36
 00:02:50,892 --> 00:02:56,067
 We will derive it instead of inserting an unexplained exponential.
 
-34
+37
 00:02:56,267 --> 00:03:02,867
 This small detour explains exactly where the normalizing constant in the code comes from.
 
-35
+38
 00:03:05,167 --> 00:03:09,942
 Define C of t as the expected cosine of t times Z.
 
-36
-00:03:10,142 --> 00:03:17,632
-Differentiating inside the integral is valid here because the Gaussian has a finite first absolute
-
-37
-00:03:17,632 --> 00:03:18,167
-moment.
-
-38
-00:03:18,367 --> 00:03:25,017
-The derivative of cosine is negative sine, with an additional factor Z from the chain rule.
-
 39
-00:03:25,817 --> 00:03:33,248
-For the standard Gaussian density, differentiating its exponential gives phi prime equals negative z
+00:03:10,142 --> 00:03:13,887
+Differentiating inside the integral is valid here
 
 40
-00:03:33,248 --> 00:03:33,992
-times phi.
+00:03:13,887 --> 00:03:18,167
+because the Gaussian has a finite first absolute moment.
 
 41
+00:03:18,367 --> 00:03:21,470
+The derivative of cosine is negative sine,
+
+42
+00:03:21,470 --> 00:03:25,017
+with an additional factor Z from the chain rule.
+
+43
+00:03:25,817 --> 00:03:29,830
+For the standard Gaussian density, differentiating its
+
+44
+00:03:29,830 --> 00:03:33,992
+exponential gives phi prime equals negative z times phi.
+
+45
 00:03:34,192 --> 00:03:39,967
 Substitute this into the integral for Z times sine and integrate by parts.
 
-42
+46
 00:03:40,167 --> 00:03:45,692
 The boundary term vanishes because the Gaussian density decays to zero.
 
-43
+47
 00:03:45,892 --> 00:03:51,142
 Differentiating sine with respect to z leaves t times cosine.
 
-44
-00:03:51,942 --> 00:03:59,492
-We obtain the differential equation C prime equals negative t C, with C of zero equal to one.
+48
+00:03:51,942 --> 00:03:55,470
+We obtain the differential equation C prime
 
-45
-00:03:59,692 --> 00:04:07,417
-Multiplying by the integrating factor exponential of t squared over two makes the derivative zero.
+49
+00:03:55,470 --> 00:03:59,492
+equals negative t C, with C of zero equal to one.
 
-46
+50
+00:03:59,692 --> 00:04:03,594
+Multiplying by the integrating factor exponential
+
+51
+00:04:03,594 --> 00:04:07,417
+of t squared over two makes the derivative zero.
+
+52
 00:04:07,617 --> 00:04:13,992
 The initial condition fixes the constant at one, giving the Gaussian cosine identity.
 
-47
+53
 00:04:16,300 --> 00:04:20,550
 In the variance expression, set c to one point five.
 
-48
+54
 00:04:20,750 --> 00:04:24,675
 The cosine argument uses two c, which is three.
 
-49
-00:04:24,875 --> 00:04:31,900
-The identity gives exponential of negative three squared over two, or negative four point five.
+55
+00:04:24,875 --> 00:04:28,462
+The identity gives exponential of negative three
 
-50
+56
+00:04:28,462 --> 00:04:31,900
+squared over two, or negative four point five.
+
+57
 00:04:32,100 --> 00:04:35,450
 This produces the variance shown on screen.
 
-51
+58
 00:04:36,250 --> 00:04:42,950
 Dividing by the square root of that variance gives a zero-mean, unit-variance component.
 
-52
+59
 00:04:43,150 --> 00:04:49,200
 Unit variance does not mean every output lies between negative one and one.
 
-53
-00:04:49,400 --> 00:04:56,357
-Independent projections remain independent after separate deterministic sine transformations,
+60
+00:04:49,400 --> 00:04:54,711
+Independent projections remain independent after separate deterministic
 
-54
-00:04:56,357 --> 00:04:59,125
-conditional on the fixed environment.
+61
+00:04:54,711 --> 00:04:59,125
+sine transformations, conditional on the fixed environment.
 
-55
+62
 00:04:59,325 --> 00:05:05,200
 This controls the generating components, not the gradients of a learned network.
