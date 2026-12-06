@@ -6,12 +6,13 @@
       "unique_ids": 29
     },
     "site/tutorial/index.html": {
-      "links_checked": 142,
+      "links_checked": 243,
       "unique_ids": 9
     }
   },
   "chapters": 8,
   "readme_links": true,
   "video_hashes_match_verified_build": true,
-  "historical_science_unchanged": true
+  "historical_science_unchanged": true,
+  "reviewed_revision": "full-tutorial-2026-12-06-v2"
 }
