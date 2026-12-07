@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-06",
+  "role": "Explanatory schematic; no empirical data regenerated",
+  "pipeline": "https://github.com/dwzhu-pku/PaperBanana",
+  "pipeline_commit": "9ceea039be86dd40294361856a4b7bf097d9e2b7",
+  "generation_models": {
+    "main": "gemini-3.1-pro-preview",
+    "image": "gemini-3.1-flash-image-preview"
+  },
+  "final_rendering": "Native PaperBanana image",
+  "final_file": "learning_allocation_overview.png",
+  "sha256": "6732f89693a4900e80074a688966852fcf73db8be5806bb2ea6db2a98a0ea4f1",
+  "verification": "Labels, causal dependencies and limitations checked against the pinned paper; final figure and PDF inspected."
+}
