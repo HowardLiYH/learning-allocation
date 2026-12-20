@@ -1,8 +1,8 @@
-# Learning Allocation: editorial revision 3
+# Learning Allocation
 
 [Revision details and previous paper](EDITORIAL_REVISION_20261206.md)
 
-**Yuhao Li · 6 December 2026 · Technical report / author-review draft**
+**Yuhao Li · Technical report**
 
 [Paper PDF](output/pdf/learning-allocation-paper.pdf) · [One-page brief](output/pdf/learning-allocation-brief.pdf) · [Project page](https://HowardLiYH.github.io/learning-allocation/)
 

@@ -22,9 +22,9 @@
   <a href="#inspect-the-results-in-a-minute">Quick verification</a> · <a href="docs/README.md">Reading guide</a>
 </p>
 
-**Paper updated 6 December 2026.** [Read the revised paper](paper/learning-allocation/output/pdf/learning-allocation-paper.pdf) · [Revision details and previous version](paper/learning-allocation/EDITORIAL_REVISION_20261206.md). The completed evidence and scientific conclusions are unchanged.
+[**Technical report**](paper/learning-allocation/output/pdf/learning-allocation-paper.pdf) · [Revision details and previous version](paper/learning-allocation/EDITORIAL_REVISION_20261206.md). The completed evidence and scientific conclusions are unchanged.
 
-> **Research complete · Technical report / author-review draft.** The results support a reproducible mechanism study with conditional positive findings and explicit negative results. They do not establish a reliably superior algorithm. **Learning Allocation** is the current identity; **GAUSE** names the preserved historical method.
+> **Research complete · Technical report.** The results support a reproducible mechanism study with conditional positive findings and explicit negative results. They do not establish a reliably superior algorithm. **Learning Allocation** is the current identity; **GAUSE** names the preserved historical method.
 
 ## The question
 
@@ -129,7 +129,7 @@ CLEAR is a minimally deduplicated recurrence adaptation using frozen MoCo featur
 
 ## Inspect the results in a minute
 
-[Download the archived revision-2 inspection package](https://howardliyh.github.io/learning-allocation/downloads/learning-allocation-lightweight.zip) — about **530 KiB**, including the earlier paper, brief, main tables, figures, provenance and verification code. Use the revised paper linked above for the current exposition.
+[Download the archived revision-2 inspection package](https://howardliyh.github.io/learning-allocation/downloads/learning-allocation-lightweight.zip) — about **530 KiB**, including the earlier paper, brief, main tables, figures, provenance and verification code. Use the technical report linked above for the current exposition.
 
 Unzip it, open its directory and run:
 
@@ -144,7 +144,7 @@ Python 3.11+ and the standard library suffice. No dataset, GPU or model fitting 
 | Start with | What it contains |
 |---|---|
 | [Project page](https://howardliyh.github.io/learning-allocation/) | Full tutorial with chapters, captions and illustrated transcript; visual explanations, result plots and preserved short presentations |
-| [Paper](paper/learning-allocation/output/pdf/learning-allocation-paper.pdf) | Revised 6 December 2026 by Yuhao Li; explicit research questions, all CLEAR tables and limitations |
+| [Paper](paper/learning-allocation/output/pdf/learning-allocation-paper.pdf) | Technical report by Yuhao Li with research questions, all CLEAR tables and limitations |
 | [One-page brief](paper/learning-allocation/output/pdf/learning-allocation-brief.pdf) | The research question, two observations and bounded contribution |
 | [Editable manuscript](paper/learning-allocation/README.md) | Portable build, figures and exact traceability |
 | [Claim-to-evidence matrix](research/adaptive_modular_gause_stage9b/CLAIM_EVIDENCE.md) | 22 claim groups pinned to original sources and conditions |

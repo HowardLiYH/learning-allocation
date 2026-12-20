@@ -2,7 +2,7 @@
 title: 'From Sparse Activation to Learning Allocation'
 subtitle: 'An Empirical Study of Resource-Constrained Modular Continual Learning'
 author: 'Yuhao Li'
-date: 'Technical report · Revised 6 December 2026'
+date: 'Technical report'
 lang: en-US
 bibliography: sources/references.bib
 link-citations: true
